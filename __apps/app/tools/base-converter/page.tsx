@@ -2,6 +2,7 @@
 import { useState } from "react";
 import ToolLayout from "@/components/ToolLayout";
 import CopyButton from "@/components/CopyButton";
+import { grouped, parseBig } from "@/lib/baseConvert";
 
 type Base = 2 | 8 | 10 | 16;
 
@@ -13,23 +14,6 @@ const BASES: { key: Base; label: string; prefix: string; digits: RegExp; group: 
 ];
 
 const EMPTY: Record<Base, string> = { 2: "", 8: "", 10: "", 16: "" };
-
-/** Parse digits in any base into a BigInt (exact, no 2^53 limit). */
-function parseBig(digits: string, base: Base): bigint {
-  const b = BigInt(base);
-  let n = BigInt(0);
-  for (const ch of digits) n = n * b + BigInt(parseInt(ch, 16));
-  return n;
-}
-
-/** Group digits from the right, e.g. 1011 0110. */
-const grouped = (s: string, size: number, sep = " ") => {
-  const neg = s.startsWith("-");
-  const body = neg ? s.slice(1) : s;
-  const out: string[] = [];
-  for (let i = body.length; i > 0; i -= size) out.unshift(body.slice(Math.max(0, i - size), i));
-  return (neg ? "-" : "") + out.join(sep);
-};
 
 export default function BaseConverterPage() {
   const [values, setValues] = useState<Record<Base, string>>(EMPTY);
