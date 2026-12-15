@@ -24,7 +24,7 @@ export default function Work() {
 
       <div className={`hidden md:grid ${cols} gap-4 section-pad py-3 border-b border-ink font-mono text-[11px] uppercase text-muted`} aria-hidden="true">
         <span>No.</span>
-        <span>Project</span>
+        <span>Tool</span>
         <span>Category / Tech</span>
         <span>Year</span>
         <span />
