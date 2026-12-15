@@ -1,14 +1,20 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import RouteProgress from "@/components/RouteProgress";
+import PwaRegister from "@/components/PwaRegister";
+import { SITE_URL } from "@/data/site";
 
 const sans = Space_Grotesk({ subsets: ["latin"], weight: ["400", "500", "700"], variable: "--font-sans" });
 const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500", "700"], variable: "--font-mono" });
 
+export const viewport: Viewport = { themeColor: "#111111" };
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  alternates: { canonical: "./" },
   title: {
     default: "CAKRA // DEV - Engineering Systems & Web Architecture",
     template: "%s // CAKRA DEV",
@@ -19,9 +25,12 @@ export const metadata: Metadata = {
     title: "CAKRA // DEV",
     description: "Full stack web developer portfolio & browser tools",
     type: "website",
+    images: [{ url: "/og/home.png", width: 1200, height: 630 }],
   },
+  twitter: { card: "summary_large_image" },
   icons: {
     icon: "/favicon.ico",
+    apple: "/icons/apple-touch-icon.png",
   },
 };
 
@@ -32,6 +41,7 @@ export default function RootLayout({
     <html lang="id" className={`${sans.variable} ${mono.variable}`}>
       <body className="antialiased">
         <RouteProgress />
+        <PwaRegister />
         <div className="frame">
           <Navbar />
           {children}
