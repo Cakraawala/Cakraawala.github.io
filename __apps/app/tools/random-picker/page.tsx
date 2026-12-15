@@ -14,7 +14,7 @@ interface Person {
 const GENDER_CONFIG: Record<Gender, { label: string; color: string; bg: string; border: string }> = {
   M: { label: "Pria",   color: "text-blue-400",   bg: "bg-blue-400/10",   border: "border-blue-400/30" },
   F: { label: "Wanita", color: "text-pink-400",   bg: "bg-pink-400/10",   border: "border-pink-400/30" },
-  X: { label: "Lainnya",color: "text-muted",       bg: "bg-white/5",       border: "border-line" },
+  X: { label: "Lainnya",color: "text-muted",       bg: "bg-ink/5",       border: "border-line" },
 };
 
 type Mode = "teams" | "pick";
@@ -184,7 +184,7 @@ export default function RandomPickerPage() {
                       onChange={(e) => updatePerson(p.id, "name", e.target.value)}
                       onKeyDown={(e) => handleKeyDown(e, idx)}
                       placeholder={`Orang ${idx + 1}`}
-                      className="flex-1 bg-bg border border-line rounded-xl px-3 py-2 text-soft text-sm font-mono focus:outline-none focus:border-white/20 transition-colors placeholder:text-muted/30"
+                      className="flex-1 bg-bg border border-line rounded-xl px-3 py-2 text-soft text-sm font-mono focus:outline-none focus:border-ink transition-colors placeholder:text-muted/30"
                     />
                     {people.length > 1 && (
                       <button
@@ -201,7 +201,7 @@ export default function RandomPickerPage() {
 
             <button
               onClick={addPerson}
-              className="w-full flex items-center justify-center gap-2 p-2.5 rounded-xl border border-dashed border-line text-muted text-xs font-mono hover:text-soft hover:border-white/20 transition-all"
+              className="w-full flex items-center justify-center gap-2 p-2.5 rounded-xl border border-dashed border-line text-muted text-xs font-mono hover:text-soft hover:border-ink/40 transition-all"
             >
               <Plus size={13} /> Tambah orang (Enter)
             </button>
@@ -224,7 +224,7 @@ export default function RandomPickerPage() {
                     className={`flex items-center gap-2 p-3 rounded-xl border text-xs font-mono transition-all ${
                       mode === m
                         ? "bg-primary/10 border-primary/30 text-primary"
-                        : "bg-bg border-line text-muted hover:text-soft hover:border-white/10"
+                        : "bg-bg border-line text-muted hover:text-soft hover:border-ink/40"
                     }`}
                   >
                     {m === "teams" ? <Users size={14} /> : <Shuffle size={14} />}
@@ -242,7 +242,7 @@ export default function RandomPickerPage() {
                 <div className="flex items-center gap-3">
                   <button
                     onClick={() => setNumTeams((n) => Math.max(2, n - 1))}
-                    className="w-9 h-9 rounded-xl bg-surface border border-line text-soft hover:border-white/10 transition-colors text-lg"
+                    className="w-9 h-9 rounded-xl bg-surface border border-line text-soft hover:border-ink/40 transition-colors text-lg"
                   >
                     −
                   </button>
@@ -251,7 +251,7 @@ export default function RandomPickerPage() {
                   </span>
                   <button
                     onClick={() => setNumTeams((n) => Math.min(valid.length || 8, n + 1))}
-                    className="w-9 h-9 rounded-xl bg-surface border border-line text-soft hover:border-white/10 transition-colors text-lg"
+                    className="w-9 h-9 rounded-xl bg-surface border border-line text-soft hover:border-ink/40 transition-colors text-lg"
                   >
                     +
                   </button>
@@ -268,7 +268,7 @@ export default function RandomPickerPage() {
                 <div className="flex items-center gap-3">
                   <button
                     onClick={() => setPickCount((n) => Math.max(1, n - 1))}
-                    className="w-9 h-9 rounded-xl bg-surface border border-line text-soft hover:border-white/10 transition-colors text-lg"
+                    className="w-9 h-9 rounded-xl bg-surface border border-line text-soft hover:border-ink/40 transition-colors text-lg"
                   >
                     −
                   </button>
@@ -277,7 +277,7 @@ export default function RandomPickerPage() {
                   </span>
                   <button
                     onClick={() => setPickCount((n) => n + 1)}
-                    className="w-9 h-9 rounded-xl bg-surface border border-line text-soft hover:border-white/10 transition-colors text-lg"
+                    className="w-9 h-9 rounded-xl bg-surface border border-line text-soft hover:border-ink/40 transition-colors text-lg"
                   >
                     +
                   </button>
@@ -288,7 +288,7 @@ export default function RandomPickerPage() {
             <button
               onClick={run}
               disabled={valid.length === 0}
-              className="w-full flex items-center justify-center gap-2 py-3.5 rounded-2xl bg-primary text-white text-sm font-semibold hover:bg-blue-500 transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+              className="w-full flex items-center justify-center gap-2 py-3.5 rounded-2xl bg-primary text-white text-sm font-semibold hover:bg-accent transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
             >
               <RefreshCw size={15} />
               {mode === "teams" ? "Bagi Tim!" : "Pick Sekarang!"}

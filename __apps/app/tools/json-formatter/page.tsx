@@ -76,19 +76,19 @@ export default function JsonFormatterPage() {
           <div className="flex gap-2">
             <button
               onClick={format}
-              className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary text-white text-xs font-mono hover:bg-blue-500 transition-colors"
+              className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary text-white text-xs font-mono hover:bg-accent transition-colors"
             >
               <Maximize2 size={13} /> Format
             </button>
             <button
               onClick={minify}
-              className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-surface border border-line text-muted text-xs font-mono hover:text-soft hover:border-white/10 transition-colors"
+              className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-surface border border-line text-muted text-xs font-mono hover:text-soft hover:border-ink/40 transition-colors"
             >
               <Minimize2 size={13} /> Minify
             </button>
             <button
               onClick={validate}
-              className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-surface border border-line text-muted text-xs font-mono hover:text-soft hover:border-white/10 transition-colors"
+              className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-surface border border-line text-muted text-xs font-mono hover:text-soft hover:border-ink/40 transition-colors"
             >
               Validate
             </button>
@@ -103,7 +103,7 @@ export default function JsonFormatterPage() {
                 className={`w-7 h-7 rounded-lg text-xs font-mono border transition-all ${
                   indentSize === n
                     ? "bg-primary/10 border-primary/40 text-primary"
-                    : "bg-surface border-line text-muted hover:text-soft hover:border-white/10"
+                    : "bg-surface border-line text-muted hover:text-soft hover:border-ink/40"
                 }`}
               >
                 {n}
@@ -153,7 +153,7 @@ export default function JsonFormatterPage() {
               placeholder={'{\n  "key": "value"\n}'}
               rows={20}
               spellCheck={false}
-              className="w-full bg-bg border border-line rounded-xl px-4 py-3 text-soft text-sm font-mono focus:outline-none focus:border-white/20 transition-colors resize-none placeholder:text-muted/30 leading-relaxed"
+              className="w-full bg-bg border border-line rounded-xl px-4 py-3 text-soft text-sm font-mono focus:outline-none focus:border-ink transition-colors resize-none placeholder:text-muted/30 leading-relaxed"
             />
           </div>
 

@@ -249,7 +249,11 @@ export default function TypingSpeedPage() {
 
     // Mark current word done
     setWords((prev) => {
-      const next = [...prev];
+      // Top up the word list before it runs out, so fast typists never hit an empty index
+      const next =
+        prev.length - (curWordIdx + 1) < 30
+          ? [...prev, ...buildWordData(generateWords(lang, 60))]
+          : [...prev];
       const wd = { ...next[curWordIdx] };
       wd.status = isCorrect ? "done-correct" : "done-wrong";
       wd.chars = wd.word.split("").map((c, i) => ({
@@ -305,7 +309,7 @@ export default function TypingSpeedPage() {
                     className={`px-3 py-1.5 rounded-xl text-xs font-mono border transition-all ${
                       lang === l.key
                         ? "bg-primary/10 border-primary/40 text-primary"
-                        : "bg-surface border-line text-muted hover:text-soft hover:border-white/10"
+                        : "bg-surface border-line text-muted hover:text-soft hover:border-ink/40"
                     }`}
                   >
                     {l.label}
@@ -328,7 +332,7 @@ export default function TypingSpeedPage() {
                     className={`px-3 py-1.5 rounded-xl text-xs font-mono border transition-all ${
                       duration === d
                         ? "bg-primary/10 border-primary/40 text-primary"
-                        : "bg-surface border-line text-muted hover:text-soft hover:border-white/10"
+                        : "bg-surface border-line text-muted hover:text-soft hover:border-ink/40"
                     }`}
                   >
                     {d}s
@@ -339,7 +343,7 @@ export default function TypingSpeedPage() {
 
             <button
               onClick={init}
-              className="ml-auto p-2 rounded-xl bg-surface border border-line text-muted hover:text-soft hover:border-white/10 transition-all"
+              className="ml-auto p-2 rounded-xl bg-surface border border-line text-muted hover:text-soft hover:border-ink/40 transition-all"
               title="Acak ulang kata"
             >
               <RefreshCw size={14} />
@@ -443,7 +447,7 @@ export default function TypingSpeedPage() {
                 autoCorrect="off"
                 autoCapitalize="off"
                 spellCheck={false}
-                className="w-full bg-bg border border-line rounded-xl px-4 py-3 text-soft text-base font-mono focus:outline-none focus:border-white/20 transition-colors placeholder:text-muted/30 disabled:opacity-40 disabled:cursor-not-allowed"
+                className="w-full bg-bg border border-line rounded-xl px-4 py-3 text-soft text-base font-mono focus:outline-none focus:border-ink transition-colors placeholder:text-muted/30 disabled:opacity-40 disabled:cursor-not-allowed"
               />
             </div>
 
@@ -451,7 +455,7 @@ export default function TypingSpeedPage() {
             {gameState === "idle" && (
               <button
                 onClick={startCountdown}
-                className="w-full py-3.5 rounded-2xl bg-primary text-white font-semibold hover:bg-blue-500 transition-colors flex items-center justify-center gap-2"
+                className="w-full py-3.5 rounded-2xl bg-primary text-white font-semibold hover:bg-accent transition-colors flex items-center justify-center gap-2"
               >
                 <Zap size={16} /> Mulai Tes
               </button>
@@ -460,7 +464,7 @@ export default function TypingSpeedPage() {
             {gameState === "running" && (
               <button
                 onClick={init}
-                className="w-full py-2.5 rounded-xl bg-surface border border-line text-muted text-xs font-mono hover:text-soft hover:border-white/10 transition-colors flex items-center justify-center gap-1.5"
+                className="w-full py-2.5 rounded-xl bg-surface border border-line text-muted text-xs font-mono hover:text-soft hover:border-ink/40 transition-colors flex items-center justify-center gap-1.5"
               >
                 <RefreshCw size={12} /> Reset
               </button>
@@ -526,7 +530,7 @@ export default function TypingSpeedPage() {
             <div className="flex gap-3">
               <button
                 onClick={init}
-                className="flex-1 py-3.5 rounded-2xl bg-primary text-white font-semibold hover:bg-blue-500 transition-colors flex items-center justify-center gap-2"
+                className="flex-1 py-3.5 rounded-2xl bg-primary text-white font-semibold hover:bg-accent transition-colors flex items-center justify-center gap-2"
               >
                 <RefreshCw size={15} /> Coba Lagi
               </button>

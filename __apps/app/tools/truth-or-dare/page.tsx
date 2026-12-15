@@ -148,7 +148,7 @@ export default function TruthOrDarePage() {
                                                 onClick={() => { setMode(k); setCurrent(null); }}
                                                 className={`px-3 py-1.5 rounded-xl text-xs font-mono border transition-all flex items-center gap-1.5 ${mode === k
                                                     ? "bg-primary/10 border-primary/40 text-primary"
-                                                    : "bg-bg border-line text-muted hover:border-white/10 hover:text-soft"
+                                                    : "bg-bg border-line text-muted hover:border-ink/40 hover:text-soft"
                                                     }`}
                                             >
                                                 {label}
@@ -167,7 +167,7 @@ export default function TruthOrDarePage() {
                                                 onClick={() => setLang(k)}
                                                 className={`px-3 py-1.5 rounded-xl text-xs font-mono border transition-all ${lang === k
                                                     ? "bg-primary/10 border-primary/40 text-primary"
-                                                    : "bg-bg border-line text-muted hover:border-white/10 hover:text-soft"
+                                                    : "bg-bg border-line text-muted hover:border-ink/40 hover:text-soft"
                                                     }`}
                                             >
                                                 {l}
@@ -288,7 +288,7 @@ export default function TruthOrDarePage() {
                                 <button
                                     onClick={skip}
                                     disabled={flipping}
-                                    className="px-4 py-4 rounded-2xl bg-surface border border-line text-muted hover:text-soft hover:border-white/10 transition-all disabled:opacity-40"
+                                    className="px-4 py-4 rounded-2xl bg-surface border border-line text-muted hover:text-soft hover:border-ink/40 transition-all disabled:opacity-40"
                                     title="Skip kartu ini"
                                 >
                                     <SkipForward size={18} />

@@ -14,13 +14,13 @@ interface CalcButton {
 
 const BUTTON_STYLE: Record<ButtonVariant, string> = {
   number:
-    "bg-surface hover:bg-white/[0.07] border border-line text-soft hover:border-white/10",
+    "bg-surface hover:bg-ink/5 border border-line text-soft hover:border-ink/40",
   operator:
     "bg-primary/10 hover:bg-primary/20 border border-primary/20 text-primary hover:border-primary/40",
   action:
-    "bg-white/[0.04] hover:bg-white/[0.08] border border-line text-muted hover:text-soft hover:border-white/10",
+    "bg-ink/5 hover:bg-ink/5 border border-line text-muted hover:text-soft hover:border-ink/40",
   equals:
-    "bg-primary hover:bg-blue-500 border border-primary text-white shadow-lg shadow-primary/20",
+    "bg-primary hover:bg-accent border border-primary text-white shadow-lg shadow-primary/20",
 };
 
 export default function CalculatorPage() {
@@ -249,7 +249,7 @@ export default function CalculatorPage() {
           <div className="flex justify-end mb-2 px-1">
             <button
               onClick={deleteLast}
-              className="flex items-center gap-1.5 text-xs text-muted/40 hover:text-muted transition-colors px-2 py-1 rounded-lg hover:bg-white/[0.04]"
+              className="flex items-center gap-1.5 text-xs text-muted/40 hover:text-muted transition-colors px-2 py-1 rounded-lg hover:bg-ink/5"
               title="Backspace"
             >
               <Delete size={13} /> del

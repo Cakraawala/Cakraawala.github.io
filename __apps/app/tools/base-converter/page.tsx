@@ -87,7 +87,7 @@ export default function BaseConverterPage() {
                   onChange={(e) => handleChange(key, e.target.value)}
                   placeholder={`Masukkan nilai ${label.toLowerCase()}...`}
                   spellCheck={false}
-                  className="flex-1 bg-bg border border-line rounded-xl px-4 py-3 text-soft text-lg font-mono focus:outline-none focus:border-white/20 transition-colors placeholder:text-muted/30"
+                  className="flex-1 bg-bg border border-line rounded-xl px-4 py-3 text-soft text-lg font-mono focus:outline-none focus:border-ink transition-colors placeholder:text-muted/30"
                 />
               </div>
             </div>
@@ -102,7 +102,7 @@ export default function BaseConverterPage() {
               <button
                 key={n}
                 onClick={() => handleChange(10, n.toString())}
-                className="px-3 py-1.5 rounded-xl bg-surface border border-line text-muted text-xs font-mono hover:text-soft hover:border-white/10 transition-all"
+                className="px-3 py-1.5 rounded-xl bg-surface border border-line text-muted text-xs font-mono hover:text-soft hover:border-ink/40 transition-all"
               >
                 {n}
               </button>

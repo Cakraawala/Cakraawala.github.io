@@ -46,7 +46,7 @@ export default function WeightConverterPage() {
               value={inputValue}
               onChange={(e) => setInputValue(e.target.value)}
               placeholder="0"
-              className="w-full bg-bg border border-line rounded-xl px-4 py-3 text-soft text-2xl font-mono focus:outline-none focus:border-white/20 transition-colors placeholder:text-muted/30"
+              className="w-full bg-bg border border-line rounded-xl px-4 py-3 text-soft text-2xl font-mono focus:outline-none focus:border-ink transition-colors placeholder:text-muted/30"
             />
           </div>
           <div className="sm:min-w-[180px]">
@@ -54,7 +54,7 @@ export default function WeightConverterPage() {
             <select
               value={fromUnit}
               onChange={(e) => setFromUnit(e.target.value)}
-              className="w-full bg-bg border border-line rounded-xl px-4 py-3 text-soft text-sm focus:outline-none focus:border-white/20 transition-colors cursor-pointer"
+              className="w-full bg-bg border border-line rounded-xl px-4 py-3 text-soft text-sm focus:outline-none focus:border-ink transition-colors cursor-pointer"
             >
               {units.map((u) => (
                 <option key={u.key} value={u.key}>
@@ -87,7 +87,7 @@ export default function WeightConverterPage() {
                   ${
                     isSource
                       ? "bg-primary/10 border-primary/30 cursor-default"
-                      : "bg-surface border-line hover:border-white/10 hover:bg-white/[0.04] cursor-pointer"
+                      : "bg-surface border-line hover:border-ink/40 hover:bg-ink/5 cursor-pointer"
                   }`}
               >
                 <div>

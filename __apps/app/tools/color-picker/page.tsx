@@ -54,7 +54,7 @@ function CopyButton({ text }: { text: string }) {
   return (
     <button
       onClick={() => { navigator.clipboard.writeText(text); setCopied(true); setTimeout(() => setCopied(false), 1500); }}
-      className="p-1.5 rounded-lg text-muted hover:text-soft hover:bg-white/[0.06] transition-all"
+      className="p-1.5 rounded-lg text-muted hover:text-soft hover:bg-ink/5 transition-all"
     >
       {copied ? <Check size={13} className="text-primary" /> : <Copy size={13} />}
     </button>
@@ -153,7 +153,7 @@ export default function ColorPickerPage() {
             type="text"
             value={hex}
             onChange={(e) => updateFromHex(e.target.value)}
-            className="w-full bg-bg border border-line rounded-xl px-4 py-3 text-soft font-mono text-lg uppercase focus:outline-none focus:border-white/20 transition-colors"
+            className="w-full bg-bg border border-line rounded-xl px-4 py-3 text-soft font-mono text-lg uppercase focus:outline-none focus:border-ink transition-colors"
             maxLength={7}
           />
         </div>
@@ -173,7 +173,7 @@ export default function ColorPickerPage() {
                   min={0} max={255}
                   value={rgbInput[ch]}
                   onChange={(e) => updateFromRgb(ch, e.target.value)}
-                  className="w-full bg-bg border border-line rounded-xl px-3 py-2.5 text-soft font-mono text-sm focus:outline-none focus:border-white/20 transition-colors"
+                  className="w-full bg-bg border border-line rounded-xl px-3 py-2.5 text-soft font-mono text-sm focus:outline-none focus:border-ink transition-colors"
                 />
               </div>
             ))}
@@ -198,7 +198,7 @@ export default function ColorPickerPage() {
                   min={0} max={i === 0 ? 360 : 100}
                   value={hslInput[ch]}
                   onChange={(e) => updateFromHsl(ch, e.target.value)}
-                  className="w-full bg-bg border border-line rounded-xl px-3 py-2.5 text-soft font-mono text-sm focus:outline-none focus:border-white/20 transition-colors"
+                  className="w-full bg-bg border border-line rounded-xl px-3 py-2.5 text-soft font-mono text-sm focus:outline-none focus:border-ink transition-colors"
                 />
               </div>
             ))}

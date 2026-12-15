@@ -2,7 +2,20 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+/* ==========================================================================
+   Theme: "Inverted Light Matrix & Alt-Rock Zine Minimalism"
+   Home = zine (split grid, big type). Tools = light matrix (panels, mono).
+   Same palette & fonts everywhere - see tailwind.config.ts.
+   ========================================================================== */
+
+:root {
+  --paper: #F6F5F0;
+  --grid: #E5E4DE;
+  --ink: #111111;
+  --gray: #555555;
+  --maroon: #8B1E1E;
+  --term: #1E5631;
+}
 
 * {
   box-sizing: border-box;
@@ -12,63 +25,118 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 64px; /* sticky top bar */
 }
 
 body {
-  background-color: #0A0A0A;
-  color: #FAFAFA;
-  font-family: 'Inter', system-ui, sans-serif;
-  overflow-x: hidden;
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 6px;
-}
-::-webkit-scrollbar-track {
-  background: #0A0A0A;
-}
-::-webkit-scrollbar-thumb {
-  background: #262626;
-  border-radius: 3px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #3B82F6;
-}
-
-/* Selection */
 ::selection {
-  background-color: #3B82F620;
-  color: #60A5FA;
+  background-color: var(--ink);
+  color: var(--paper);
 }
 
-/* Gradient text utility */
-.gradient-text {
-  @apply bg-gradient-to-r from-white via-accent to-white bg-clip-text text-transparent;
-  background-size: 200% auto;
-  animation: shimmer 6s linear infinite;
+:focus-visible {
+  outline: 2px solid var(--maroon);
+  outline-offset: 2px;
 }
 
-@keyframes shimmer {
-  0% { background-position: 0% center; }
-  100% { background-position: 200% center; }
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--paper); }
+::-webkit-scrollbar-thumb { background: #C9C8C1; }
+::-webkit-scrollbar-thumb:hover { background: var(--ink); }
+
+/* The whole site is one bordered "sheet" */
+.frame {
+  max-width: 1280px;
+  margin: 0 auto;
+  min-height: 100vh;
+  border-left: 1px solid var(--ink);
+  border-right: 1px solid var(--ink);
+  overflow-x: clip;
 }
 
-/* Glow utilities */
-.glow-primary {
-  box-shadow: 0 0 40px #3B82F620;
+@layer components {
+  .section-pad {
+    @apply px-5 md:px-10;
+  }
+
+  /* Small uppercase mono label: "// 00_INDEX" */
+  .label-mono {
+    @apply font-mono text-[11px] uppercase tracking-[0.06em] text-muted;
+  }
+
+  /* Sharp brutalist button; colors invert on hover */
+  .btn-zine {
+    @apply inline-flex items-center gap-2 border border-ink px-5 py-3 font-mono text-xs font-bold uppercase tracking-wide transition-colors duration-200 hover:bg-ink hover:text-bg active:translate-x-px active:translate-y-px;
+  }
+  .btn-zine-solid {
+    @apply btn-zine bg-ink text-bg hover:bg-bg hover:text-ink hover:border-maroon hover:shadow-[3px_3px_0_#8B1E1E];
+  }
 }
 
-.glow-accent {
-  box-shadow: 0 0 40px #60A5FA18;
+/* Crosshair-style corner marks on a panel (tools) */
+.corner-marks {
+  position: relative;
+}
+.corner-marks::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  --c: #111111;
+  --l: 9px;
+  background:
+    linear-gradient(var(--c), var(--c)) top left / var(--l) 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) top left / 1px var(--l) no-repeat,
+    linear-gradient(var(--c), var(--c)) top right / var(--l) 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) top right / 1px var(--l) no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom left / var(--l) 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom left / 1px var(--l) no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom right / var(--l) 1px no-repeat,
+    linear-gradient(var(--c), var(--c)) bottom right / 1px var(--l) no-repeat;
 }
 
-/* Section base */
-.section-padding {
-  @apply px-6 py-24 md:px-12 lg:px-24;
+/* Terminal block cursor */
+.term-cursor {
+  display: inline-block;
+  width: 0.5em;
+  height: 0.9em;
+  margin-left: 0.12em;
+  vertical-align: -0.08em;
+  background: var(--maroon);
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink {
+  50% { opacity: 0; }
 }
 
-/* Luxury surface card */
-.card-surface {
-  @apply bg-surface border border-line rounded-2xl;
+/* Green "online" pulse */
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: var(--term);
+  animation: pulse-dot 2s infinite;
+}
+@keyframes pulse-dot {
+  0% { box-shadow: 0 0 0 0 rgba(30, 86, 49, 0.45); }
+  70% { box-shadow: 0 0 0 7px rgba(30, 86, 49, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(30, 86, 49, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  html { scroll-behavior: auto; }
 }

@@ -99,14 +99,14 @@ export default function PasswordGeneratorPage() {
             />
             <button
               onClick={() => setShow(!show)}
-              className="p-3 rounded-xl bg-bg border border-line text-muted hover:text-soft hover:border-white/10 transition-colors"
+              className="p-3 rounded-xl bg-bg border border-line text-muted hover:text-soft hover:border-ink/40 transition-colors"
             >
               {show ? <EyeOff size={16} /> : <Eye size={16} />}
             </button>
             <button
               onClick={() => copy()}
               disabled={!password}
-              className="p-3 rounded-xl bg-bg border border-line text-muted hover:text-soft hover:border-white/10 transition-colors disabled:opacity-30"
+              className="p-3 rounded-xl bg-bg border border-line text-muted hover:text-soft hover:border-ink/40 transition-colors disabled:opacity-30"
             >
               {copied ? <Check size={16} className="text-emerald-400" /> : <Copy size={16} />}
             </button>
@@ -162,7 +162,7 @@ export default function PasswordGeneratorPage() {
                 className={`flex items-center gap-2.5 p-3 rounded-xl border text-left transition-all text-xs font-mono ${
                   val
                     ? "bg-primary/10 border-primary/30 text-primary"
-                    : "bg-bg border-line text-muted hover:border-white/10 hover:text-soft"
+                    : "bg-bg border-line text-muted hover:border-ink/40 hover:text-soft"
                 }`}
               >
                 <span className={`w-3.5 h-3.5 rounded border flex items-center justify-center flex-shrink-0 ${val ? "bg-primary border-primary" : "border-muted/40"}`}>
@@ -178,7 +178,7 @@ export default function PasswordGeneratorPage() {
             className={`flex items-center gap-2.5 w-full p-3 rounded-xl border text-left transition-all text-xs font-mono ${
               excludeSimilar
                 ? "bg-amber-400/10 border-amber-400/30 text-amber-400"
-                : "bg-bg border-line text-muted hover:border-white/10 hover:text-soft"
+                : "bg-bg border-line text-muted hover:border-ink/40 hover:text-soft"
             }`}
           >
             <span className={`w-3.5 h-3.5 rounded border flex items-center justify-center flex-shrink-0 ${excludeSimilar ? "bg-amber-400 border-amber-400" : "border-muted/40"}`}>
@@ -191,7 +191,7 @@ export default function PasswordGeneratorPage() {
         {/* Generate */}
         <button
           onClick={generate}
-          className="w-full flex items-center justify-center gap-2 py-4 rounded-2xl bg-primary text-white font-semibold hover:bg-blue-500 transition-colors"
+          className="w-full flex items-center justify-center gap-2 py-4 rounded-2xl bg-primary text-white font-semibold hover:bg-accent transition-colors"
         >
           <RefreshCw size={16} /> Generate Password
         </button>

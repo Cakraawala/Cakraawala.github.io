@@ -1,43 +1,71 @@
 import type { Config } from "tailwindcss";
+import colors from "tailwindcss/colors";
+
+/**
+ * Light "inverted matrix / zine" palette (since v3).
+ * Token names are kept from the old dark theme so every component keeps working:
+ *   bg = paper, surface = panel, soft = ink (main text), muted = gray text,
+ *   line = soft divider, primary = ink (buttons/active), accent = maroon (hover/highlight).
+ */
+const ink = "#111111";
+
+// Tailwind's 300/400 shades are tuned for dark backgrounds and are too pale on paper.
+// Remap them to the 700 shade so existing classes like `text-amber-400` stay readable.
+const darken = (c: Record<string, string>) => ({ ...c, 300: c[700], 400: c[700] });
 
 const config: Config = {
   content: [
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
+    "./data/**/*.{js,ts}",
   ],
   theme: {
     extend: {
       colors: {
-        bg: "#0A0A0A",
-        surface: "#111111",
-        primary: "#3B82F6",
-        accent: "#60A5FA",
-        soft: "#FAFAFA",
-        muted: "#A1A1AA",
-        line: "#262626",
+        bg: "#F6F5F0",
+        surface: "#FCFBF7",
+        primary: ink,
+        accent: "#8B1E1E",
+        soft: ink,
+        muted: "#555555",
+        line: "#D6D5CE",
+        grid: "#E5E4DE",
+        ink,
+        maroon: "#8B1E1E",
+        term: "#1E5631",
+
+        red: darken(colors.red),
+        orange: darken(colors.orange),
+        amber: darken(colors.amber),
+        yellow: darken(colors.yellow),
+        lime: darken(colors.lime),
+        green: darken(colors.green),
+        emerald: darken(colors.emerald),
+        cyan: darken(colors.cyan),
+        sky: darken(colors.sky),
+        blue: darken(colors.blue),
+        indigo: darken(colors.indigo),
+        violet: darken(colors.violet),
+        purple: darken(colors.purple),
+        pink: darken(colors.pink),
+        rose: darken(colors.rose),
       },
       fontFamily: {
-        sans: ["Inter", "system-ui", "sans-serif"],
-        mono: ["JetBrains Mono", "monospace"],
+        sans: ["var(--font-sans)", "Inter", "system-ui", "sans-serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "monospace"],
       },
-      animation: {
-        "fade-up": "fadeUp 0.6s ease forwards",
-        "fade-in": "fadeIn 0.6s ease forwards",
-        float: "float 6s ease-in-out infinite",
+      maxWidth: {
+        frame: "1280px",
       },
-      keyframes: {
-        fadeUp: {
-          "0%": { opacity: "0", transform: "translateY(30px)" },
-          "100%": { opacity: "1", transform: "translateY(0)" },
-        },
-        fadeIn: {
-          "0%": { opacity: "0" },
-          "100%": { opacity: "1" },
-        },
-        float: {
-          "0%, 100%": { transform: "translateY(0)" },
-          "50%": { transform: "translateY(-12px)" },
-        },
+      // Zine look: near-square corners everywhere (rounded-full stays round for dots/toggles)
+      borderRadius: {
+        sm: "1px",
+        DEFAULT: "2px",
+        md: "2px",
+        lg: "2px",
+        xl: "3px",
+        "2xl": "4px",
+        "3xl": "6px",
       },
     },
   },

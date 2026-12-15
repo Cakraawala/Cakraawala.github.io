@@ -26,7 +26,7 @@ function CopyButton({ text }: { text: string }) {
   return (
     <button
       onClick={copy}
-      className="p-1.5 rounded-lg text-muted hover:text-soft hover:bg-white/[0.06] transition-all"
+      className="p-1.5 rounded-lg text-muted hover:text-soft hover:bg-ink/5 transition-all"
     >
       {copied ? <Check size={13} className="text-primary" /> : <Copy size={13} />}
     </button>
@@ -89,7 +89,7 @@ export default function TimestampPage() {
             value={tsInput}
             onChange={(e) => setTsInput(e.target.value)}
             placeholder="Masukkan Unix timestamp (e.g. 1710000000)"
-            className="w-full bg-bg border border-line rounded-xl px-4 py-3 text-soft font-mono text-sm focus:outline-none focus:border-white/20 transition-colors placeholder:text-muted/30"
+            className="w-full bg-bg border border-line rounded-xl px-4 py-3 text-soft font-mono text-sm focus:outline-none focus:border-ink transition-colors placeholder:text-muted/30"
           />
           {tsInput && (
             <div className="flex items-start justify-between bg-bg rounded-xl px-4 py-3 border border-line">
@@ -112,7 +112,7 @@ export default function TimestampPage() {
                 <button
                   key={preset}
                   onClick={() => setTsInput(String(val))}
-                  className="px-3 py-1.5 rounded-lg bg-bg border border-line text-xs text-muted hover:text-soft hover:border-white/10 transition-all font-mono"
+                  className="px-3 py-1.5 rounded-lg bg-bg border border-line text-xs text-muted hover:text-soft hover:border-ink/40 transition-all font-mono"
                 >
                   {preset}
                 </button>
@@ -128,7 +128,7 @@ export default function TimestampPage() {
             type="datetime-local"
             value={dateInput}
             onChange={(e) => setDateInput(e.target.value)}
-            className="w-full bg-bg border border-line rounded-xl px-4 py-3 text-soft font-mono text-sm focus:outline-none focus:border-white/20 transition-colors"
+            className="w-full bg-bg border border-line rounded-xl px-4 py-3 text-soft font-mono text-sm focus:outline-none focus:border-ink transition-colors"
           />
           {dateInput && (
             <div className="flex items-start justify-between bg-bg rounded-xl px-4 py-3 border border-line">

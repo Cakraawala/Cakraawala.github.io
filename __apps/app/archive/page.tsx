@@ -26,14 +26,14 @@ export default function ArchivePage() {
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
           <a
             href="/archive/index.html"
-            className="flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-primary text-white font-semibold text-sm hover:bg-indigo-500 transition-all hover:shadow-lg hover:shadow-primary/30"
+            className="flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-primary text-white font-semibold text-sm hover:bg-accent transition-all hover:shadow-lg hover:shadow-primary/30"
           >
             <ExternalLink size={15} />
             View Archive
           </a>
           <Link
             href="/"
-            className="flex items-center justify-center gap-2 px-6 py-3 rounded-xl border border-white/10 text-soft/70 font-semibold text-sm hover:border-accent/40 hover:text-accent transition-all"
+            className="flex items-center justify-center gap-2 px-6 py-3 rounded-xl border border-line text-soft/70 font-semibold text-sm hover:border-accent/40 hover:text-accent transition-all"
           >
             <ArrowLeft size={15} />
             Back to Main Site

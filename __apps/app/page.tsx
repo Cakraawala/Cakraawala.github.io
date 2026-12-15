@@ -1,21 +1,15 @@
-import Hero from "@/components/Hero";
-import About from "@/components/About";
-import Skills from "@/components/Skills";
-import Projects from "@/components/Projects";
-import Experience from "@/components/Experience";
-import Contact from "@/components/Contact";
-import Footer from "@/components/Footer";
+import Hero from "@/components/home/Hero";
+import Stack from "@/components/home/Stack";
+import Work from "@/components/home/Work";
+import Experience from "@/components/home/Experience";
 
 export default function Home() {
   return (
-    <main className="bg-bg min-h-screen">
+    <main>
       <Hero />
-      <About />
-      <Skills />
-      <Projects />
+      <Stack />
+      <Work />
       <Experience />
-      <Contact />
-      <Footer />
     </main>
   );
 }

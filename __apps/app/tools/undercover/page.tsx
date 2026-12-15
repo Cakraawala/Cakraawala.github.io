@@ -104,7 +104,7 @@ function CountStepper({
             <button
                 onClick={onDec}
                 disabled={disabled}
-                className="w-8 h-8 rounded-lg border border-line bg-bg flex items-center justify-center text-muted hover:text-soft hover:border-white/10 transition-all disabled:opacity-30"
+                className="w-8 h-8 rounded-lg border border-line bg-bg flex items-center justify-center text-muted hover:text-soft hover:border-ink/40 transition-all disabled:opacity-30"
             >
                 <Minus size={14} />
             </button>
@@ -112,7 +112,7 @@ function CountStepper({
             <button
                 onClick={onInc}
                 disabled={disabled}
-                className="w-8 h-8 rounded-lg border border-line bg-bg flex items-center justify-center text-muted hover:text-soft hover:border-white/10 transition-all disabled:opacity-30"
+                className="w-8 h-8 rounded-lg border border-line bg-bg flex items-center justify-center text-muted hover:text-soft hover:border-ink/40 transition-all disabled:opacity-30"
             >
                 <Plus size={14} />
             </button>
@@ -433,7 +433,7 @@ export default function Undercover() {
                         </div>
                     </div>
 
-                    <button onClick={resetGame} className="w-full flex items-center justify-center gap-2 py-3 rounded-xl border border-line text-muted text-sm font-mono hover:text-soft hover:border-white/10 transition-all">
+                    <button onClick={resetGame} className="w-full flex items-center justify-center gap-2 py-3 rounded-xl border border-line text-muted text-sm font-mono hover:text-soft hover:border-ink/40 transition-all">
                         <RotateCcw size={14} /> Main Lagi / Reset
                     </button>
                 </div>
@@ -455,7 +455,7 @@ export default function Undercover() {
                             <div className="flex gap-3">
                                 <button
                                     onClick={() => setConfirmVotePlayer(null)}
-                                    className="flex-1 py-2.5 rounded-xl border border-line text-muted text-xs font-mono hover:text-soft hover:bg-white/5 transition-all"
+                                    className="flex-1 py-2.5 rounded-xl border border-line text-muted text-xs font-mono hover:text-soft hover:bg-ink/5 transition-all"
                                 >
                                     Batal
                                 </button>
@@ -655,7 +655,7 @@ export default function Undercover() {
 
                                     <button
                                         onClick={handleDoneViewing}
-                                        className="w-full py-3 rounded-xl bg-surface border border-line text-soft text-sm font-mono flex items-center justify-center gap-2 hover:border-white/10 hover:bg-white/5 transition-all active:scale-95"
+                                        className="w-full py-3 rounded-xl bg-surface border border-line text-soft text-sm font-mono flex items-center justify-center gap-2 hover:border-ink/40 hover:bg-ink/5 transition-all active:scale-95"
                                     >
                                         {currentPickerIdx < players.length - 1 ? (
                                             <>Sudah hafal, giliran berikutnya →</>
@@ -818,7 +818,7 @@ export default function Undercover() {
                                     }}
                                     placeholder={`Pemain ${i + 1}`}
                                     maxLength={20}
-                                    className="w-full pl-12 pr-3 py-2.5 rounded-xl bg-bg border border-line text-soft text-sm font-mono focus:outline-none focus:border-white/20 placeholder:text-muted/30 transition-colors"
+                                    className="w-full pl-12 pr-3 py-2.5 rounded-xl bg-bg border border-line text-soft text-sm font-mono focus:outline-none focus:border-ink placeholder:text-muted/30 transition-colors"
                                 />
                             </div>
                         ))}

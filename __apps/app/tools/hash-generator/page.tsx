@@ -24,7 +24,7 @@ function CopyButton({ text }: { text: string }) {
   return (
     <button
       onClick={() => { navigator.clipboard.writeText(text); setCopied(true); setTimeout(() => setCopied(false), 1500); }}
-      className="p-1.5 rounded-lg text-muted hover:text-soft hover:bg-white/[0.06] transition-all flex-shrink-0"
+      className="p-1.5 rounded-lg text-muted hover:text-soft hover:bg-ink/5 transition-all flex-shrink-0"
     >
       {copied ? <Check size={13} className="text-primary" /> : <Copy size={13} />}
     </button>
@@ -68,7 +68,7 @@ export default function HashGeneratorPage() {
             onChange={(e) => handleChange(e.target.value)}
             placeholder="Ketik atau paste teks di sini..."
             rows={4}
-            className="w-full bg-bg border border-line rounded-xl px-4 py-3 text-soft text-sm font-mono resize-none focus:outline-none focus:border-white/20 transition-colors placeholder:text-muted/30"
+            className="w-full bg-bg border border-line rounded-xl px-4 py-3 text-soft text-sm font-mono resize-none focus:outline-none focus:border-ink transition-colors placeholder:text-muted/30"
           />
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">

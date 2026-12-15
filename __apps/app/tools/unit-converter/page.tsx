@@ -88,7 +88,7 @@ export default function UnitConverterPage() {
               className={`px-4 py-1.5 rounded-full text-xs font-mono border transition-all duration-200 ${
                 category === c.key
                   ? "bg-primary/10 border-primary/40 text-primary"
-                  : "bg-surface border-line text-muted hover:text-soft hover:border-white/10"
+                  : "bg-surface border-line text-muted hover:text-soft hover:border-ink/40"
               }`}
             >
               {c.label}
@@ -105,7 +105,7 @@ export default function UnitConverterPage() {
               value={inputValue}
               onChange={(e) => setInputValue(e.target.value)}
               placeholder="0"
-              className="w-full bg-bg border border-line rounded-xl px-4 py-3 text-soft text-2xl font-mono focus:outline-none focus:border-white/20 transition-colors placeholder:text-muted/30"
+              className="w-full bg-bg border border-line rounded-xl px-4 py-3 text-soft text-2xl font-mono focus:outline-none focus:border-ink transition-colors placeholder:text-muted/30"
             />
           </div>
           <div className="sm:min-w-[190px]">
@@ -113,7 +113,7 @@ export default function UnitConverterPage() {
             <select
               value={fromUnit}
               onChange={(e) => setFromUnit(e.target.value)}
-              className="w-full bg-bg border border-line rounded-xl px-4 py-3 text-soft text-sm focus:outline-none focus:border-white/20 transition-colors cursor-pointer"
+              className="w-full bg-bg border border-line rounded-xl px-4 py-3 text-soft text-sm focus:outline-none focus:border-ink transition-colors cursor-pointer"
             >
               {currentUnits.map((u) => (
                 <option key={u.key} value={u.key}>
@@ -145,7 +145,7 @@ export default function UnitConverterPage() {
                 className={`flex items-center justify-between p-4 rounded-xl border transition-all duration-200 text-left group ${
                   isSource
                     ? "bg-primary/10 border-primary/30 cursor-default"
-                    : "bg-surface border-line hover:border-white/10 hover:bg-white/[0.04] cursor-pointer"
+                    : "bg-surface border-line hover:border-ink/40 hover:bg-ink/5 cursor-pointer"
                 }`}
               >
                 <div>

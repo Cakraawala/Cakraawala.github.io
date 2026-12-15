@@ -1,0 +1,371 @@
+/**
+ * Registry of every tool & minigame shown on /tools (and counted on the home page).
+ * Array order = display order. A new tool needs an entry here to appear in the hub.
+ */
+import {
+  Calculator,
+  Weight,
+  Timer,
+  Palette,
+  Hash,
+  Code2,
+  Ruler,
+  Thermometer,
+  Binary,
+  Globe,
+  KeyRound,
+  Link2,
+  FileKey,
+  Shuffle,
+  Keyboard,
+  Brain,
+  Grid3X3,
+  Flame,
+  ArrowLeftRight,
+  HelpCircle,
+  Wifi,
+  Percent,
+  Receipt,
+  CalendarDays,
+  HardDrive,
+  Fingerprint,
+  Bot,
+  Gamepad2,
+  Dices,
+  TrendingDown,
+  Target,
+  BarChart2,
+  FlashlightOff,
+  type LucideIcon,
+} from "lucide-react";
+
+export type Category = "tool" | "minigame";
+export type Status = "ready" | "soon";
+
+export const ALL_TAGS = ["converter", "generator", "formatter", "decoder", "encoder", "crypto", "text", "math", "network", "utility", "team", "fun", "game", "finance"] as const;
+export type Tag = typeof ALL_TAGS[number];
+
+export interface ToolItem {
+  label: string;
+  desc: string;
+  icon: LucideIcon;
+  href: string;
+  status: Status;
+  category: Category;
+  tags: Tag[];
+}
+
+export const TOOLS: ToolItem[] = [
+    // ── Tools: General / Everyday (top) ───────────────────────────────────
+    {
+      label: "Internet Speed Test",
+      desc: "Cek kecepatan download, upload, dan latency koneksi internetmu.",
+      icon: Wifi,
+      href: "/tools/internet-speed",
+      status: "ready",
+      category: "tool",
+      tags: ["network", "utility"],
+    },
+    {
+      label: "Random Picker",
+      desc: "Pilih item acak dari daftar - dengan pembagian tim & balancing gender.",
+      icon: Shuffle,
+      href: "/tools/random-picker",
+      status: "ready",
+      category: "tool",
+      tags: ["utility", "fun", "team"],
+    },
+    {
+      label: "Typing Speed Test",
+      desc: "Uji kecepatan & akurasi mengetikmu - Indonesia, English, atau campur.",
+      icon: Keyboard,
+      href: "/tools/typing-speed",
+      status: "ready",
+      category: "minigame",
+      tags: ["game", "text"],
+    },
+    {
+      label: "Truth Or Dare",
+      desc: "Pertanyaan jujur atau tantangan seru buat kamu dan teman.",
+      icon: Flame,
+      href: "/tools/truth-or-dare",
+      status: "ready",
+      category: "minigame",
+      tags: ["game", "fun"],
+    },
+    {
+      label: "Undercover",
+      desc: "Setiap pemain secara bergiliran memberikan satu kata atau satu kalimat pendek yang mendeskripsikan kata yang mereka pegang.",
+      icon: FlashlightOff,
+      href: "/tools/undercover",
+      status: "ready",
+      category: "minigame",
+      tags: ["game", "fun"],
+    },
+
+    {
+      label: "Loan / Interest Calculator",
+      desc: "Simulasi cicilan kredit (anuitas / flat) dengan jadwal angsuran lengkap.",
+      icon: Percent,
+      href: "/tools/loan-calculator",
+      status: "ready",
+      category: "tool",
+      tags: ["finance", "math", "utility"],
+    },
+    {
+      label: "Split Bill Calculator",
+      desc: "Hitung pembagian tagihan restoran termasuk pajak dan tips untuk banyak orang.",
+      icon: Receipt,
+      href: "/tools/split-bill",
+      status: "ready",
+      category: "tool",
+      tags: ["finance", "utility", "math"],
+    },
+    {
+      label: "Password Generator",
+      desc: "Buat password acak yang kuat dengan cek skor kekuatannya.",
+      icon: KeyRound,
+      href: "/tools/password-generator",
+      status: "ready",
+      category: "tool",
+      tags: ["generator", "crypto"],
+    },
+    {
+      label: "Weight Converter",
+      desc: "Konversi satuan berat: kg, lbs, gram, ounce, dan lainnya.",
+      icon: Weight,
+      href: "/tools/weight-converter",
+      status: "ready",
+      category: "tool",
+      tags: ["converter"],
+    },
+    {
+      label: "Temperature Converter",
+      desc: "Konversi Celsius, Fahrenheit, dan Kelvin secara instan.",
+      icon: Thermometer,
+      href: "/tools/temperature",
+      status: "ready",
+      category: "tool",
+      tags: ["converter"],
+    },
+    {
+      label: "Color Picker",
+      desc: "Konversi antara HEX, RGB, HSL, dan preview warna secara langsung.",
+      icon: Palette,
+      href: "/tools/color-picker",
+      status: "ready",
+      category: "tool",
+      tags: ["converter", "utility"],
+    },
+    {
+      label: "Unit Converter",
+      desc: "Konversi panjang, luas, volume - meter, inch, feet, dan lainnya.",
+      icon: Ruler,
+      href: "/tools/unit-converter",
+      status: "ready",
+      category: "tool",
+      tags: ["converter"],
+    },
+    {
+      label: "Timezone Converter",
+      desc: "Bandingkan waktu di berbagai zona waktu dunia secara bersamaan.",
+      icon: Globe,
+      href: "/tools/timezone",
+      status: "ready",
+      category: "tool",
+      tags: ["converter", "network"],
+    },
+    {
+      label: "Timestamp Converter",
+      desc: "Konversi Unix timestamp ke tanggal/waktu dan sebaliknya.",
+      icon: Timer,
+      href: "/tools/timestamp",
+      status: "ready",
+      category: "tool",
+      tags: ["converter", "utility"],
+    },
+    {
+      label: "Age Calculator",
+      desc: "Hitung usia tepat, jadwal ulang tahun berikutnya, zodiak, dan shio.",
+      icon: CalendarDays,
+      href: "/tools/age-calculator",
+      status: "ready",
+      category: "tool",
+      tags: ["utility", "converter"],
+    },
+    {
+      label: "File Size Converter",
+      desc: "Konversi ukuran file: Bit, Byte, KB, MB, GB, TB, PB secara instan.",
+      icon: HardDrive,
+      href: "/tools/file-size",
+      status: "ready",
+      category: "tool",
+      tags: ["converter", "utility"],
+    },
+
+
+
+    // ── Tools: Calculator (middle) ────────────────────────────────────────
+    {
+      label: "Calculator",
+      desc: "Kalkulator serbaguna untuk operasi matematika dasar dan lanjutan.",
+      icon: Calculator,
+      href: "/tools/calculator",
+      status: "ready",
+      category: "tool",
+      tags: ["utility", "math"],
+    },
+
+    // ── Tools: Developer / Technical (toward end) ─────────────────────────
+    {
+      label: "UUID Generator",
+      desc: "Generate UUID v4 acak dalam jumlah banyak sekaligus, dengan opsi format.",
+      icon: Fingerprint,
+      href: "/tools/uuid-generator",
+      status: "ready",
+      category: "tool",
+      tags: ["generator", "utility", "crypto"],
+    },
+    {
+      label: "Fake Data Generator",
+      desc: "Buat data dummy Indonesia (nama, email, NIK, alamat) untuk testing.",
+      icon: Bot,
+      href: "/tools/fake-data",
+      status: "ready",
+      category: "tool",
+      tags: ["generator", "utility", "text"],
+    },
+    {
+      label: "JSON Formatter",
+      desc: "Format, minify, dan validasi JSON dengan syntax highlighting.",
+      icon: Code2,
+      href: "/tools/json-formatter",
+      status: "ready",
+      category: "tool",
+      tags: ["formatter", "text", "utility"],
+    },
+    {
+      label: "Hash Generator",
+      desc: "Generate hash SHA-1, SHA-256, SHA-384, SHA-512 dari teks input.",
+      icon: Hash,
+      href: "/tools/hash-generator",
+      status: "ready",
+      category: "tool",
+      tags: ["generator", "crypto", "text"],
+    },
+    {
+      label: "Base Converter",
+      desc: "Konversi bilangan antara biner, oktal, desimal, dan heksadesimal.",
+      icon: Binary,
+      href: "/tools/base-converter",
+      status: "ready",
+      category: "tool",
+      tags: ["converter", "math"],
+    },
+    {
+      label: "URL Encoder / Decoder",
+      desc: "Encode atau decode URL dan query string dengan mudah.",
+      icon: Link2,
+      href: "/tools/url-encoder",
+      status: "ready",
+      category: "tool",
+      tags: ["encoder", "decoder", "text"],
+    },
+    {
+      label: "JWT Decoder",
+      desc: "Decode dan inspect payload JWT token tanpa verifikasi.",
+      icon: FileKey,
+      href: "/tools/jwt-decoder",
+      status: "ready",
+      category: "tool",
+      tags: ["decoder", "crypto", "text"],
+    },
+
+    // ── Minigames (ready) ──────────────────────────────────────────────────
+
+    {
+      label: "You Can't Win",
+      desc: "Spin mesin slot yang sudah dimanipulasi - pelajari mengapa kamu tidak pernah bisa menang.",
+      icon: Gamepad2,
+      href: "/tools/cant-win",
+      status: "ready",
+      category: "minigame",
+      tags: ["game", "fun"],
+    },
+    {
+      label: "Rigged RNG Simulator",
+      desc: "Pilih angka dan lihat perbedaan peluang asli vs hasil yang dimanipulasi kasino.",
+      icon: Dices,
+      href: "/tools/rigged-rng",
+      status: "ready",
+      category: "minigame",
+      tags: ["game", "math"],
+    },
+    {
+      label: "Money Drain Simulator",
+      desc: "Mulai dari Rp 1 juta - lihat grafik saldo yang selalu turun meski ada kemenangan kecil.",
+      icon: TrendingDown,
+      href: "/tools/money-drain",
+      status: "ready",
+      category: "minigame",
+      tags: ["game", "finance"],
+    },
+    {
+      label: "Near Miss Psychology",
+      desc: "Animasi slot yang selalu hampir jackpot - teknik adiksi yang disengaja.",
+      icon: Target,
+      href: "/tools/near-miss",
+      status: "ready",
+      category: "minigame",
+      tags: ["game", "fun"],
+    },
+    {
+      label: "House Always Wins",
+      desc: "Simulasi 1.000 pemain - 90%+ selalu rugi, kasino selalu untung.",
+      icon: BarChart2,
+      href: "/tools/house-wins",
+      status: "ready",
+      category: "minigame",
+      tags: ["game", "math", "finance"],
+    },
+
+    // ── Soon (all at bottom) ──────────────────────────────────────────────
+    {
+      label: "Memory Card Game",
+      desc: "Temukan pasangan kartu yang cocok, uji daya ingatmu!",
+      icon: Brain,
+      href: "/tools/memory-card",
+      status: "soon",
+      category: "minigame",
+      tags: ["game"],
+    },
+    {
+      label: "Mini Puzzle",
+      desc: "Susun ulang potongan gambar ke posisi yang benar.",
+      icon: Grid3X3,
+      href: "/tools/mini-puzzle",
+      status: "soon",
+      category: "minigame",
+      tags: ["game"],
+    },
+    {
+      label: "Would You Rather",
+      desc: "Pilih salah satu dari dua pilihan yang sama-sama susah.",
+      icon: ArrowLeftRight,
+      href: "/tools/would-you-rather",
+      status: "soon",
+      category: "minigame",
+      tags: ["game", "fun"],
+    },
+    {
+      label: "Random Question",
+      desc: "Generator pertanyaan acak untuk ngobrol dan saling mengenal.",
+      icon: HelpCircle,
+      href: "/tools/random-question",
+      status: "soon",
+      category: "minigame",
+      tags: ["game", "fun"],
+    },
+];
+
+export const READY_TOOLS = TOOLS.filter((t) => t.status === "ready");

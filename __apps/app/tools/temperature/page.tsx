@@ -85,7 +85,7 @@ export default function TemperaturePage() {
                   value={values[key]}
                   onChange={(e) => handleChange(key, e.target.value)}
                   placeholder="0"
-                  className="flex-1 bg-bg border border-line rounded-xl px-4 py-3 text-soft text-2xl font-mono focus:outline-none focus:border-white/20 transition-colors placeholder:text-muted/30"
+                  className="flex-1 bg-bg border border-line rounded-xl px-4 py-3 text-soft text-2xl font-mono focus:outline-none focus:border-ink transition-colors placeholder:text-muted/30"
                 />
                 <span className={`text-2xl font-mono font-bold ${color} w-12 text-right`}>
                   {symbol}
@@ -103,7 +103,7 @@ export default function TemperaturePage() {
               <button
                 key={p.label}
                 onClick={() => applyPreset(p.celsius)}
-                className="px-3 py-1.5 rounded-xl bg-surface border border-line text-muted text-xs font-mono hover:text-soft hover:border-white/10 transition-all"
+                className="px-3 py-1.5 rounded-xl bg-surface border border-line text-muted text-xs font-mono hover:text-soft hover:border-ink/40 transition-all"
               >
                 {p.label}
                 <span className="ml-1.5 text-primary opacity-70">{p.celsius}°C</span>

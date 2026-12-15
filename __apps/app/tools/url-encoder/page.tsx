@@ -102,7 +102,7 @@ export default function UrlEncoderPage() {
               className={`w-full flex items-start gap-3 p-3.5 rounded-xl border text-left transition-all ${
                 encType === t.key
                   ? "bg-primary/10 border-primary/30"
-                  : "bg-surface border-line hover:border-white/10"
+                  : "bg-surface border-line hover:border-ink/40"
               }`}
             >
               <span className={`mt-0.5 w-3.5 h-3.5 rounded-full border-2 flex-shrink-0 ${encType === t.key ? "border-primary bg-primary/30" : "border-muted/40"}`} />
@@ -123,7 +123,7 @@ export default function UrlEncoderPage() {
               className={`px-5 py-2 rounded-xl text-xs font-mono border transition-all capitalize ${
                 mode === m
                   ? "bg-primary/10 border-primary/40 text-primary"
-                  : "bg-surface border-line text-muted hover:text-soft hover:border-white/10"
+                  : "bg-surface border-line text-muted hover:text-soft hover:border-ink/40"
               }`}
             >
               {m === "encode" ? "↑ Encode" : "↓ Decode"}
@@ -156,7 +156,7 @@ export default function UrlEncoderPage() {
               rows={6}
               placeholder="Masukkan teks di sini..."
               spellCheck={false}
-              className="w-full bg-bg border border-line rounded-xl px-4 py-3 text-soft text-sm font-mono focus:outline-none focus:border-white/20 transition-colors resize-none placeholder:text-muted/30 leading-relaxed"
+              className="w-full bg-bg border border-line rounded-xl px-4 py-3 text-soft text-sm font-mono focus:outline-none focus:border-ink transition-colors resize-none placeholder:text-muted/30 leading-relaxed"
             />
           </div>
 
@@ -164,7 +164,7 @@ export default function UrlEncoderPage() {
           <div className="flex items-center justify-center">
             <button
               onClick={swap}
-              className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-surface border border-line text-muted text-xs font-mono hover:text-soft hover:border-white/10 transition-all"
+              className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-surface border border-line text-muted text-xs font-mono hover:text-soft hover:border-ink/40 transition-all"
             >
               {mode === "encode" ? <ArrowDown size={13} /> : <ArrowUp size={13} />}
               Swap & Balik Mode
@@ -204,7 +204,7 @@ export default function UrlEncoderPage() {
               <button
                 key={ex.label}
                 onClick={() => handleInput(ex.text)}
-                className="px-3 py-1.5 rounded-xl bg-surface border border-line text-muted text-xs font-mono hover:text-soft hover:border-white/10 transition-all"
+                className="px-3 py-1.5 rounded-xl bg-surface border border-line text-muted text-xs font-mono hover:text-soft hover:border-ink/40 transition-all"
               >
                 {ex.label}
               </button>

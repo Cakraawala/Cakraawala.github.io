@@ -105,7 +105,7 @@ export default function JwtDecoderPage() {
             rows={4}
             placeholder="Paste JWT token di sini... (format: xxxxx.yyyyy.zzzzz)"
             spellCheck={false}
-            className="w-full bg-bg border border-line rounded-xl px-4 py-3 text-soft text-xs font-mono focus:outline-none focus:border-white/20 transition-colors resize-none placeholder:text-muted/30 leading-relaxed break-all"
+            className="w-full bg-bg border border-line rounded-xl px-4 py-3 text-soft text-xs font-mono focus:outline-none focus:border-ink transition-colors resize-none placeholder:text-muted/30 leading-relaxed break-all"
           />
         </div>
 

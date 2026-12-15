@@ -101,7 +101,7 @@ export default function TimezoneConverterPage() {
             return (
               <div
                 key={tz}
-                className="group bg-surface border border-line rounded-xl p-4 flex items-center justify-between hover:border-white/10 transition-all"
+                className="group bg-surface border border-line rounded-xl p-4 flex items-center justify-between hover:border-ink/40 transition-all"
               >
                 <div>
                   <div className="flex items-center gap-2 mb-1">
@@ -136,7 +136,7 @@ export default function TimezoneConverterPage() {
           {!showPicker ? (
             <button
               onClick={() => setShowPicker(true)}
-              className="w-full flex items-center justify-center gap-2 p-3.5 rounded-xl border border-dashed border-line text-muted text-xs font-mono hover:text-soft hover:border-white/20 transition-all"
+              className="w-full flex items-center justify-center gap-2 p-3.5 rounded-xl border border-dashed border-line text-muted text-xs font-mono hover:text-soft hover:border-ink/40 transition-all"
             >
               <Plus size={13} /> Tambah timezone
             </button>
@@ -148,7 +148,7 @@ export default function TimezoneConverterPage() {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Cari timezone... (contoh: Tokyo, Paris)"
-                className="w-full bg-bg border border-line rounded-xl px-4 py-2.5 text-soft text-sm font-mono focus:outline-none focus:border-white/20 transition-colors placeholder:text-muted/30"
+                className="w-full bg-bg border border-line rounded-xl px-4 py-2.5 text-soft text-sm font-mono focus:outline-none focus:border-ink transition-colors placeholder:text-muted/30"
               />
               {search && (
                 <div className="max-h-48 overflow-y-auto space-y-1">
@@ -159,7 +159,7 @@ export default function TimezoneConverterPage() {
                       <button
                         key={tz}
                         onClick={() => addZone(tz)}
-                        className="w-full text-left px-3 py-2 rounded-lg text-sm font-mono text-muted hover:text-soft hover:bg-white/[0.04] transition-colors"
+                        className="w-full text-left px-3 py-2 rounded-lg text-sm font-mono text-muted hover:text-soft hover:bg-ink/5 transition-colors"
                       >
                         {tz}
                         <span className="ml-2 text-[10px] text-muted/50">{getOffset(tz, now)}</span>

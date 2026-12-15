@@ -226,7 +226,7 @@ export default function InternetSpeedPage() {
             className={`px-8 py-3 rounded-xl font-semibold text-sm transition-all ${
               isRunning
                 ? "bg-red-500/10 border border-red-500/20 text-red-400 hover:bg-red-500/20"
-                : "bg-primary text-white hover:bg-blue-500"
+                : "bg-primary text-white hover:bg-accent"
             }`}
           >
             {isRunning ? "Stop" : phase === "done" ? (
