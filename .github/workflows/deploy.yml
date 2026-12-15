@@ -3,15 +3,24 @@ name: Deploy Next.js to GitHub Pages
 on:
   push:
     branches: ["master"]
+  workflow_dispatch:
 
 permissions:
   contents: read
   pages: write
   id-token: write
 
+# Only one deploy at a time; a newer push cancels an older run that is still building.
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
 jobs:
   build:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: __apps
 
     steps:
       - name: Checkout
@@ -20,26 +29,31 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 18
+          node-version: 22
+          cache: npm
+          cache-dependency-path: __apps/package-lock.json
 
       - name: Install dependencies
-        run: |
-          cd __apps
-          npm install
+        run: npm ci
 
-      - name: Build project
-        run: |
-          cd __apps
-          npm run build
+      - name: Lint
+        run: npm run lint
 
-      - name: Export static files
-        run: |
-          cp -r __apps/out/* .
+      # Money math, parsers, game rules and dataset integrity (tests/*.test.ts)
+      - name: Test
+        run: npm test
 
+      - name: Build (static export to __apps/out)
+        run: npm run build
+
+      - name: Disable Jekyll on Pages
+        run: touch out/.nojekyll
+
+      # Upload only the build output (not the whole repo / node_modules)
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: __apps/out
 
   deploy:
     needs: build
