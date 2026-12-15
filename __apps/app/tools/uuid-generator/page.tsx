@@ -101,7 +101,7 @@ export default function UUIDGeneratorPage() {
                 />
                 <button
                   onClick={generate}
-                  className="flex items-center gap-2 bg-primary text-white px-4 py-2 rounded-lg text-sm font-medium hover:opacity-90 transition-opacity"
+                  className="flex items-center gap-2 bg-primary text-bg px-4 py-2 rounded-lg text-sm font-medium hover:opacity-90 transition-opacity"
                 >
                   <RefreshCw size={14} />
                   Generate

@@ -310,7 +310,7 @@ export default function RandomPickerPage() {
             <button
               onClick={run}
               disabled={valid.length === 0}
-              className="w-full flex items-center justify-center gap-2 py-3.5 rounded-2xl bg-primary text-white text-sm font-semibold hover:bg-accent transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+              className="w-full flex items-center justify-center gap-2 py-3.5 rounded-2xl bg-primary text-bg text-sm font-semibold hover:bg-accent transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
             >
               <RefreshCw size={15} />
               {mode === "teams" ? "Bagi tim" : "Acak sekarang"}

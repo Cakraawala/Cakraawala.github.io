@@ -56,7 +56,7 @@ export default function RouteProgress() {
   return (
     <div className="fixed inset-x-0 top-0 z-[100] h-[3px] pointer-events-none" aria-hidden="true">
       <div
-        className="h-full bg-maroon shadow-[0_0_8px_#8B1E1E] transition-[width,opacity] duration-200 ease-out"
+        className="h-full bg-maroon shadow-[0_0_8px_rgb(var(--maroon))] transition-[width,opacity] duration-200 ease-out"
         style={{ width: `${progress}%`, opacity: progress >= 100 ? 0 : 1 }}
       />
     </div>

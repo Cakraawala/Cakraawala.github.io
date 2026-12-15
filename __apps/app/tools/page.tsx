@@ -3,23 +3,26 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { ArrowRight, Search, X } from "lucide-react";
-import { GROUPS, READY_TOOLS, type Group, type ToolItem } from "@/data/tools";
+import { GROUPS, READY_TOOLS, isNewTool, type Group, type ToolItem } from "@/data/tools";
 
 type Filter = "all" | Group;
 
-function ToolCard({ item }: { item: ToolItem }) {
+function ToolCard({ item, isNew }: { item: ToolItem; isNew: boolean }) {
   const Icon = item.icon;
   return (
     <Link
       href={`${item.href}/`}
-      className="group flex flex-col gap-3 rounded-lg border border-line bg-surface p-4 transition-all hover:border-ink hover:shadow-[3px_3px_0_#111] focus-visible:border-ink"
+      className="group flex flex-col gap-3 rounded-lg border border-line bg-surface p-4 transition-all hover:border-ink hover:shadow-[3px_3px_0_rgb(var(--ink))] focus-visible:border-ink"
     >
       <div className="flex items-start gap-3">
         <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-md bg-ink text-bg">
           <Icon size={19} />
         </span>
         <div className="min-w-0">
-          <h3 className="font-semibold leading-tight">{item.label}</h3>
+          <h3 className="font-semibold leading-tight">
+            {item.label}
+            {isNew && <span className="ml-2 inline-block rounded-full bg-maroon px-2 py-0.5 align-middle text-[11px] font-semibold text-bg">Baru</span>}
+          </h3>
           <p className="mt-1 text-sm text-muted leading-snug">{item.desc}</p>
         </div>
       </div>
@@ -33,6 +36,9 @@ function ToolCard({ item }: { item: ToolItem }) {
 export default function ToolsPage() {
   const [filter, setFilter] = useState<Filter>("all");
   const [search, setSearch] = useState("");
+  // decided at build time so the static HTML already contains the "new" section (no layout shift);
+  // badges expire on the first deploy after NEW_DAYS
+  const now: number | null = Number(process.env.NEXT_PUBLIC_BUILD_TIME) || null;
 
   const q = search.trim().toLowerCase();
   const matches = useMemo(
@@ -63,7 +69,7 @@ export default function ToolsPage() {
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Cari tool, misalnya: cicilan, json, tim"
             aria-label="Cari tool"
-            className="w-full rounded-lg border border-ink bg-bg py-3 pl-10 pr-10 text-base focus:outline-none focus:shadow-[3px_3px_0_#8B1E1E]"
+            className="w-full rounded-lg border border-ink bg-bg py-3 pl-10 pr-10 text-base focus:outline-none focus:shadow-[3px_3px_0_rgb(var(--maroon))]"
           />
           {search && (
             <button onClick={() => setSearch("")} aria-label="Hapus pencarian" className="absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-ink">
@@ -108,7 +114,12 @@ export default function ToolsPage() {
             </button>
           </div>
         ) : (
-          sections.map((g) => (
+          [
+            ...(now !== null && filter === "all" && !q && READY_TOOLS.some((t) => isNewTool(t, now))
+              ? [{ key: "new" as const, label: "Baru ditambahkan", desc: "Tool dan game terbaru", items: READY_TOOLS.filter((t) => isNewTool(t, now)) }]
+              : []),
+            ...sections,
+          ].map((g) => (
             <section key={g.key} aria-labelledby={`g-${g.key}`}>
               <div className="mb-4 flex items-baseline justify-between gap-3 border-b border-line pb-2">
                 <h2 id={`g-${g.key}`} className="text-xl font-bold">
@@ -118,7 +129,7 @@ export default function ToolsPage() {
               </div>
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {g.items.map((t) => (
-                  <ToolCard key={t.href} item={t} />
+                  <ToolCard key={t.href} item={t} isNew={now !== null && isNewTool(t, now)} />
                 ))}
               </div>
             </section>

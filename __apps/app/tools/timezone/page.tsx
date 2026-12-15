@@ -143,7 +143,7 @@ export default function TimezoneConverterPage() {
                   aria-label="Jam"
                   value={Number(pickLocal.slice(11, 13))}
                   onChange={(e) => setHour(Number(e.target.value))}
-                  className="w-full accent-[#8B1E1E]"
+                  className="w-full accent-maroon"
                 />
                 <div className="flex justify-between text-[10px] text-muted">
                   <span>00</span>

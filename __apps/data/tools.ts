@@ -57,6 +57,8 @@ export const GROUPS: { key: Group; label: string; desc: string }[] = [
 
 export interface ToolItem {
   group: Group;
+  /** ISO date the tool was added; shows a "Baru" badge for NEW_DAYS days. */
+  addedAt?: string;
   label: string;
   desc: string;
   icon: LucideIcon;
@@ -165,6 +167,7 @@ export const TOOLS: ToolItem[] = [
       icon: Ruler,
       href: "/tools/unit-converter",
       group: "convert",
+      addedAt: "2026-12-15",
       status: "ready",
       category: "tool",
       tags: ["converter"],
@@ -302,6 +305,7 @@ export const TOOLS: ToolItem[] = [
       icon: Wallet,
       href: "/tools/gaji-bersih",
       group: "finance",
+      addedAt: "2026-12-15",
       status: "ready",
       category: "tool",
       tags: ["finance", "math"],
@@ -312,6 +316,7 @@ export const TOOLS: ToolItem[] = [
       icon: MessageCircle,
       href: "/tools/whatsapp-link",
       group: "everyday",
+      addedAt: "2026-12-15",
       status: "ready",
       category: "tool",
       tags: ["generator", "text", "utility"],
@@ -322,6 +327,7 @@ export const TOOLS: ToolItem[] = [
       icon: UserSearch,
       href: "/tools/siapa-mata-mata",
       group: "games",
+      addedAt: "2026-12-15",
       status: "ready",
       category: "minigame",
       tags: ["game", "fun"],
@@ -332,6 +338,7 @@ export const TOOLS: ToolItem[] = [
       icon: Sheet,
       href: "/tools/csv-analyzer",
       group: "dev",
+      addedAt: "2026-12-15",
       status: "ready",
       category: "tool",
       tags: ["utility", "math", "formatter"],
@@ -344,6 +351,7 @@ export const TOOLS: ToolItem[] = [
       icon: ScanEye,
       href: "/tools/judol-exposed",
       group: "edu",
+      addedAt: "2026-12-15",
       status: "ready",
       category: "minigame",
       tags: ["game", "math", "finance"],
@@ -376,6 +384,7 @@ export const TOOLS: ToolItem[] = [
       icon: ArrowLeftRight,
       href: "/tools/would-you-rather",
       group: "games",
+      addedAt: "2026-12-15",
       status: "ready",
       category: "minigame",
       tags: ["game", "fun"],
@@ -386,11 +395,16 @@ export const TOOLS: ToolItem[] = [
       icon: HelpCircle,
       href: "/tools/random-question",
       group: "games",
+      addedAt: "2026-12-15",
       status: "ready",
       category: "minigame",
       tags: ["game", "fun"],
     },
 ];
+
+/** How long a tool counts as new. */
+export const NEW_DAYS = 45;
+export const isNewTool = (t: ToolItem, now: number) => !!t.addedAt && now - Date.parse(t.addedAt) < NEW_DAYS * 86_400_000;
 
 export const READY_TOOLS = TOOLS.filter((t) => t.status === "ready");
 

@@ -1,19 +1,41 @@
 import type { Config } from "tailwindcss";
 import colors from "tailwindcss/colors";
+import plugin from "tailwindcss/plugin";
 
 /**
- * Light "inverted matrix / zine" palette (since v3).
- * Token names are kept from the old dark theme so every component keeps working:
- *   bg = paper, surface = panel, soft = ink (main text), muted = gray text,
- *   line = soft divider, primary = ink (buttons/active), accent = maroon (hover/highlight).
+ * Palette driven by CSS variables (see app/globals.css) so light and dark mode share every class.
+ * Token names are kept from the old theme so all components keep working:
+ *   bg = paper, surface = panel, soft/primary/ink = main text & solid buttons, muted = gray text,
+ *   line = divider, grid = background grid, accent/maroon = highlight, term = "online" green.
  */
-const ink = "#111111";
+const v = (name: string) => `rgb(var(--${name}) / <alpha-value>)`;
 
-// Tailwind's 300/400 shades are tuned for dark backgrounds and are too pale on paper.
-// Remap them to the 700 shade so existing classes like `text-amber-400` stay readable.
-const darken = (c: Record<string, string>) => ({ ...c, 300: c[700], 400: c[700] });
+// Tailwind's 300/400 shades are tuned for dark backgrounds. In light mode they map to the 700
+// shade (readable on paper); in dark mode they keep their light value. 700 flips the other way.
+const SHADED = ["red", "orange", "amber", "yellow", "lime", "green", "emerald", "cyan", "sky", "blue", "indigo", "violet", "purple", "pink", "rose"] as const;
+const FLIP = ["300", "400", "700"] as const;
+const shaded = (name: (typeof SHADED)[number]) => ({
+  ...(colors as unknown as Record<string, Record<string, string>>)[name],
+  ...Object.fromEntries(FLIP.map((s) => [s, v(`c-${name}-${s}`)])),
+});
+
+const hexToRgb = (hex: string) => {
+  const n = parseInt(hex.slice(1), 16);
+  return `${(n >> 16) & 255} ${(n >> 8) & 255} ${n & 255}`;
+};
+const palette = colors as unknown as Record<string, Record<string, string>>;
+const shadeVars = (mode: "light" | "dark") =>
+  Object.fromEntries(
+    SHADED.flatMap((c) =>
+      FLIP.map((s) => {
+        const src = mode === "light" ? "700" : s === "700" ? "400" : s;
+        return [`--c-${c}-${s}`, hexToRgb(palette[c][src])];
+      })
+    )
+  );
 
 const config: Config = {
+  darkMode: "class",
   content: [
     "./app/**/*.{js,ts,jsx,tsx,mdx}",
     "./components/**/*.{js,ts,jsx,tsx,mdx}",
@@ -22,33 +44,18 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        bg: "#F6F5F0",
-        surface: "#FCFBF7",
-        primary: ink,
-        accent: "#8B1E1E",
-        soft: ink,
-        muted: "#555555",
-        line: "#D6D5CE",
-        grid: "#E5E4DE",
-        ink,
-        maroon: "#8B1E1E",
-        term: "#1E5631",
-
-        red: darken(colors.red),
-        orange: darken(colors.orange),
-        amber: darken(colors.amber),
-        yellow: darken(colors.yellow),
-        lime: darken(colors.lime),
-        green: darken(colors.green),
-        emerald: darken(colors.emerald),
-        cyan: darken(colors.cyan),
-        sky: darken(colors.sky),
-        blue: darken(colors.blue),
-        indigo: darken(colors.indigo),
-        violet: darken(colors.violet),
-        purple: darken(colors.purple),
-        pink: darken(colors.pink),
-        rose: darken(colors.rose),
+        bg: v("bg"),
+        surface: v("surface"),
+        primary: v("ink"),
+        accent: v("maroon"),
+        soft: v("ink"),
+        muted: v("muted"),
+        line: v("line"),
+        grid: v("grid"),
+        ink: v("ink"),
+        maroon: v("maroon"),
+        term: v("term"),
+        ...Object.fromEntries(SHADED.map((c) => [c, shaded(c)])),
       },
       fontFamily: {
         sans: ["var(--font-sans)", "Inter", "system-ui", "sans-serif"],
@@ -69,7 +76,11 @@ const config: Config = {
       },
     },
   },
-  plugins: [],
+  plugins: [
+    plugin(({ addBase }) => {
+      addBase({ ":root": shadeVars("light"), ".dark": shadeVars("dark") });
+    }),
+  ],
 };
 
 export default config;

@@ -5,12 +5,18 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import RouteProgress from "@/components/RouteProgress";
 import PwaRegister from "@/components/PwaRegister";
+import { THEME_INIT_SCRIPT } from "@/components/ThemeToggle";
 import { SITE_URL } from "@/data/site";
 
 const sans = Space_Grotesk({ subsets: ["latin"], weight: ["400", "500", "700"], variable: "--font-sans" });
 const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500", "700"], variable: "--font-mono" });
 
-export const viewport: Viewport = { themeColor: "#111111" };
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#F6F5F0" },
+    { media: "(prefers-color-scheme: dark)", color: "#121210" },
+  ],
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -38,7 +44,11 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="id" className={`${sans.variable} ${mono.variable}`}>
+    <html lang="id" className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
+      <head>
+        {/* sets the dark class before paint to avoid a light flash */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+      </head>
       <body className="antialiased">
         <RouteProgress />
         <PwaRegister />

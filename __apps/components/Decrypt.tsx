@@ -69,7 +69,8 @@ export default function Decrypt({ text, className, auto = false, delay = 0, dura
   useEffect(() => setDisplay(text), [text]);
 
   return (
-    <span ref={ref} className={className} aria-label={text}>
+    <span ref={ref} className={className}>
+      <span className="sr-only">{text}</span>
       <span aria-hidden="true">{display}</span>
     </span>
   );

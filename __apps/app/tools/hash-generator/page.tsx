@@ -127,7 +127,7 @@ export default function HashGeneratorPage() {
         <div className="bg-surface border border-line rounded-xl p-4 space-y-3">
           <div className="flex flex-wrap items-center gap-4 text-xs font-mono">
             <label className="flex items-center gap-2 cursor-pointer">
-              <input type="checkbox" checked={useHmac} onChange={(e) => setUseHmac(e.target.checked)} className="accent-[#111]" />
+              <input type="checkbox" checked={useHmac} onChange={(e) => setUseHmac(e.target.checked)} className="accent-ink" />
               HMAC (pakai secret key)
             </label>
             <span className="flex items-center gap-1">
@@ -140,7 +140,7 @@ export default function HashGeneratorPage() {
             </span>
             {enc === "hex" && (
               <label className="flex items-center gap-2 cursor-pointer">
-                <input type="checkbox" checked={upper} onChange={(e) => setUpper(e.target.checked)} className="accent-[#111]" />
+                <input type="checkbox" checked={upper} onChange={(e) => setUpper(e.target.checked)} className="accent-ink" />
                 UPPERCASE
               </label>
             )}

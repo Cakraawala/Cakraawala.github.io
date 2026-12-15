@@ -3,6 +3,7 @@ import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { RefreshCw, Clock, Zap, Target } from "lucide-react";
 import ToolLayout from "@/components/ToolLayout";
 import { useLocalStorage } from "@/lib/useLocalStorage";
+import ShareResultButton from "@/components/ShareResultButton";
 
 // ── Word banks ────────────────────────────────────────────────────────────────
 
@@ -479,7 +480,7 @@ export default function TypingSpeedPage() {
             {gameState === "idle" && (
               <button
                 onClick={startCountdown}
-                className="w-full py-3.5 rounded-2xl bg-primary text-white font-semibold hover:bg-accent transition-colors flex items-center justify-center gap-2"
+                className="w-full py-3.5 rounded-2xl bg-primary text-bg font-semibold hover:bg-accent transition-colors flex items-center justify-center gap-2"
               >
                 <Zap size={16} /> Mulai Tes
               </button>
@@ -509,6 +510,24 @@ export default function TypingSpeedPage() {
               ) : best[bestKey] ? (
                 <p className="text-xs text-muted font-mono">Rekor kamu: {best[bestKey].wpm} WPM · {best[bestKey].accuracy}%</p>
               ) : null}
+              <div className="pt-3">
+                <ShareResultButton
+                  filename={`typing-${wpm}wpm`}
+                  text={`Aku dapat ${wpm} WPM di Typing Speed Test. Coba kalahin.`}
+                  card={{
+                    kicker: "Typing Speed Test",
+                    headline: `${wpm} WPM`,
+                    sub: `Nilai ${grade.label} · ${grade.desc} · ${duration} detik`,
+                    rows: [
+                      ["Akurasi", `${accuracy}%`],
+                      ["Raw WPM", String(rawWpm)],
+                      ["Kata benar", String(correctWords)],
+                      ["Bahasa", lang === "id" ? "Indonesia" : lang === "en" ? "Inggris" : "Campur"],
+                    ],
+                    path: "/tools/typing-speed",
+                  }}
+                />
+              </div>
             </div>
 
             {/* WPM over time */}
@@ -524,8 +543,8 @@ export default function TypingSpeedPage() {
                     <span>puncak {Math.max(...samples)} · min {Math.min(...samples.slice(Math.min(3, samples.length - 1)))}</span>
                   </div>
                   <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-28" preserveAspectRatio="none" role="img" aria-label="Grafik WPM per detik">
-                    <line x1="0" x2={W} y1={H - (avg / max) * (H - 10)} y2={H - (avg / max) * (H - 10)} stroke="#D6D5CE" strokeDasharray="4 4" />
-                    <polyline points={pts} fill="none" stroke="#8B1E1E" strokeWidth="2" vectorEffect="non-scaling-stroke" />
+                    <line x1="0" x2={W} y1={H - (avg / max) * (H - 10)} y2={H - (avg / max) * (H - 10)} className="stroke-line" strokeDasharray="4 4" />
+                    <polyline points={pts} fill="none" className="stroke-maroon" strokeWidth="2" vectorEffect="non-scaling-stroke" />
                   </svg>
                   <div className="flex justify-between text-[10px] font-mono text-muted">
                     <span>0s</span>
@@ -583,7 +602,7 @@ export default function TypingSpeedPage() {
             <div className="flex gap-3">
               <button
                 onClick={init}
-                className="flex-1 py-3.5 rounded-2xl bg-primary text-white font-semibold hover:bg-accent transition-colors flex items-center justify-center gap-2"
+                className="flex-1 py-3.5 rounded-2xl bg-primary text-bg font-semibold hover:bg-accent transition-colors flex items-center justify-center gap-2"
               >
                 <RefreshCw size={15} /> Coba Lagi
               </button>

@@ -216,7 +216,7 @@ export default function SplitBillPage() {
                   key={t}
                   onClick={() => set({ tip: t })}
                   className={`text-xs px-2 py-0.5 rounded-full border transition-colors ${
-                    bill.tip === t ? "bg-primary text-white border-primary" : "border-line text-muted hover:border-primary"
+                    bill.tip === t ? "bg-primary text-bg border-primary" : "border-line text-muted hover:border-primary"
                   }`}
                 >
                   {t}%

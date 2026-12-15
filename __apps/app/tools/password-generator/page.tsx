@@ -171,7 +171,7 @@ export default function PasswordGeneratorPage() {
                   <label htmlFor="pw-len" className="text-xs text-muted font-mono">Panjang</label>
                   <span className="text-lg font-mono font-bold">{length}</span>
                 </div>
-                <input id="pw-len" type="range" min={6} max={64} value={length} onChange={(e) => setLength(Number(e.target.value))} className="w-full accent-[#111] cursor-pointer" />
+                <input id="pw-len" type="range" min={6} max={64} value={length} onChange={(e) => setLength(Number(e.target.value))} className="w-full accent-ink cursor-pointer" />
               </div>
               <div className="grid grid-cols-2 gap-2">
                 {(
@@ -198,7 +198,7 @@ export default function PasswordGeneratorPage() {
                   <label htmlFor="pw-words" className="text-xs text-muted font-mono">Jumlah kata</label>
                   <span className="text-lg font-mono font-bold">{wordCount}</span>
                 </div>
-                <input id="pw-words" type="range" min={4} max={12} value={wordCount} onChange={(e) => setWordCount(Number(e.target.value))} className="w-full accent-[#111] cursor-pointer" />
+                <input id="pw-words" type="range" min={4} max={12} value={wordCount} onChange={(e) => setWordCount(Number(e.target.value))} className="w-full accent-ink cursor-pointer" />
               </div>
               <div className="flex flex-wrap items-center gap-2 text-xs font-mono">
                 <span className="text-muted">pemisah:</span>

@@ -26,7 +26,7 @@ export default function ArchivePage() {
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
           <a
             href="/archive/index.html"
-            className="flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-primary text-white font-semibold text-sm hover:bg-accent transition-all hover:shadow-lg hover:shadow-primary/30"
+            className="flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-primary text-bg font-semibold text-sm hover:bg-accent transition-all hover:shadow-lg hover:shadow-primary/30"
           >
             <ExternalLink size={15} />
             View Archive

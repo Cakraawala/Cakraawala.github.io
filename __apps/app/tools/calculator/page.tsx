@@ -21,7 +21,7 @@ const BUTTON_STYLE: Record<ButtonVariant, string> = {
   action:
     "bg-ink/5 hover:bg-ink/5 border border-line text-muted hover:text-soft hover:border-ink/40",
   equals:
-    "bg-primary hover:bg-accent border border-primary text-white shadow-lg shadow-primary/20",
+    "bg-primary hover:bg-accent border border-primary text-bg shadow-lg shadow-primary/20",
 };
 
 export default function CalculatorPage() {

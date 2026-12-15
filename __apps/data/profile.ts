@@ -76,11 +76,14 @@ export const STACK: StackModule[] = [
   {
     id: "SYS.04",
     title: "Cloud & Integration",
-    summary: "Platform cloud dan integrasi API pihak ketiga.",
+    summary: "Setup Meta Business sampai onboarding & ads, integrasi WhatsApp Business API, serta deploy dan maintenance di Azure.",
     skills: [
-      { name: "Microsoft Azure" },
+      { name: "Meta Business Manager", note: "setup & onboarding" },
       { name: "Meta Developer Apps" },
-      { name: "WhatsApp Business API" },
+      { name: "Meta Ads" },
+      { name: "WhatsApp Business API", note: "Cloud API & webhook" },
+      { name: "Azure App Service", note: "deploy & maintenance" },
+      { name: "DevOps / CI-CD" },
     ],
   },
   {

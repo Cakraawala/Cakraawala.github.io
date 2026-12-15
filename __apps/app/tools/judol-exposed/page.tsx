@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import ToolLayout from "@/components/ToolLayout";
+import ShareResultButton from "@/components/ShareResultButton";
 import { Bell, Cherry, Citrus, Clover, Flame, Gem, Grape, PartyPopper, Smartphone, Star, Bike, Utensils, type LucideIcon } from "lucide-react";
 import { fmtIDR, fmtIDRShort } from "@/lib/format";
 import { seeded } from "@/lib/random";
@@ -92,7 +93,7 @@ function Slider({
         <span className="text-muted">{label}</span>
         <span className="font-bold tabular-nums">{format ? format(value) : `${value}${suffix}`}</span>
       </div>
-      <input type="range" min={min} max={max} step={step} value={value} onChange={(e) => onChange(Number(e.target.value))} className="w-full accent-[#8B1E1E]" />
+      <input type="range" min={min} max={max} step={step} value={value} onChange={(e) => onChange(Number(e.target.value))} className="w-full accent-maroon" />
       {hint && <span className="text-[10px] text-muted">{hint}</span>}
     </label>
   );
@@ -439,6 +440,23 @@ export default function JudolExposedPage() {
 
               <div className="flex flex-wrap gap-2">
                 <button onClick={resetSession} className="btn-tool">Main lagi (akun baru)</button>
+                <ShareResultButton
+                  filename="judol-panel-bandar"
+                  text="Aku coba simulasi judol, ternyata begini cara bandar mengatur setiap spin."
+                  card={{
+                    kicker: "Di Balik Layar Judol",
+                    headline: `RTP ${summary.rtp.toFixed(1)}%`,
+                    sub: `Diiklankan ${DEFAULT_CONFIG.advertisedRtp}%. ${summary.bait + summary.locked + summary.near} dari ${log.length} spin diatur sistem.`,
+                    rows: [
+                      ["Total deposit", fmtIDR(player.deposited)],
+                      ["Masuk ke bandar", fmtIDR(player.deposited - player.balance)],
+                      ["Spin umpan", String(summary.bait)],
+                      ["Hampir jackpot palsu", String(summary.near)],
+                    ],
+                    path: "/tools/judol-exposed",
+                    tone: "maroon",
+                  }}
+                />
                 <button onClick={() => setTab("lab")} className="btn-tool-solid">Jadi bandar di Lab →</button>
               </div>
             </>
@@ -568,7 +586,7 @@ function Lab({
           <Slider label="Lama main" value={beh.days} min={1} max={90} suffix=" hari" onChange={b("days")} />
           <Slider label="Berhenti & withdraw saat untung" value={beh.stopAtProfitPct} min={10} max={300} step={10} suffix="%" onChange={b("stopAtProfitPct")} />
           <label className="flex items-center gap-2 text-xs cursor-pointer">
-            <input type="checkbox" checked={beh.redepositWhenBroke} onChange={(e) => b("redepositWhenBroke")(e.target.checked)} className="accent-[#111]" />
+            <input type="checkbox" checked={beh.redepositWhenBroke} onChange={(e) => b("redepositWhenBroke")(e.target.checked)} className="accent-ink" />
             Deposit lagi setiap saldo habis (kejar kekalahan)
           </label>
           <button onClick={run} disabled={progress !== null} className="btn-tool-solid w-full justify-center disabled:opacity-50">
@@ -594,12 +612,12 @@ function Lab({
               </span>
             </div>
             <svg viewBox={`0 0 ${chart.W} ${chart.H}`} className="w-full h-48" preserveAspectRatio="none" role="img" aria-label="Grafik untung rugi 20 pemain">
-              <line x1="0" x2={chart.W} y1={chart.zero} y2={chart.zero} stroke="#111" strokeDasharray="4 4" vectorEffect="non-scaling-stroke" />
+              <line x1="0" x2={chart.W} y1={chart.zero} y2={chart.zero} className="stroke-ink" strokeDasharray="4 4" vectorEffect="non-scaling-stroke" />
               {chart.sample.map((r, i) => (
                 <polyline
                   key={i}
                   fill="none"
-                  stroke={r.net >= 0 ? "#1E5631" : "#8B1E1E"}
+                  className={r.net >= 0 ? "stroke-term" : "stroke-maroon"}
                   strokeOpacity={0.6}
                   strokeWidth={1.5}
                   vectorEffect="non-scaling-stroke"
@@ -619,6 +637,22 @@ function Lab({
             </ul>
             <p className="text-[11px] text-muted mt-2">Median pemain: {fmtIDR(stats.median)}. Semua dihitung dari {N.toLocaleString("id-ID")} pemain simulasi dengan seed tetap, jadi bisa diulang.</p>
           </div>
+          <ShareResultButton
+            filename="judol-lab-1000-pemain"
+            text="1.000 pemain judi online disimulasikan. Hasilnya:"
+            card={{
+              kicker: "Simulasi 1.000 pemain judol",
+              headline: `${((stats.cashed / N) * 100).toFixed(1)}% bisa withdraw`,
+              sub: `Main ${beh.days} hari, bet ${fmtIDRShort(beh.bet)}, RTP asli ${cfg.realRtp}%.`,
+              rows: [
+                ["Pemain rugi", `${((stats.losers / N) * 100).toFixed(1)}%`],
+                ["Rata-rata rugi", fmtIDR(stats.avgLoss)],
+                ["Profit bandar", fmtIDRShort(stats.house)],
+              ],
+              path: "/tools/judol-exposed",
+              tone: "maroon",
+            }}
+          />
         </div>
       )}
     </div>

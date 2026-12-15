@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import ThemeToggle from "./ThemeToggle";
 import Decrypt from "./Decrypt";
 
 const links = [
@@ -86,6 +87,8 @@ export default function Navbar() {
           ))}
         </nav>
 
+        <div className="flex items-center gap-3">
+          <ThemeToggle />
         <button
           className="md:hidden font-mono text-xs"
           aria-expanded={open}
@@ -94,6 +97,7 @@ export default function Navbar() {
         >
           {open ? "[CLOSE]" : "[MENU]"}
         </button>
+        </div>
       </div>
 
       {open && (

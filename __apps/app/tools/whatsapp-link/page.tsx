@@ -151,7 +151,7 @@ export default function WhatsAppLinkPage() {
           </div>
           <div className="space-y-4">
             <div className="rounded-xl border border-line bg-[#E5DDD5] p-5">
-              <div className="ml-auto max-w-[85%] whitespace-pre-wrap rounded-lg rounded-tr-none bg-[#DCF8C6] px-3 py-2 text-sm text-ink shadow-sm">
+              <div className="ml-auto max-w-[85%] whitespace-pre-wrap rounded-lg rounded-tr-none bg-[#DCF8C6] px-3 py-2 text-sm text-[#111] shadow-sm">
                 <WaText text={message || "(tanpa pesan)"} />
               </div>
             </div>
@@ -270,14 +270,14 @@ export default function WhatsAppLinkPage() {
 
           <div className="space-y-4">
             <div className="rounded-xl border border-line bg-[#E5DDD5] p-5">
-              <div className="max-w-[90%] rounded-lg rounded-tl-none bg-white text-sm text-ink shadow-sm">
+              <div className="max-w-[90%] rounded-lg rounded-tl-none bg-white text-sm text-[#111] shadow-sm">
                 <div className="px-3 py-2">
                   {tpl.header && <p className="mb-1 font-bold">{tpl.header}</p>}
                   <p className="whitespace-pre-wrap"><WaText text={filledBody} /></p>
-                  {tpl.footer && <p className="mt-1 text-xs text-muted">{tpl.footer}</p>}
+                  {tpl.footer && <p className="mt-1 text-xs text-[#667781]">{tpl.footer}</p>}
                 </div>
                 {tpl.buttons.map((b, i) => (
-                  <div key={i} className="flex items-center justify-center gap-1.5 border-t border-line py-2 text-sm font-medium text-sky-700">
+                  <div key={i} className="flex items-center justify-center gap-1.5 border-t border-[#E9EDEF] py-2 text-sm font-medium text-sky-700">
                     {b.type === "URL" ? <Link2 size={14} /> : b.type === "PHONE_NUMBER" ? <Phone size={14} /> : <Reply size={14} />}
                     {b.text || "..."}
                   </div>

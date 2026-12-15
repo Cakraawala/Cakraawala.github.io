@@ -347,12 +347,12 @@ export default function TruthOrDarePage() {
                                 onClick={() => draw({ type: mode === "both" ? undefined : mode, advanceTurn: true })}
                                 disabled={pool.length === 0 || flipping}
                                 className={`flex-1 flex items-center justify-center gap-2 py-4 rounded-2xl font-semibold text-base transition-all ${!current
-                                    ? "bg-primary text-white hover:opacity-90"
+                                    ? "bg-primary text-bg hover:opacity-90"
                                     : mode === "truth"
                                         ? "bg-blue-500 text-white hover:opacity-90"
                                         : mode === "dare"
                                             ? "bg-orange-500 text-white hover:opacity-90"
-                                            : "bg-primary text-white hover:opacity-90"
+                                            : "bg-primary text-bg hover:opacity-90"
                                     } disabled:opacity-40 disabled:cursor-not-allowed active:scale-[0.98]`}
                             >
                                 <Shuffle size={18} />

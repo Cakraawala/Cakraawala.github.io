@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback, useMemo } from "react";
 import ToolLayout from "@/components/ToolLayout";
+import ShareResultButton from "@/components/ShareResultButton";
 import { Plus, Minus, Play, Eye, RotateCcw, Shuffle, Shield, Ghost, User, Lock, Trophy, Timer } from "lucide-react";
 import { useLocalStorage } from "@/lib/useLocalStorage";
 import { CATEGORY_GROUPS, evaluateWin, groupOf, norm, type Winner } from "@/lib/undercover";
@@ -107,21 +108,23 @@ function saveUsedIds(ids: number[]) {
 
 // ── Stepper component reused for all role counts ──────────────────────────────
 function CountStepper({
-    value, onDec, onInc, color = "text-soft", disabled = false,
-}: { value: number; onDec: () => void; onInc: () => void; color?: string; disabled?: boolean }) {
+    value, onDec, onInc, color = "text-soft", disabled = false, label,
+}: { value: number; onDec: () => void; onInc: () => void; color?: string; disabled?: boolean; label: string }) {
     return (
         <div className="flex items-center gap-3">
             <button
                 onClick={onDec}
                 disabled={disabled}
+                aria-label={`Kurangi ${label}`}
                 className="w-8 h-8 rounded-lg border border-line bg-bg flex items-center justify-center text-muted hover:text-soft hover:border-ink/40 transition-all disabled:opacity-30"
             >
                 <Minus size={14} />
             </button>
-            <span className={`font-bold text-lg w-6 text-center ${color}`}>{value}</span>
+            <span className={`font-bold text-lg w-6 text-center ${color}`} aria-live="polite" aria-label={`${label}: ${value}`}>{value}</span>
             <button
                 onClick={onInc}
                 disabled={disabled}
+                aria-label={`Tambah ${label}`}
                 className="w-8 h-8 rounded-lg border border-line bg-bg flex items-center justify-center text-muted hover:text-soft hover:border-ink/40 transition-all disabled:opacity-30"
             >
                 <Plus size={14} />
@@ -445,6 +448,21 @@ export default function Undercover() {
                                     <button onClick={resetGame} className="btn-tool py-2 px-3">
                                         <RotateCcw size={13} /> Ubah setup
                                     </button>
+                                    <ShareResultButton
+                                        className="btn-tool py-2 px-3"
+                                        filename="undercover-hasil"
+                                        card={{
+                                            kicker: "Undercover",
+                                            headline: title,
+                                            sub: winner.reason,
+                                            rows: [
+                                                ["Kata sipil", civWord],
+                                                ["Kata undercover", ucWord],
+                                                ["Pemain", String(players.length)],
+                                            ],
+                                            path: "/tools/undercover",
+                                        }}
+                                    />
                                 </div>
                             </div>
                         );
@@ -861,6 +879,7 @@ export default function Undercover() {
                         </div>
                         <CountStepper
                             value={playerCount}
+                            label="jumlah pemain"
                             onDec={() => handlePlayerCount(playerCount - 1)}
                             onInc={() => handlePlayerCount(playerCount + 1)}
                         />
@@ -881,6 +900,7 @@ export default function Undercover() {
                         </div>
                         <CountStepper
                             value={undercoverCount}
+                            label="undercover"
                             onDec={() => handleUndercoverCount(-1)}
                             onInc={() => handleUndercoverCount(+1)}
                             color="text-amber-400"
@@ -902,6 +922,7 @@ export default function Undercover() {
                         </div>
                         <CountStepper
                             value={mrWhiteCount}
+                            label="Mr. White"
                             onDec={() => handleMrWhiteCount(-1)}
                             onInc={() => handleMrWhiteCount(+1)}
                             color="text-purple-400"
@@ -956,7 +977,7 @@ export default function Undercover() {
                                     aria-pressed={on}
                                     className={`px-2.5 py-1 text-[11px] border transition-colors ${on ? "bg-ink text-bg border-ink" : "border-line text-muted hover:border-ink"}`}
                                 >
-                                    {g} <span className="opacity-60">{groupCounts[g] ?? 0}</span>
+                                    {g} <span className={on ? "" : "text-muted"}>{groupCounts[g] ?? 0}</span>
                                 </button>
                             );
                         })}

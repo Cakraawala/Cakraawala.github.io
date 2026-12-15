@@ -9,12 +9,28 @@
    ========================================================================== */
 
 :root {
-  --paper: #F6F5F0;
-  --grid: #E5E4DE;
-  --ink: #111111;
-  --gray: #555555;
-  --maroon: #8B1E1E;
-  --term: #1E5631;
+  /* "R G B" channels so Tailwind opacity modifiers work (bg-ink/10) */
+  --bg: 246 245 240;      /* #F6F5F0 paper */
+  --surface: 252 251 247; /* #FCFBF7 */
+  --ink: 17 17 17;        /* #111111 */
+  --muted: 85 85 85;      /* #555555 */
+  --line: 214 213 206;    /* #D6D5CE */
+  --grid: 229 228 222;    /* #E5E4DE */
+  --maroon: 139 30 30;    /* #8B1E1E */
+  --term: 30 86 49;       /* #1E5631 */
+  color-scheme: light;
+}
+
+.dark {
+  --bg: 18 18 16;         /* #121210 */
+  --surface: 27 27 24;    /* #1B1B18 */
+  --ink: 237 235 228;     /* #EDEBE4 */
+  --muted: 163 161 153;   /* #A3A199 */
+  --line: 52 51 47;       /* #34332F */
+  --grid: 31 30 27;       /* #1F1E1B */
+  --maroon: 220 97 88;    /* #DC6158: >= 4.5:1 on bg and surface */
+  --term: 108 196 138;    /* #6CC48A */
+  color-scheme: dark;
 }
 
 * {
@@ -29,38 +45,38 @@ html {
 }
 
 body {
-  background-color: var(--paper);
+  background-color: rgb(var(--bg));
   background-image:
-    linear-gradient(var(--grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    linear-gradient(rgb(var(--grid)) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--grid)) 1px, transparent 1px);
   background-size: 24px 24px;
-  color: var(--ink);
+  color: rgb(var(--ink));
   font-family: var(--font-sans), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background-color: var(--ink);
-  color: var(--paper);
+  background-color: rgb(var(--ink));
+  color: rgb(var(--bg));
 }
 
 :focus-visible {
-  outline: 2px solid var(--maroon);
+  outline: 2px solid rgb(var(--maroon));
   outline-offset: 2px;
 }
 
 ::-webkit-scrollbar { width: 8px; }
-::-webkit-scrollbar-track { background: var(--paper); }
-::-webkit-scrollbar-thumb { background: #C9C8C1; }
-::-webkit-scrollbar-thumb:hover { background: var(--ink); }
+::-webkit-scrollbar-track { background: rgb(var(--bg)); }
+::-webkit-scrollbar-thumb { background: rgb(var(--line)); }
+::-webkit-scrollbar-thumb:hover { background: rgb(var(--ink)); }
 
 /* The whole site is one bordered "sheet" */
 .frame {
   max-width: 1280px;
   margin: 0 auto;
   min-height: 100vh;
-  border-left: 1px solid var(--ink);
-  border-right: 1px solid var(--ink);
+  border-left: 1px solid rgb(var(--ink));
+  border-right: 1px solid rgb(var(--ink));
   overflow-x: clip;
 }
 
@@ -86,7 +102,7 @@ body {
     @apply inline-flex items-center justify-center gap-2 rounded-md border border-ink bg-ink px-4 py-2.5 text-sm font-semibold text-bg transition-colors hover:bg-accent hover:border-accent disabled:cursor-not-allowed disabled:opacity-40;
   }
   .btn-zine-solid {
-    @apply btn-zine bg-ink text-bg hover:bg-bg hover:text-ink hover:border-maroon hover:shadow-[3px_3px_0_#8B1E1E];
+    @apply btn-zine bg-ink text-bg hover:bg-bg hover:text-ink hover:border-maroon hover:shadow-[3px_3px_0_rgb(var(--maroon))];
   }
 }
 
@@ -99,7 +115,7 @@ body {
   position: absolute;
   inset: -1px;
   pointer-events: none;
-  --c: #111111;
+  --c: rgb(var(--ink));
   --l: 9px;
   background:
     linear-gradient(var(--c), var(--c)) top left / var(--l) 1px no-repeat,
@@ -119,7 +135,7 @@ body {
   height: 0.9em;
   margin-left: 0.12em;
   vertical-align: -0.08em;
-  background: var(--maroon);
+  background: rgb(var(--maroon));
   animation: blink 1s steps(1) infinite;
 }
 @keyframes blink {
@@ -131,13 +147,13 @@ body {
   width: 7px;
   height: 7px;
   border-radius: 9999px;
-  background: var(--term);
+  background: rgb(var(--term));
   animation: pulse-dot 2s infinite;
 }
 @keyframes pulse-dot {
-  0% { box-shadow: 0 0 0 0 rgba(30, 86, 49, 0.45); }
-  70% { box-shadow: 0 0 0 7px rgba(30, 86, 49, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(30, 86, 49, 0); }
+  0% { box-shadow: 0 0 0 0 rgb(var(--term) / 0.45); }
+  70% { box-shadow: 0 0 0 7px rgb(var(--term) / 0); }
+  100% { box-shadow: 0 0 0 0 rgb(var(--term) / 0); }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,6 +1,5 @@
 "use client";
-import { useInView } from "framer-motion";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import SectionHead from "./SectionHead";
 import { STACK, type Skill } from "@/data/profile";
 
@@ -31,7 +30,23 @@ function SkillBar({ skill, show, delay }: { skill: Skill & { level: number }; sh
 
 export default function Stack() {
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-80px" });
+  // Fill the bars once the grid scrolls into view (plain IntersectionObserver, no animation library)
+  const [inView, setInView] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || inView) return;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          setInView(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "0px 0px -80px 0px" }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [inView]);
 
   // Average of rated skills per module, for the overview chart
   const overview = STACK.map((m) => {
@@ -69,11 +84,11 @@ export default function Stack() {
                   {tags.map((s) => (
                     <li
                       key={s.name}
-                      className={`border px-2 py-1 cursor-default transition-colors hover:bg-ink hover:text-bg ${s.note ? "border-dashed border-muted text-muted" : "border-ink"
+                      className={`border px-2 py-1 cursor-default transition-colors hover:bg-ink hover:text-bg ${s.note === "learning" ? "border-dashed border-muted text-muted" : "border-ink"
                         }`}
                     >
                       {s.name}
-                      {s.note && <span className="ml-1.5 text-[9px] opacity-70">{s.note}</span>}
+                      {s.note && <span className="ml-1.5 text-[10px] text-muted">{s.note}</span>}
                     </li>
                   ))}
                 </ul>

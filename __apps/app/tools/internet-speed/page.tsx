@@ -2,6 +2,7 @@
 import { useState, useRef, useCallback } from "react";
 import { Wifi, RefreshCw, Activity, ArrowDown, ArrowUp } from "lucide-react";
 import ToolLayout from "@/components/ToolLayout";
+import ShareResultButton from "@/components/ShareResultButton";
 import { useLocalStorage } from "@/lib/useLocalStorage";
 
 type Phase = "idle" | "latency" | "download" | "upload" | "done";
@@ -250,7 +251,7 @@ export default function InternetSpeedPage() {
             className={`px-8 py-3 rounded-xl font-semibold text-sm transition-all ${
               isRunning
                 ? "bg-red-500/10 border border-red-500/20 text-red-400 hover:bg-red-500/20"
-                : "bg-primary text-white hover:bg-accent"
+                : "bg-primary text-bg hover:bg-accent"
             }`}
           >
             {isRunning ? "Stop" : phase === "done" ? (
@@ -301,6 +302,26 @@ export default function InternetSpeedPage() {
         </div>
 
         {error && <p className="border border-maroon text-maroon text-sm p-3">{error}</p>}
+
+        {phase === "done" && results.download !== null && (
+          <div className="flex justify-center">
+            <ShareResultButton
+              filename={`speedtest-${Math.round(results.download)}mbps`}
+              card={{
+                kicker: "Internet Speed Test",
+                headline: `${results.download.toFixed(1)} Mbps`,
+                sub: `Download · ${qualityLabel(results.download)}`,
+                rows: [
+                  ["Upload", results.upload !== null ? `${results.upload.toFixed(1)} Mbps` : "-"],
+                  ["Ping", results.latency !== null ? `${Math.round(results.latency)} ms` : "-"],
+                  ["Jitter", results.jitter !== null ? `${Math.round(results.jitter)} ms` : "-"],
+                ],
+                path: "/tools/internet-speed",
+                tone: "term",
+              }}
+            />
+          </div>
+        )}
 
         {/* What this connection can handle */}
         <div className="bg-surface border border-line rounded-2xl p-5">

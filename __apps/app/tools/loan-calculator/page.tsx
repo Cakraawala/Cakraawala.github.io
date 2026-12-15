@@ -39,7 +39,7 @@ export default function LoanCalculatorPage() {
           </button>
         ))}
         <label className="ml-auto flex items-center gap-2 normal-case cursor-pointer">
-          <input type="checkbox" checked={compare} onChange={(e) => setCompare(e.target.checked)} className="accent-[#111]" />
+          <input type="checkbox" checked={compare} onChange={(e) => setCompare(e.target.checked)} className="accent-ink" />
           Bandingkan A vs B
         </label>
       </div>

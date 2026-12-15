@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import ToolLayout from "@/components/ToolLayout";
+import ShareResultButton from "@/components/ShareResultButton";
 import { Eye, EyeOff, Minus, Plus, RotateCcw, Shuffle, Timer, UserSearch, MapPin, Trophy } from "lucide-react";
 import { LOCATIONS } from "@/data/games/spy-locations";
 import { shuffle } from "@/lib/random";
@@ -220,6 +221,20 @@ export default function SiapaMataMataPage() {
               <button onClick={() => setPhase("setup")} className="btn-tool">
                 <RotateCcw size={15} /> Ubah pemain
               </button>
+              <ShareResultButton
+                filename="siapa-mata-mata-hasil"
+                card={{
+                  kicker: "Siapa Mata-mata",
+                  headline: result.spyWins ? "Mata-mata menang" : "Warga menang",
+                  sub: result.reason,
+                  rows: [
+                    ["Lokasi", location?.name ?? "-"],
+                    ["Mata-mata", spies.join(", ")],
+                    ["Pemain", String(players.length)],
+                  ],
+                  path: "/tools/siapa-mata-mata",
+                }}
+              />
             </div>
           </div>
         ) : (

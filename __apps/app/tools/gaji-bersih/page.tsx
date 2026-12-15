@@ -54,7 +54,7 @@ export default function GajiBersihPage() {
           </div>
 
           <label className="flex items-center gap-2 text-sm">
-            <input type="checkbox" checked={v.bpjsOn} onChange={(e) => set({ bpjsOn: e.target.checked })} className="accent-[#111]" />
+            <input type="checkbox" checked={v.bpjsOn} onChange={(e) => set({ bpjsOn: e.target.checked })} className="accent-ink" />
             Ikut BPJS Kesehatan & Ketenagakerjaan
           </label>
 

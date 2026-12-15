@@ -2,6 +2,7 @@
 
 import { useCallback, useState } from "react";
 import ToolLayout from "@/components/ToolLayout";
+import ShareResultButton from "@/components/ShareResultButton";
 import { Shuffle, RotateCcw } from "lucide-react";
 import { DATA } from "@/data/games/would-you-rather";
 import { useDeck } from "@/lib/useDeck";
@@ -85,6 +86,20 @@ export default function WouldYouRatherPage() {
           <button onClick={next} className="btn-tool-solid flex-1 py-3.5">
             <Shuffle size={16} /> {c ? "Kartu berikutnya" : "Ambil kartu"}
           </button>
+          {c && (
+            <ShareResultButton
+              label="Bagikan"
+              filename="would-you-rather"
+              text={`Kamu pilih mana: ${c.a} atau ${c.b}?`}
+              card={{
+                kicker: "Would You Rather",
+                headline: "Pilih yang mana?",
+                sub: `${c.a}  ATAU  ${c.b}`,
+                rows: total ? [["Pilihan pertama", `${votes[0]} suara`], ["Pilihan kedua", `${votes[1]} suara`]] : undefined,
+                path: "/tools/would-you-rather",
+              }}
+            />
+          )}
           {c && (
             <button onClick={() => setVotes([0, 0])} className="btn-tool" aria-label="Reset suara">
               <RotateCcw size={16} />

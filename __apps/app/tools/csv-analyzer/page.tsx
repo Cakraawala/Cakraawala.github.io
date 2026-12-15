@@ -185,7 +185,7 @@ export default function CsvAnalyzerPage() {
               {parsed.body.length.toLocaleString("id-ID")} baris · {parsed.columns.length} kolom · pemisah {parsed.delim === "\t" ? "tab" : `"${parsed.delim}"`}
             </span>
             <label className="flex items-center gap-1.5">
-              <input type="checkbox" checked={hasHeader} onChange={(e) => setHasHeader(e.target.checked)} className="accent-[#111]" /> Baris pertama = judul kolom
+              <input type="checkbox" checked={hasHeader} onChange={(e) => setHasHeader(e.target.checked)} className="accent-ink" /> Baris pertama = judul kolom
             </label>
             <button
               onClick={() => {

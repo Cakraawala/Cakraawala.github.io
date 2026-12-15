@@ -6,8 +6,8 @@ import Decrypt from "../Decrypt";
 import { PROFILE } from "@/data/profile";
 import { READY_TOOLS } from "@/data/tools";
 
-const IMG_W = 900;
-const IMG_H = 1125;
+const IMG_W = 720;
+const IMG_H = 899;
 const pad4 = (n: number) => String(Math.max(0, Math.round(n))).padStart(4, "0");
 
 export default function Hero() {
@@ -73,7 +73,7 @@ export default function Hero() {
           className="group relative aspect-[4/5] overflow-hidden border border-ink bg-ink cursor-crosshair"
         >
           <Image
-            src="/images/me.jpg"
+            src="/images/me.webp"
             alt={`Foto ${PROFILE.name}`}
             fill
             priority
@@ -93,7 +93,7 @@ export default function Hero() {
           <span className="absolute bottom-0 left-0 bg-ink text-bg font-mono text-[10px] px-1.5 py-0.5 tabular-nums">
             CURSOR: {cursor ?? "---- ----"}
           </span>
-          <span className="absolute bottom-0 right-0 bg-maroon text-bg font-mono text-[10px] px-1.5 py-0.5">IMG_01.JPG</span>
+          <span className="absolute bottom-0 right-0 bg-maroon text-bg font-mono text-[10px] px-1.5 py-0.5">IMG_01.WEBP</span>
         </figure>
 
         <dl className="border border-ink bg-bg font-mono text-xs uppercase">
