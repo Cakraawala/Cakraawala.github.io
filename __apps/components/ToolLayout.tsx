@@ -26,7 +26,7 @@ export default function ToolLayout({ title: titleProp, description: descProp, ca
   const title = entry?.label ?? titleProp;
   const description = entry?.desc ?? descProp;
   return (
-    <main className="min-h-screen">
+    <main className="min-h-screen flex flex-col">
       <header className="section-pad pt-6 md:pt-8 pb-6 border-b border-ink">
         <nav aria-label="Breadcrumb" className="mb-5 flex items-center gap-2 text-sm">
           <Link
@@ -45,8 +45,11 @@ export default function ToolLayout({ title: titleProp, description: descProp, ca
         </p>
       </header>
 
-      {/* CSS entrance animation: content stays visible even before JS hydrates */}
-      <div className="tool-enter max-w-5xl mx-auto px-5 md:px-10 py-8 md:py-10">{children}</div>
+      {/* Tool body on a plain (grid-free) background so the controls read clearly.
+          CSS entrance animation keeps content visible even before JS hydrates. */}
+      <div className="flex-1 bg-bg">
+        <div className="tool-enter max-w-5xl mx-auto px-5 md:px-10 py-8 md:py-10">{children}</div>
+      </div>
     </main>
   );
 }

@@ -1,6 +1,4 @@
-import { toolMetadata } from "@/data/tools";
-
-export const metadata = toolMetadata("weight-converter");
+export const metadata = { title: "Unit Converter", robots: { index: false } };
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return children;
