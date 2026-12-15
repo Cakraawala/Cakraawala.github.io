@@ -2,6 +2,8 @@
 import { useState, useRef } from "react";
 import { Plus, X, Shuffle, Users, RefreshCw } from "lucide-react";
 import ToolLayout from "@/components/ToolLayout";
+import CopyButton from "@/components/CopyButton";
+import { useLocalStorage } from "@/lib/useLocalStorage";
 
 type Gender = "M" | "F" | "X";
 
@@ -42,9 +44,12 @@ function distributeTeams(people: Person[], numTeams: number): Person[][] {
   const females = shuffle(people.filter((p) => p.gender === "F"));
   const others  = shuffle(people.filter((p) => p.gender === "X"));
 
-  // Round-robin distribute each group
+  // Round-robin with ONE running counter across groups, so team sizes differ by at most 1
+  // (restarting at team 0 for every gender made 3M+3F into 4 vs 2).
+  // Random start so the "extra" member doesn't always land in team 1.
+  let k = Math.floor(Math.random() * numTeams);
   const distribute = (group: Person[]) => {
-    group.forEach((p, i) => teams[i % numTeams].push(p));
+    group.forEach((p) => teams[k++ % numTeams].push(p));
   };
 
   distribute(males);
@@ -56,9 +61,9 @@ function distributeTeams(people: Person[], numTeams: number): Person[][] {
 }
 
 export default function RandomPickerPage() {
-  const [people, setPeople] = useState<Person[]>([
-    { id: uid(), name: "", gender: "M" },
-  ]);
+  const [people, setPeople] = useLocalStorage<Person[]>("picker-people", [{ id: "p0", name: "", gender: "M" }]);
+  const [bulkOpen, setBulkOpen] = useState(false);
+  const [bulkText, setBulkText] = useState("");
   const [mode, setMode] = useState<Mode>("teams");
   const [numTeams, setNumTeams] = useState(2);
   const [pickCount, setPickCount] = useState(1);
@@ -126,6 +131,30 @@ export default function RandomPickerPage() {
     }
   };
 
+  /** One name per line (or comma). Prefix "P:" / "W:" to set gender, e.g. "W: Sari". */
+  const importBulk = () => {
+    const parsed = bulkText
+      .split(/[\n,]/)
+      .map((l) => l.trim())
+      .filter(Boolean)
+      .map((l) => {
+        const m = l.match(/^([PWLMFX])\s*[:.-]\s*(.+)$/i);
+        const g = m ? m[1].toUpperCase() : "";
+        const gender: Gender = g === "W" || g === "F" ? "F" : g === "P" || g === "L" || g === "M" ? "M" : g === "X" ? "X" : "M";
+        return { id: uid(), name: m ? m[2] : l, gender };
+      });
+    if (!parsed.length) return;
+    setPeople((prev) => [...prev.filter((p) => p.name.trim()), ...parsed]);
+    setBulkText("");
+    setBulkOpen(false);
+  };
+
+  const shareText = result
+    ? result.map((t, i) => `*Tim ${i + 1}*\n${t.map((p) => `- ${p.name}`).join("\n")}`).join("\n\n")
+    : picked
+    ? `*Terpilih*\n${picked.map((p, i) => `${i + 1}. ${p.name}`).join("\n")}`
+    : "";
+
   const TEAM_COLORS = [
     "border-blue-400/30 bg-blue-400/5",
     "border-violet-400/30 bg-violet-400/5",
@@ -153,14 +182,14 @@ export default function RandomPickerPage() {
           {/* Left - input */}
           <div className="space-y-4">
             <div className="flex items-center justify-between">
-              <p className="text-xs text-muted font-mono">
+              <p className="text-xs text-muted">
                 Daftar ({valid.length} orang)
               </p>
               {valid.length > 0 && (
-                <div className="flex gap-2 text-[10px] font-mono text-muted/50">
-                  {genderStats.M > 0 && <span className="text-blue-400/60">♂ {genderStats.M}</span>}
-                  {genderStats.F > 0 && <span className="text-pink-400/60">♀ {genderStats.F}</span>}
-                  {genderStats.X > 0 && <span className="text-muted/40">⊕ {genderStats.X}</span>}
+                <div className="flex gap-2 text-[10px] text-muted">
+                  {genderStats.M > 0 && <span className="text-blue-400">{genderStats.M} pria</span>}
+                  {genderStats.F > 0 && <span className="text-pink-400">{genderStats.F} wanita</span>}
+                  {genderStats.X > 0 && <span className="text-muted">{genderStats.X} lainnya</span>}
                 </div>
               )}
             </div>
@@ -173,7 +202,7 @@ export default function RandomPickerPage() {
                     <button
                       onClick={() => cycleGender(p.id)}
                       title="Klik untuk ganti gender"
-                      className={`flex-shrink-0 w-8 h-8 rounded-lg border text-xs font-mono transition-all ${g.color} ${g.bg} ${g.border}`}
+                      className={`flex-shrink-0 w-8 h-8 rounded-lg border text-xs transition-all ${g.color} ${g.bg} ${g.border}`}
                     >
                       {p.gender}
                     </button>
@@ -184,12 +213,12 @@ export default function RandomPickerPage() {
                       onChange={(e) => updatePerson(p.id, "name", e.target.value)}
                       onKeyDown={(e) => handleKeyDown(e, idx)}
                       placeholder={`Orang ${idx + 1}`}
-                      className="flex-1 bg-bg border border-line rounded-xl px-3 py-2 text-soft text-sm font-mono focus:outline-none focus:border-ink transition-colors placeholder:text-muted/30"
+                      className="flex-1 bg-bg border border-line rounded-xl px-3 py-2 text-soft text-sm focus:outline-none focus:border-ink transition-colors placeholder:text-muted/70"
                     />
                     {people.length > 1 && (
                       <button
                         onClick={() => removePerson(p.id)}
-                        className="flex-shrink-0 p-1.5 text-muted/40 hover:text-red-400 transition-colors"
+                        className="flex-shrink-0 p-1.5 text-muted hover:text-red-400 transition-colors"
                       >
                         <X size={13} />
                       </button>
@@ -201,13 +230,46 @@ export default function RandomPickerPage() {
 
             <button
               onClick={addPerson}
-              className="w-full flex items-center justify-center gap-2 p-2.5 rounded-xl border border-dashed border-line text-muted text-xs font-mono hover:text-soft hover:border-ink/40 transition-all"
+              className="w-full flex items-center justify-center gap-2 p-2.5 rounded-xl border border-dashed border-line text-muted text-xs hover:text-soft hover:border-ink/40 transition-all"
             >
               <Plus size={13} /> Tambah orang (Enter)
             </button>
 
-            <p className="text-[10px] text-muted/30 font-mono">
-              Klik huruf gender [M/F/X] untuk mengganti · Enter untuk baris baru
+            <div className="flex flex-wrap gap-3 text-[11px]">
+              <button onClick={() => setBulkOpen((o) => !o)} className="text-muted hover:text-maroon">
+                {bulkOpen ? "tutup" : "+ tempel banyak nama"}
+              </button>
+              {valid.length > 0 && (
+                <button
+                  onClick={() => {
+                    setPeople([{ id: uid(), name: "", gender: "M" }]);
+                    setResult(null);
+                    setPicked(null);
+                  }}
+                  className="text-muted hover:text-maroon"
+                >
+                  kosongkan daftar
+                </button>
+              )}
+            </div>
+            {bulkOpen && (
+              <div className="space-y-2">
+                <textarea
+                  value={bulkText}
+                  onChange={(e) => setBulkText(e.target.value)}
+                  rows={5}
+                  placeholder={"Satu nama per baris, atau pisahkan koma.\nAwali W: untuk wanita, P: untuk pria.\nW: Sari\nP: Budi"}
+                  aria-label="Daftar nama"
+                  className="w-full bg-bg border border-line px-3 py-2 text-sm focus:outline-none focus:border-ink"
+                />
+                <button onClick={importBulk} className="btn-tool py-2 px-3">
+                  Tambahkan
+                </button>
+              </div>
+            )}
+
+            <p className="text-[10px] text-muted">
+              Klik huruf gender [M/F/X] untuk mengganti · Enter untuk baris baru · daftar tersimpan otomatis
             </p>
           </div>
 
@@ -215,15 +277,15 @@ export default function RandomPickerPage() {
           <div className="space-y-5">
             {/* Mode */}
             <div>
-              <p className="text-xs text-muted font-mono mb-3">Mode</p>
+              <p className="text-xs text-muted mb-3">Mode</p>
               <div className="grid grid-cols-2 gap-2">
                 {(["teams", "pick"] as Mode[]).map((m) => (
                   <button
                     key={m}
                     onClick={() => setMode(m)}
-                    className={`flex items-center gap-2 p-3 rounded-xl border text-xs font-mono transition-all ${
+                    className={`flex items-center gap-2 p-3 rounded-xl border text-xs transition-all ${
                       mode === m
-                        ? "bg-primary/10 border-primary/30 text-primary"
+                        ? "bg-ink border-ink text-bg"
                         : "bg-bg border-line text-muted hover:text-soft hover:border-ink/40"
                     }`}
                   >
@@ -236,7 +298,7 @@ export default function RandomPickerPage() {
 
             {mode === "teams" ? (
               <div>
-                <p className="text-xs text-muted font-mono mb-2">
+                <p className="text-xs text-muted mb-2">
                   Jumlah tim
                 </p>
                 <div className="flex items-center gap-3">
@@ -246,7 +308,7 @@ export default function RandomPickerPage() {
                   >
                     −
                   </button>
-                  <span className="text-3xl font-mono font-bold text-primary w-12 text-center">
+                  <span className="text-3xl font-bold text-primary w-12 text-center">
                     {numTeams}
                   </span>
                   <button
@@ -257,14 +319,14 @@ export default function RandomPickerPage() {
                   </button>
                 </div>
                 {valid.length > 0 && (
-                  <p className="text-[11px] text-muted/50 font-mono mt-2">
+                  <p className="text-[11px] text-muted mt-2">
                     ~{Math.ceil(valid.length / numTeams)} orang/tim · gender balanced
                   </p>
                 )}
               </div>
             ) : (
               <div>
-                <p className="text-xs text-muted font-mono mb-2">Ambil berapa orang?</p>
+                <p className="text-xs text-muted mb-2">Ambil berapa orang?</p>
                 <div className="flex items-center gap-3">
                   <button
                     onClick={() => setPickCount((n) => Math.max(1, n - 1))}
@@ -272,7 +334,7 @@ export default function RandomPickerPage() {
                   >
                     −
                   </button>
-                  <span className="text-3xl font-mono font-bold text-primary w-12 text-center">
+                  <span className="text-3xl font-bold text-primary w-12 text-center">
                     {pickCount}
                   </span>
                   <button
@@ -291,7 +353,7 @@ export default function RandomPickerPage() {
               className="w-full flex items-center justify-center gap-2 py-3.5 rounded-2xl bg-primary text-white text-sm font-semibold hover:bg-accent transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
             >
               <RefreshCw size={15} />
-              {mode === "teams" ? "Bagi Tim!" : "Pick Sekarang!"}
+              {mode === "teams" ? "Bagi tim" : "Acak sekarang"}
             </button>
           </div>
         </div>
@@ -300,10 +362,10 @@ export default function RandomPickerPage() {
         {result && (
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <p className="text-xs text-muted font-mono">{result.length} Tim terbentuk</p>
+              <p className="text-xs text-muted">{result.length} Tim terbentuk</p>
               <button
                 onClick={run}
-                className="flex items-center gap-1.5 text-[11px] font-mono text-muted hover:text-primary transition-colors"
+                className="flex items-center gap-1.5 text-[11px] text-muted hover:text-primary transition-colors"
               >
                 <RefreshCw size={11} /> Acak ulang
               </button>
@@ -315,10 +377,10 @@ export default function RandomPickerPage() {
                   className={`rounded-2xl border p-4 ${TEAM_COLORS[i % TEAM_COLORS.length]}`}
                 >
                   <div className="flex items-center justify-between mb-3">
-                    <p className="text-xs font-mono text-soft font-semibold">
+                    <p className="text-xs text-soft font-semibold">
                       Tim {i + 1}
                     </p>
-                    <span className="text-[10px] font-mono text-muted/50">
+                    <span className="text-[10px] text-muted">
                       {team.length} orang
                     </span>
                   </div>
@@ -327,10 +389,10 @@ export default function RandomPickerPage() {
                       const g = GENDER_CONFIG[p.gender];
                       return (
                         <div key={p.id} className="flex items-center gap-2">
-                          <span className={`text-[10px] font-mono ${g.color} w-4`}>{p.gender}</span>
-                          <span className="text-sm font-mono text-soft">{p.name}</span>
+                          <span className={`text-[10px] ${g.color} w-4`}>{p.gender}</span>
+                          <span className="text-sm text-soft">{p.name}</span>
                           {j === 0 && (
-                            <span className="ml-auto text-[9px] font-mono text-amber-400/60 border border-amber-400/20 px-1.5 py-0.5 rounded-md">
+                            <span className="ml-auto text-[9px] text-amber-400/60 border border-amber-400/20 px-1.5 py-0.5 rounded-md">
                               kapten
                             </span>
                           )}
@@ -346,7 +408,7 @@ export default function RandomPickerPage() {
 
         {picked && (
           <div className="space-y-3">
-            <p className="text-xs text-muted font-mono">Terpilih ({picked.length})</p>
+            <p className="text-xs text-muted">Terpilih ({picked.length})</p>
             <div className="flex flex-wrap gap-3">
               {picked.map((p) => {
                 const g = GENDER_CONFIG[p.gender];
@@ -355,18 +417,27 @@ export default function RandomPickerPage() {
                     key={p.id}
                     className={`flex items-center gap-2 px-4 py-3 rounded-2xl border ${g.bg} ${g.border}`}
                   >
-                    <span className={`text-xs font-mono ${g.color}`}>{p.gender}</span>
-                    <span className="text-sm font-mono text-soft font-medium">{p.name}</span>
+                    <span className={`text-xs ${g.color}`}>{p.gender}</span>
+                    <span className="text-sm text-soft font-medium">{p.name}</span>
                   </div>
                 );
               })}
             </div>
             <button
               onClick={run}
-              className="flex items-center gap-1.5 text-xs font-mono text-muted hover:text-primary transition-colors"
+              className="flex items-center gap-1.5 text-xs text-muted hover:text-primary transition-colors"
             >
               <RefreshCw size={12} /> Pick ulang
             </button>
+          </div>
+        )}
+
+        {shareText && (
+          <div className="flex flex-wrap items-center gap-3">
+            <a href={`https://wa.me/?text=${encodeURIComponent(shareText)}`} target="_blank" rel="noopener noreferrer" className="btn-tool-solid py-2 px-3">
+              Kirim hasil ke WA
+            </a>
+            <CopyButton text={shareText} label="Salin hasil" />
           </div>
         )}
       </div>

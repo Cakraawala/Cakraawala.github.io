@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Copy, Check, AlertCircle } from "lucide-react";
 import ToolLayout from "@/components/ToolLayout";
 
@@ -17,6 +17,66 @@ function base64UrlDecode(str: string): string {
   }
 }
 
+const HMAC_ALGS: Record<string, string> = { HS256: "SHA-256", HS384: "SHA-384", HS512: "SHA-512" };
+
+/** Verify an HS* JWT signature with Web Crypto. */
+async function verifyHmac(token: string, secret: string, alg: string): Promise<boolean> {
+  const [h, p, sig] = token.split(".");
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: HMAC_ALGS[alg] }, false, ["sign"]);
+  const mac = new Uint8Array(await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(`${h}.${p}`)));
+  let bin = "";
+  mac.forEach((b) => (bin += String.fromCharCode(b)));
+  const expected = btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  return expected === sig;
+}
+
+function SignatureVerify({ token, alg }: { token: string; alg: string }) {
+  const [secret, setSecret] = useState("");
+  const [result, setResult] = useState<boolean | null>(null);
+  const supported = alg in HMAC_ALGS;
+
+  useEffect(() => {
+    if (!supported || !secret) {
+      setResult(null);
+      return;
+    }
+    let alive = true;
+    verifyHmac(token.trim(), secret, alg)
+      .then((ok) => alive && setResult(ok))
+      .catch(() => alive && setResult(false));
+    return () => {
+      alive = false;
+    };
+  }, [token, secret, alg, supported]);
+
+  if (!supported) {
+    return (
+      <p className="text-[11px] text-muted font-mono mt-3">
+        Verifikasi {alg} (kunci publik) belum didukung; hanya HS256/384/512.
+      </p>
+    );
+  }
+  return (
+    <div className="mt-4 space-y-2">
+      <input
+        value={secret}
+        onChange={(e) => setSecret(e.target.value)}
+        placeholder="Masukkan secret untuk verifikasi signature"
+        aria-label="Secret"
+        className={`w-full bg-bg border rounded-lg px-3 py-2 font-mono text-xs focus:outline-none ${
+          result === null ? "border-line focus:border-ink" : result ? "border-term" : "border-maroon"
+        }`}
+      />
+      {result !== null && (
+        <p className={`text-xs font-mono ${result ? "text-term" : "text-maroon"}`}>
+          {result ? "✓ Signature valid - token tidak diubah dan dibuat dengan secret ini." : "✗ Signature tidak cocok - secret salah atau token sudah diubah."}
+        </p>
+      )}
+      <p className="text-[10px] text-muted">Secret hanya dipakai di browser ini. Jangan paste secret produksi di komputer orang lain.</p>
+    </div>
+  );
+}
+
 function formatJson(str: string): string {
   try {
     return JSON.stringify(JSON.parse(str), null, 2);
@@ -29,8 +89,9 @@ function prettyJson(obj: Record<string, unknown>) {
   return Object.entries(obj).map(([k, v]) => ({ key: k, value: v }));
 }
 
+/** Signed with HS256 secret "rahasia-cakra" so the verify box can be tried. */
 const SAMPLE_JWT =
-  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkNha3JhIERld2FuZ2dhIiwiaWF0IjoxNTE2MjM5MDIyLCJleHAiOjE5OTk5OTk5OTl9.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c";
+  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkNha3JhIiwicm9sZSI6ImFkbWluIiwiaWF0IjoxNzM0MjMwNDAwLCJleHAiOjIwNTEyMjI0MDB9.Q9AJTQIr01Lfqh_2OHkF153eyBuJaP59-9T_LecYVBQ";
 
 type CopiedKey = "header" | "payload" | "token" | null;
 
@@ -74,7 +135,7 @@ export default function JwtDecoderPage() {
   return (
     <ToolLayout
       title="JWT Decoder"
-      description="Decode dan inspect payload JWT token secara instan, tanpa verifikasi signature."
+      description="Decode header & payload JWT, cek expired, dan verifikasi signature HS256/384/512 dengan secret."
     >
       <div className="max-w-3xl mx-auto space-y-5">
         {/* Token input */}
@@ -84,17 +145,17 @@ export default function JwtDecoderPage() {
             <div className="flex gap-2">
               <button
                 onClick={() => setToken(SAMPLE_JWT)}
-                className="text-[11px] font-mono text-muted/60 hover:text-primary transition-colors"
+                className="text-[11px] font-mono text-muted hover:text-primary transition-colors"
               >
-                Gunakan contoh
+                Gunakan contoh (secret: rahasia-cakra)
               </button>
               {token && (
                 <button
                   onClick={() => copy(token, "token")}
-                  className="flex items-center gap-1 text-[11px] font-mono text-muted/60 hover:text-soft transition-colors"
+                  className="flex items-center gap-1 text-[11px] font-mono text-muted hover:text-soft transition-colors"
                 >
                   {copied === "token" ? <Check size={11} className="text-emerald-400" /> : <Copy size={11} />}
-                  {copied === "token" ? "Copied!" : "Copy"}
+                  {copied === "token" ? "Tersalin" : "Copy"}
                 </button>
               )}
             </div>
@@ -105,7 +166,7 @@ export default function JwtDecoderPage() {
             rows={4}
             placeholder="Paste JWT token di sini... (format: xxxxx.yyyyy.zzzzz)"
             spellCheck={false}
-            className="w-full bg-bg border border-line rounded-xl px-4 py-3 text-soft text-xs font-mono focus:outline-none focus:border-ink transition-colors resize-none placeholder:text-muted/30 leading-relaxed break-all"
+            className="w-full bg-bg border border-line rounded-xl px-4 py-3 text-soft text-xs font-mono focus:outline-none focus:border-ink transition-colors resize-none placeholder:text-muted/70 leading-relaxed break-all"
           />
         </div>
 
@@ -137,7 +198,7 @@ export default function JwtDecoderPage() {
                 : "bg-emerald-500/10 border-emerald-500/20"
             }`}>
               <span className={isExpired ? "text-red-400" : "text-emerald-400"}>
-                {isExpired ? "⚠ Token sudah expired" : "✓ Token belum expired"}
+                {isExpired ? "Token sudah expired" : "✓ Token belum expired"}
               </span>
               {exp !== undefined && (
                 <span className="text-muted">
@@ -178,14 +239,12 @@ export default function JwtDecoderPage() {
             <div className="bg-surface border border-line rounded-2xl p-5">
               <div className="flex justify-between items-center mb-3">
                 <span className="text-xs font-mono text-emerald-400/70">Signature</span>
-                <span className="text-[10px] font-mono text-muted/40 border border-line px-2 py-0.5 rounded-md">
+                <span className="text-[10px] font-mono text-muted border border-line px-2 py-0.5 rounded-md">
                   {decoded.header?.alg as string ?? "unknown"}
                 </span>
               </div>
               <p className="text-xs font-mono text-emerald-400/70 break-all leading-relaxed">{parts[2]}</p>
-              <p className="text-[10px] text-muted/40 font-mono mt-3">
-                Signature tidak diverifikasi - hanya decode struktur.
-              </p>
+              <SignatureVerify token={token} alg={String(decoded.header?.alg ?? "")} />
             </div>
           </>
         )}
@@ -221,16 +280,16 @@ function Section({
         <div className="flex items-center gap-2">
           <button
             onClick={() => setShowRaw(!showRaw)}
-            className="text-[10px] font-mono text-muted/40 hover:text-muted transition-colors"
+            className="text-[10px] font-mono text-muted hover:text-ink transition-colors"
           >
             {showRaw ? "Tabel" : "Raw JSON"}
           </button>
           <button
             onClick={onCopy}
-            className="flex items-center gap-1 text-[10px] font-mono text-muted/40 hover:text-soft transition-colors"
+            className="flex items-center gap-1 text-[10px] font-mono text-muted hover:text-soft transition-colors"
           >
             {copied ? <Check size={11} className="text-emerald-400" /> : <Copy size={11} />}
-            {copied ? "Copied!" : "Copy"}
+            {copied ? "Tersalin" : "Copy"}
           </button>
         </div>
       </div>

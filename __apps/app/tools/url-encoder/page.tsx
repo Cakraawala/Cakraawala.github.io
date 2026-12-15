@@ -4,13 +4,48 @@ import { Copy, Check, ArrowDown, ArrowUp, Trash2 } from "lucide-react";
 import ToolLayout from "@/components/ToolLayout";
 
 type Mode = "encode" | "decode";
-type EncodeType = "component" | "full" | "base64";
+type EncodeType = "component" | "full" | "base64" | "base64url";
 
 const encodeTypes: { key: EncodeType; label: string; desc: string }[] = [
   { key: "component", label: "encodeURIComponent", desc: "Encode karakter khusus (direkomendasikan untuk query params)" },
   { key: "full",      label: "encodeURI",          desc: "Encode URL lengkap, abaikan karakter URI standar" },
-  { key: "base64",    label: "Base64",             desc: "Encode/decode teks ke format Base64" },
+  { key: "base64",    label: "Base64",             desc: "Encode/decode teks ke format Base64 (UTF-8 aman)" },
+  { key: "base64url", label: "Base64URL",          desc: "Varian Base64 aman untuk URL & JWT (- _ tanpa =)" },
 ];
+
+/** UTF-8 safe Base64 via TextEncoder (no deprecated escape/unescape). */
+function b64encode(text: string, url = false) {
+  const bytes = new TextEncoder().encode(text);
+  let bin = "";
+  bytes.forEach((b) => (bin += String.fromCharCode(b)));
+  const out = btoa(bin);
+  return url ? out.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "") : out;
+}
+function b64decode(input: string) {
+  let s = input.trim().replace(/\s/g, "").replace(/-/g, "+").replace(/_/g, "/");
+  while (s.length % 4) s += "=";
+  const bin = atob(s);
+  const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
+  return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+}
+
+function parseUrl(text: string) {
+  try {
+    const u = new URL(text.trim());
+    return {
+      ok: true as const,
+      parts: [
+        ["protocol", u.protocol],
+        ["host", u.host],
+        ["path", decodeURIComponent(u.pathname)],
+        ["hash", u.hash ? decodeURIComponent(u.hash) : ""],
+      ].filter(([, v]) => v),
+      params: Array.from(u.searchParams.entries()),
+    };
+  } catch {
+    return { ok: false as const };
+  }
+}
 
 function processText(input: string, mode: Mode, type: EncodeType): { result: string; error: string } {
   if (!input.trim()) return { result: "", error: "" };
@@ -22,15 +57,15 @@ function processText(input: string, mode: Mode, type: EncodeType): { result: str
       return { result: mode === "encode" ? encodeURI(input) : decodeURI(input), error: "" };
     }
     if (type === "base64") {
-      if (mode === "encode") {
-        return { result: btoa(unescape(encodeURIComponent(input))), error: "" };
-      } else {
-        return { result: decodeURIComponent(escape(atob(input))), error: "" };
-      }
+      return { result: mode === "encode" ? b64encode(input) : b64decode(input), error: "" };
+    }
+    if (type === "base64url") {
+      return { result: mode === "encode" ? b64encode(input, true) : b64decode(input), error: "" };
     }
     return { result: "", error: "" };
   } catch (e: unknown) {
-    return { result: "", error: e instanceof Error ? e.message : "Proses gagal" };
+    const msg = e instanceof Error ? e.message : "Proses gagal";
+    return { result: "", error: /malformed|URI/i.test(msg) ? "Format percent-encoding tidak valid (mis. % yang tidak diikuti 2 digit hex)." : /atob|decode|invalid/i.test(msg) ? "Input bukan Base64 yang valid atau bukan teks UTF-8." : msg };
   }
 }
 
@@ -38,6 +73,7 @@ const examples = [
   { label: "URL dengan params", text: "https://example.com/search?q=hello world&lang=id" },
   { label: "Karakter spesial",  text: "nama=Cakra Dewangga&email=hello@example.com" },
   { label: "Unicode",           text: "こんにちは世界 / مرحبا بالعالم" },
+  { label: "Link WA",           text: "https://wa.me/6281234567890?text=Halo%2C%20saya%20mau%20pesan%20%F0%9F%91%8B" },
 ];
 
 export default function UrlEncoderPage() {
@@ -122,7 +158,7 @@ export default function UrlEncoderPage() {
               onClick={() => handleMode(m)}
               className={`px-5 py-2 rounded-xl text-xs font-mono border transition-all capitalize ${
                 mode === m
-                  ? "bg-primary/10 border-primary/40 text-primary"
+                  ? "bg-ink border-ink text-bg"
                   : "bg-surface border-line text-muted hover:text-soft hover:border-ink/40"
               }`}
             >
@@ -156,7 +192,7 @@ export default function UrlEncoderPage() {
               rows={6}
               placeholder="Masukkan teks di sini..."
               spellCheck={false}
-              className="w-full bg-bg border border-line rounded-xl px-4 py-3 text-soft text-sm font-mono focus:outline-none focus:border-ink transition-colors resize-none placeholder:text-muted/30 leading-relaxed"
+              className="w-full bg-bg border border-line rounded-xl px-4 py-3 text-soft text-sm font-mono focus:outline-none focus:border-ink transition-colors resize-none placeholder:text-muted/70 leading-relaxed"
             />
           </div>
 
@@ -182,7 +218,7 @@ export default function UrlEncoderPage() {
                   className="flex items-center gap-1 text-[10px] font-mono text-muted hover:text-soft transition-colors"
                 >
                   {copiedOut ? <Check size={11} className="text-emerald-400" /> : <Copy size={11} />}
-                  {copiedOut ? "Copied!" : "Copy"}
+                  {copiedOut ? "Tersalin" : "Copy"}
                 </button>
               )}
             </div>
@@ -191,10 +227,41 @@ export default function UrlEncoderPage() {
               readOnly
               rows={6}
               placeholder="Output akan muncul otomatis..."
-              className="w-full bg-bg border border-line rounded-xl px-4 py-3 text-soft text-sm font-mono focus:outline-none resize-none placeholder:text-muted/30 leading-relaxed cursor-default"
+              className="w-full bg-bg border border-line rounded-xl px-4 py-3 text-soft text-sm font-mono focus:outline-none resize-none placeholder:text-muted/70 leading-relaxed cursor-default"
             />
           </div>
         </div>
+
+        {/* URL breakdown */}
+        {(() => {
+          const src = mode === "decode" && output ? output : input;
+          const parsed = parseUrl(src);
+          if (!parsed.ok) return null;
+          return (
+            <div className="bg-surface border border-line rounded-2xl overflow-hidden">
+              <p className="px-4 py-2.5 border-b border-line text-xs text-muted font-mono">URL breakdown</p>
+              <table className="w-full text-xs font-mono">
+                <tbody>
+                  {parsed.parts.map(([k, v]) => (
+                    <tr key={k} className="border-b border-line">
+                      <td className="px-4 py-2 text-muted w-28 align-top">{k}</td>
+                      <td className="px-4 py-2 break-all">{v}</td>
+                    </tr>
+                  ))}
+                  {parsed.params.map(([k, v], i) => (
+                    <tr key={`${k}-${i}`} className="border-b border-line last:border-0">
+                      <td className="px-4 py-2 text-maroon w-28 align-top break-all">?{k}</td>
+                      <td className="px-4 py-2 break-all">{v || <span className="text-muted">(kosong)</span>}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              {parsed.params.length > 0 && (
+                <p className="px-4 py-2 text-[11px] text-muted border-t border-line">{parsed.params.length} parameter, nilai sudah di-decode.</p>
+              )}
+            </div>
+          );
+        })()}
 
         {/* Examples */}
         <div>

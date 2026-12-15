@@ -151,16 +151,16 @@ export const PROJECTS: Project[] = [
     links: [{ label: "Live", href: "/tools/truth-or-dare/" }],
   },
   {
-    name: "Anti-Gambling Simulators",
+    name: "Di Balik Layar Judol",
     category: "Edu / Simulation · Probability",
     year: 2026,
-    desc: "Seri 5 simulasi yang membuktikan kenapa judi selalu merugikan pemain: rigged slot, near-miss, money drain.",
+    desc: "Main slot simulasi, lalu buka panel bandar yang mengatur tiap spin. Semua setting bisa diubah dan diuji ke 1.000 pemain.",
     arch: [
-      "Monte Carlo: 1.000 pemain x 100 ronde",
-      "Simulasi async ber-batch, UI tetap responsif",
-      "Histogram & grafik SVG tanpa library",
+      "Engine dengan alasan per spin + RNG ber-seed (sesi bisa di-replay)",
+      "Monte Carlo 1.000 pemain, dijalankan bertahap agar UI tetap responsif",
+      "Gambler's ruin & simulasi Martingale untuk membongkar mitos",
     ],
-    links: [{ label: "Live", href: "/tools/house-wins/" }],
+    links: [{ label: "Live", href: "/tools/judol-exposed/" }],
   },
   {
     name: "Typing Speed Test",

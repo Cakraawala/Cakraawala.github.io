@@ -1,20 +1,33 @@
 "use client";
 
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
 import ToolLayout from "@/components/ToolLayout";
 import { Copy, Check, RefreshCw, Trash2, Plus } from "lucide-react";
 
-function generateUUID(): string {
+type Version = 4 | 7;
+
+/**
+ * v4 = fully random. v7 = 48-bit Unix ms timestamp + random (RFC 9562):
+ * sorts by creation time, so it makes a better database primary key.
+ */
+function generateUUID(version: Version = 4): string {
   const buf = new Uint8Array(16);
   crypto.getRandomValues(buf);
-  buf[6] = (buf[6] & 0x0f) | 0x40; // version 4
+  if (version === 7) {
+    const ms = Date.now();
+    for (let i = 0; i < 6; i++) buf[i] = Math.floor(ms / 2 ** (8 * (5 - i))) & 0xff;
+  }
+  buf[6] = (buf[6] & 0x0f) | (version << 4); // version
   buf[8] = (buf[8] & 0x3f) | 0x80; // variant
   const hex = Array.from(buf).map((b) => b.toString(16).padStart(2, "0")).join("");
   return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
 }
 
 export default function UUIDGeneratorPage() {
-  const [uuids, setUuids] = useState<string[]>(() => [generateUUID()]);
+  const [version, setVersion] = useState<Version>(4);
+  const [uuids, setUuids] = useState<string[]>([]);
+  // generate on the client only (static HTML would otherwise ship one fixed "random" id)
+  useEffect(() => setUuids([generateUUID(4)]), []);
   const [count, setCount] = useState("5");
   const [uppercase, setUppercase] = useState(false);
   const [noDash, setNoDash] = useState(false);
@@ -33,10 +46,10 @@ export default function UUIDGeneratorPage() {
 
   const generate = () => {
     const n = Math.min(Math.max(parseInt(count) || 1, 1), 100);
-    setUuids(Array.from({ length: n }, generateUUID));
+    setUuids(Array.from({ length: n }, () => generateUUID(version)));
   };
 
-  const addOne = () => setUuids((prev) => [...prev, generateUUID()]);
+  const addOne = () => setUuids((prev) => [...prev, generateUUID(version)]);
 
   const removeOne = (idx: number) => setUuids((prev) => prev.filter((_, i) => i !== idx));
 
@@ -53,8 +66,25 @@ export default function UUIDGeneratorPage() {
   };
 
   return (
-    <ToolLayout title="UUID Generator" description="Generate UUID v4 acak untuk kebutuhan identifier unik.">
+    <ToolLayout title="UUID Generator" description="Generate UUID v4 (acak) atau v7 (urut waktu, cocok untuk primary key).">
       <div className="max-w-2xl mx-auto space-y-5">
+        <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
+          {([4, 7] as const).map((v) => (
+            <button
+              key={v}
+              onClick={() => {
+                setVersion(v);
+                setUuids((prev) => Array.from({ length: Math.max(prev.length, 1) }, () => generateUUID(v)));
+              }}
+              className={`px-3 py-1.5 border border-ink uppercase transition-colors ${version === v ? "bg-ink text-bg" : "hover:bg-ink hover:text-bg"}`}
+            >
+              UUID v{v}
+            </button>
+          ))}
+          <span className="text-muted">
+            {version === 4 ? "122 bit acak, tidak bisa diurutkan." : "Diawali timestamp: urut sesuai waktu dibuat, index DB lebih efisien."}
+          </span>
+        </div>
         {/* Controls */}
         <div className="bg-surface rounded-xl p-5 border border-line">
           <div className="flex flex-wrap gap-3 items-end">

@@ -78,6 +78,13 @@ body {
   .btn-zine {
     @apply inline-flex items-center gap-2 border border-ink px-5 py-3 font-mono text-xs font-bold uppercase tracking-wide transition-colors duration-200 hover:bg-ink hover:text-bg active:translate-x-px active:translate-y-px;
   }
+  /* Tool pages: plain, readable buttons (terminal styling is for the home page only) */
+  .btn-tool {
+    @apply inline-flex items-center justify-center gap-2 rounded-md border border-ink bg-surface px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-ink hover:text-bg disabled:cursor-not-allowed disabled:opacity-40;
+  }
+  .btn-tool-solid {
+    @apply inline-flex items-center justify-center gap-2 rounded-md border border-ink bg-ink px-4 py-2.5 text-sm font-semibold text-bg transition-colors hover:bg-accent hover:border-accent disabled:cursor-not-allowed disabled:opacity-40;
+  }
   .btn-zine-solid {
     @apply btn-zine bg-ink text-bg hover:bg-bg hover:text-ink hover:border-maroon hover:shadow-[3px_3px_0_#8B1E1E];
   }
@@ -139,4 +146,14 @@ body {
     transition: none !important;
   }
   html { scroll-behavior: auto; }
+}
+
+/* Tool page entrance (CSS only, never hides content if JS is slow) */
+@keyframes tool-in {
+  from { opacity: 0.4; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.tool-enter { animation: tool-in 0.25s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .tool-enter { animation: none; }
 }

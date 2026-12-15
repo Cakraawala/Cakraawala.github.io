@@ -57,15 +57,15 @@ const config: Config = {
       maxWidth: {
         frame: "1280px",
       },
-      // Zine look: near-square corners everywhere (rounded-full stays round for dots/toggles)
+      // Tools use soft-ish corners for friendlier controls; the home page uses no rounded-* classes so it stays sharp.
       borderRadius: {
-        sm: "1px",
-        DEFAULT: "2px",
-        md: "2px",
-        lg: "2px",
-        xl: "3px",
-        "2xl": "4px",
-        "3xl": "6px",
+        sm: "3px",
+        DEFAULT: "4px",
+        md: "6px",
+        lg: "8px",
+        xl: "10px",
+        "2xl": "12px",
+        "3xl": "16px",
       },
     },
   },

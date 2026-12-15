@@ -61,6 +61,114 @@ function CopyButton({ text }: { text: string }) {
   );
 }
 
+/* ── Contrast (WCAG 2.x) ── */
+function luminance({ r, g, b }: { r: number; g: number; b: number }) {
+  const ch = (v: number) => {
+    const c = v / 255;
+    return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+  };
+  return 0.2126 * ch(r) + 0.7152 * ch(g) + 0.0722 * ch(b);
+}
+function contrast(a: string, b: string) {
+  const ra = hexToRgb(a), rb = hexToRgb(b);
+  if (!ra || !rb) return null;
+  const [l1, l2] = [luminance(ra), luminance(rb)].sort((x, y) => y - x);
+  return (l1 + 0.05) / (l2 + 0.05);
+}
+
+function Badge({ ok, label }: { ok: boolean; label: string }) {
+  return (
+    <span className={`px-1.5 py-0.5 border text-[10px] font-mono ${ok ? "border-term text-term" : "border-maroon text-maroon line-through"}`}>{label}</span>
+  );
+}
+
+function ContrastPanel({ hex }: { hex: string }) {
+  const [bg, setBg] = useState("#FFFFFF");
+  const pairs = [
+    { name: "di atas putih", bg: "#FFFFFF" },
+    { name: "di atas hitam", bg: "#000000" },
+    { name: "di atas custom", bg },
+  ];
+  return (
+    <div className="bg-surface border border-line rounded-2xl p-5 space-y-3">
+      <div className="flex items-center justify-between">
+        <span className="text-xs text-muted font-mono">Kontras teks (WCAG)</span>
+        <label className="flex items-center gap-2 text-[11px] font-mono text-muted">
+          bg custom
+          <input type="color" value={/^#[0-9a-f]{6}$/i.test(bg) ? bg : "#ffffff"} onChange={(e) => setBg(e.target.value.toUpperCase())} className="w-7 h-7 border border-line cursor-pointer" />
+        </label>
+      </div>
+      {pairs.map((p) => {
+        const r = contrast(hex, p.bg);
+        if (r === null) return null;
+        return (
+          <div key={p.name} className="flex items-center gap-3">
+            <div className="w-24 h-12 flex items-center justify-center border border-line text-sm font-bold" style={{ background: p.bg, color: hex }}>
+              Aa
+            </div>
+            <div className="flex-1">
+              <p className="text-xs font-mono">
+                <b className="text-sm">{r.toFixed(2)}:1</b> <span className="text-muted">{p.name}</span>
+              </p>
+              <div className="mt-1 flex flex-wrap gap-1">
+                <Badge ok={r >= 4.5} label="AA teks" />
+                <Badge ok={r >= 3} label="AA besar" />
+                <Badge ok={r >= 7} label="AAA teks" />
+              </div>
+            </div>
+          </div>
+        );
+      })}
+      <p className="text-[11px] text-muted">AA teks biasa butuh 4.5:1, teks besar (≥24px / 19px bold) 3:1.</p>
+    </div>
+  );
+}
+
+/* ── Palette: shades + harmonies ── */
+function Palette({ hex, onPick }: { hex: string; onPick: (h: string) => void }) {
+  const rgb = hexToRgb(hex);
+  if (!rgb) return null;
+  const { h, s } = rgbToHsl(rgb.r, rgb.g, rgb.b);
+  const toHex = (hh: number, ss: number, ll: number) => {
+    const c = hslToRgb(((hh % 360) + 360) % 360, ss, ll);
+    return rgbToHex(c.r, c.g, c.b).toUpperCase();
+  };
+  const shades = [95, 90, 80, 70, 60, 50, 40, 30, 20, 10].map((l, i) => ({ name: [50, 100, 200, 300, 400, 500, 600, 700, 800, 900][i], hex: toHex(h, s, l) }));
+  const l0 = rgbToHsl(rgb.r, rgb.g, rgb.b).l;
+  const harmonies = [
+    { name: "Komplementer", list: [hex.toUpperCase(), toHex(h + 180, s, l0)] },
+    { name: "Analog", list: [toHex(h - 30, s, l0), hex.toUpperCase(), toHex(h + 30, s, l0)] },
+    { name: "Triadik", list: [hex.toUpperCase(), toHex(h + 120, s, l0), toHex(h + 240, s, l0)] },
+  ];
+  const tailwind = `{\n${shades.map((x) => `  ${x.name}: "${x.hex}",`).join("\n")}\n}`;
+  return (
+    <div className="bg-surface border border-line rounded-2xl p-5 space-y-4">
+      <div className="flex items-center justify-between">
+        <span className="text-xs text-muted font-mono">Shades (50-900)</span>
+        <CopyButton text={tailwind} />
+      </div>
+      <div className="grid grid-cols-10 h-12 border border-line">
+        {shades.map((x) => (
+          <button key={x.name} onClick={() => onPick(x.hex)} title={`${x.name} ${x.hex}`} style={{ background: x.hex }} className="hover:scale-y-110 transition-transform" aria-label={`Pakai ${x.hex}`} />
+        ))}
+      </div>
+      {harmonies.map((hm) => (
+        <div key={hm.name}>
+          <p className="text-[11px] text-muted font-mono mb-1">{hm.name}</p>
+          <div className="flex gap-1">
+            {hm.list.map((c, i) => (
+              <button key={i} onClick={() => onPick(c)} className="flex-1 h-9 border border-line text-[10px] font-mono flex items-end justify-center pb-0.5" style={{ background: c, color: luminance(hexToRgb(c)!) > 0.4 ? "#111" : "#fff" }}>
+                {c}
+              </button>
+            ))}
+          </div>
+        </div>
+      ))}
+      <p className="text-[11px] text-muted">Copy shades = objek warna siap tempel ke <code>tailwind.config</code>. Klik warna untuk memakainya.</p>
+    </div>
+  );
+}
+
 export default function ColorPickerPage() {
   const [hex, setHex] = useState("#3B82F6");
   const [rgbInput, setRgbInput] = useState({ r: "59", g: "130", b: "246" });
@@ -167,7 +275,7 @@ export default function ColorPickerPage() {
           <div className="grid grid-cols-3 gap-3">
             {(["r", "g", "b"] as const).map((ch) => (
               <div key={ch}>
-                <label className="text-xs text-muted/60 font-mono mb-1 block uppercase">{ch}</label>
+                <label className="text-xs text-muted font-mono mb-1 block uppercase">{ch}</label>
                 <input
                   type="number"
                   min={0} max={255}
@@ -178,7 +286,7 @@ export default function ColorPickerPage() {
               </div>
             ))}
           </div>
-          <div className="text-xs text-muted/40 font-mono">{rgbStr}</div>
+          <div className="text-xs text-muted font-mono">{rgbStr}</div>
         </div>
 
         {/* HSL */}
@@ -190,7 +298,7 @@ export default function ColorPickerPage() {
           <div className="grid grid-cols-3 gap-3">
             {(["h", "s", "l"] as const).map((ch, i) => (
               <div key={ch}>
-                <label className="text-xs text-muted/60 font-mono mb-1 block uppercase">
+                <label className="text-xs text-muted font-mono mb-1 block uppercase">
                   {ch} {i === 0 ? "(0-360)" : "(0-100)"}
                 </label>
                 <input
@@ -203,8 +311,24 @@ export default function ColorPickerPage() {
               </div>
             ))}
           </div>
-          <div className="text-xs text-muted/40 font-mono">{hslStr}</div>
+          <div className="text-xs text-muted font-mono">{hslStr}</div>
         </div>
+
+        {/^#[0-9a-fA-F]{6}$/.test(hex) && (
+          <>
+            <ContrastPanel hex={hex} />
+            <Palette hex={hex} onPick={updateFromHex} />
+            <div className="bg-surface border border-line rounded-2xl p-5 space-y-2">
+              <span className="text-xs text-muted font-mono">Format siap pakai</span>
+              {[`--color-brand: ${hex.toUpperCase()};`, `bg-[${hex.toUpperCase()}]`, `text-[${hex.toUpperCase()}]`, rgbStr, hslStr].map((t) => (
+                <div key={t} className="flex items-center justify-between bg-bg border border-line px-3 py-1.5 font-mono text-xs">
+                  <span className="truncate">{t}</span>
+                  <CopyButton text={t} />
+                </div>
+              ))}
+            </div>
+          </>
+        )}
       </div>
     </ToolLayout>
   );

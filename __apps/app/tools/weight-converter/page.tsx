@@ -40,17 +40,17 @@ export default function WeightConverterPage() {
         {/* Input area */}
         <div className="bg-surface border border-line rounded-2xl p-5 flex flex-col sm:flex-row gap-4 items-start sm:items-center">
           <div className="flex-1">
-            <label className="text-xs text-muted font-mono mb-1.5 block">Nilai</label>
+            <label className="text-xs text-muted mb-1.5 block">Nilai</label>
             <input
               type="number"
               value={inputValue}
               onChange={(e) => setInputValue(e.target.value)}
               placeholder="0"
-              className="w-full bg-bg border border-line rounded-xl px-4 py-3 text-soft text-2xl font-mono focus:outline-none focus:border-ink transition-colors placeholder:text-muted/30"
+              className="w-full bg-bg border border-line rounded-xl px-4 py-3 text-soft text-2xl focus:outline-none focus:border-ink transition-colors placeholder:text-muted/70"
             />
           </div>
           <div className="sm:min-w-[180px]">
-            <label className="text-xs text-muted font-mono mb-1.5 block">Dari satuan</label>
+            <label className="text-xs text-muted mb-1.5 block">Dari satuan</label>
             <select
               value={fromUnit}
               onChange={(e) => setFromUnit(e.target.value)}
@@ -91,14 +91,14 @@ export default function WeightConverterPage() {
                   }`}
               >
                 <div>
-                  <div className="text-xs text-muted font-mono mb-1">{toUnit.label}</div>
-                  <div className={`text-lg font-mono font-medium ${isSource ? "text-primary" : "text-soft"}`}>
+                  <div className="text-xs text-muted mb-1">{toUnit.label}</div>
+                  <div className={`text-lg font-medium ${isSource ? "text-primary" : "text-soft"}`}>
                     {result}
                   </div>
                 </div>
                 <div className="flex flex-col items-end gap-1">
                   <span
-                    className={`text-xs px-2 py-0.5 rounded-md border font-mono ${
+                    className={`text-xs px-2 py-0.5 rounded-md border ${
                       isSource
                         ? "text-primary border-primary/30 bg-primary/5"
                         : "text-muted border-line"
@@ -107,7 +107,7 @@ export default function WeightConverterPage() {
                     {toUnit.symbol}
                   </span>
                   {!isSource && result !== "~" && (
-                    <ArrowLeftRight size={12} className="text-muted/30 group-hover:text-muted transition-colors" />
+                    <ArrowLeftRight size={12} className="text-muted group-hover:text-ink transition-colors" />
                   )}
                 </div>
               </button>
@@ -115,7 +115,7 @@ export default function WeightConverterPage() {
           })}
         </div>
 
-        <p className="text-center text-muted/30 text-xs font-mono">
+        <p className="text-center text-muted text-xs">
           klik hasil untuk swap Â· basis konversi metrik standar
         </p>
       </div>

@@ -1,3006 +1,786 @@
 {
-    "undercover": [
-        {
-            "id": 1,
-            "penduduk": "Tidur",
-            "undercover": "Meditasi",
-            "kategori": "Kegiatan"
-        },
-        {
-            "id": 2,
-            "penduduk": "Kopi",
-            "undercover": "Teh",
-            "kategori": "Minuman"
-        },
-        {
-            "id": 3,
-            "penduduk": "Kucing",
-            "undercover": "Harimau",
-            "kategori": "Hewan"
-        },
-        {
-            "id": 4,
-            "penduduk": "Bioskop",
-            "undercover": "Teater",
-            "kategori": "Tempat"
-        },
-        {
-            "id": 5,
-            "penduduk": "Sepeda",
-            "undercover": "Sepeda Motor",
-            "kategori": "Kendaraan"
-        },
-        {
-            "id": 6,
-            "penduduk": "Hujan",
-            "undercover": "Badai",
-            "kategori": "Alam/Cuaca"
-        },
-        {
-            "id": 7,
-            "penduduk": "Es Krim",
-            "undercover": "Gelato",
-            "kategori": "Makanan"
-        },
-        {
-            "id": 8,
-            "penduduk": "Dokter",
-            "undercover": "Perawat",
-            "kategori": "Profesi"
-        },
-        {
-            "id": 9,
-            "penduduk": "Buku",
-            "undercover": "E-book",
-            "kategori": "Benda"
-        },
-        {
-            "id": 10,
-            "penduduk": "Pantai",
-            "undercover": "Kolam Renang",
-            "kategori": "Tempat"
-        },
-        {
-            "id": 11,
-            "penduduk": "Cermin",
-            "undercover": "Foto",
-            "kategori": "Benda"
-        },
-        {
-            "id": 12,
-            "penduduk": "Kereta Api",
-            "undercover": "Pesawat",
-            "kategori": "Kendaraan"
-        },
-        {
-            "id": 13,
-            "penduduk": "Berenang",
-            "undercover": "Menyelam",
-            "kategori": "Kegiatan"
-        },
-        {
-            "id": 14,
-            "penduduk": "Gitar",
-            "undercover": "Ukulele",
-            "kategori": "Alat Musik"
-        },
-        {
-            "id": 15,
-            "penduduk": "Rumah Sakit",
-            "undercover": "Puskesmas",
-            "kategori": "Tempat"
-        },
-        {
-            "id": 16,
-            "penduduk": "Nasi",
-            "undercover": "Mie",
-            "kategori": "Makanan"
-        },
-        {
-            "id": 17,
-            "penduduk": "Dompet",
-            "undercover": "Tas",
-            "kategori": "Benda"
-        },
-        {
-            "id": 18,
-            "penduduk": "Handphone",
-            "undercover": "Tablet",
-            "kategori": "Elektronik"
-        },
-        {
-            "id": 19,
-            "penduduk": "Kacamata",
-            "undercover": "Lensa Kontak",
-            "kategori": "Benda"
-        },
-        {
-            "id": 20,
-            "penduduk": "Jam Tangan",
-            "undercover": "Jam Dinding",
-            "kategori": "Benda"
-        },
-        {
-            "id": 21,
-            "penduduk": "Berlari",
-            "undercover": "Berjalan",
-            "kategori": "Kegiatan"
-        },
-        {
-            "id": 22,
-            "penduduk": "Sepatu",
-            "undercover": "Sandal",
-            "kategori": "Alas Kaki"
-        },
-        {
-            "id": 23,
-            "penduduk": "Garpu",
-            "undercover": "Sendok",
-            "kategori": "Benda"
-        },
-        {
-            "id": 24,
-            "penduduk": "Gula",
-            "undercover": "Garam",
-            "kategori": "Bumbu/Bahan"
-        },
-        {
-            "id": 25,
-            "penduduk": "Susu",
-            "undercover": "Yoghurt",
-            "kategori": "Minuman/Makanan"
-        },
-        {
-            "id": 26,
-            "penduduk": "Pizza",
-            "undercover": "Burger",
-            "kategori": "Makanan"
-        },
-        {
-            "id": 27,
-            "penduduk": "Televisi",
-            "undercover": "Netflix",
-            "kategori": "Hiburan"
-        },
-        {
-            "id": 28,
-            "penduduk": "Bernyanyi",
-            "undercover": "Bersiul",
-            "kategori": "Kegiatan"
-        },
-        {
-            "id": 29,
-            "penduduk": "Menangis",
-            "undercover": "Merajuk",
-            "kategori": "Ekspresi/Emosi"
-        },
-        {
-            "id": 30,
-            "penduduk": "Sikat Gigi",
-            "undercover": "Tusuk Gigi",
-            "kategori": "Benda"
-        },
-        {
-            "id": 31,
-            "penduduk": "Payung",
-            "undercover": "Jas Hujan",
-            "kategori": "Benda"
-        },
-        {
-            "id": 32,
-            "penduduk": "Brankas",
-            "undercover": "Celengan",
-            "kategori": "Benda"
-        },
-        {
-            "id": 33,
-            "penduduk": "Topi",
-            "undercover": "Helm",
-            "kategori": "Benda"
-        },
-        {
-            "id": 34,
-            "penduduk": "Singa",
-            "undercover": "Macan Tutul",
-            "kategori": "Hewan"
-        },
-        {
-            "id": 35,
-            "penduduk": "Laptop",
-            "undercover": "Komputer",
-            "kategori": "Elektronik"
-        },
-        {
-            "id": 36,
-            "penduduk": "Kunci",
-            "undercover": "Gembok",
-            "kategori": "Benda"
-        },
-        {
-            "id": 37,
-            "penduduk": "Sabun",
-            "undercover": "Shampo",
-            "kategori": "Benda/Perawatan"
-        },
-        {
-            "id": 38,
-            "penduduk": "Handuk",
-            "undercover": "Selimut",
-            "kategori": "Benda"
-        },
-        {
-            "id": 39,
-            "penduduk": "Lampu",
-            "undercover": "Lilin",
-            "kategori": "Benda"
-        },
-        {
-            "id": 40,
-            "penduduk": "Kipas Angin",
-            "undercover": "AC",
-            "kategori": "Elektronik"
-        },
-        {
-            "id": 41,
-            "penduduk": "Air",
-            "undercover": "Es Batu",
-            "kategori": "Benda"
-        },
-        {
-            "id": 42,
-            "penduduk": "Madu",
-            "undercover": "Sirup",
-            "kategori": "Makanan/Minuman"
-        },
-        {
-            "id": 43,
-            "penduduk": "Ayam",
-            "undercover": "Bebek",
-            "kategori": "Hewan"
-        },
-        {
-            "id": 44,
-            "penduduk": "Telur",
-            "undercover": "Tahu",
-            "kategori": "Makanan"
-        },
-        {
-            "id": 45,
-            "penduduk": "Roti",
-            "undercover": "Biskuit",
-            "kategori": "Makanan"
-        },
-        {
-            "id": 46,
-            "penduduk": "Konser",
-            "undercover": "Festival Musik",
-            "kategori": "Hiburan"
-        },
-        {
-            "id": 47,
-            "penduduk": "Menulis",
-            "undercover": "Menggambar",
-            "kategori": "Kegiatan"
-        },
-        {
-            "id": 48,
-            "penduduk": "Membaca",
-            "undercover": "Mendengar Audiobook",
-            "kategori": "Kegiatan"
-        },
-        {
-            "id": 49,
-            "penduduk": "Sekolah",
-            "undercover": "Universitas",
-            "kategori": "Tempat"
-        },
-        {
-            "id": 50,
-            "penduduk": "Pasar",
-            "undercover": "Supermarket",
-            "kategori": "Tempat"
-        },
-        {
-            "id": 51,
-            "penduduk": "Kuburan",
-            "undercover": "Rumah Hantu",
-            "kategori": "Tempat"
-        },
-        {
-            "id": 52,
-            "penduduk": "Polisi",
-            "undercover": "Satpam",
-            "kategori": "Profesi"
-        },
-        {
-            "id": 53,
-            "penduduk": "Guru",
-            "undercover": "Dosen",
-            "kategori": "Profesi"
-        },
-        {
-            "id": 54,
-            "penduduk": "Pilot",
-            "undercover": "Masinis",
-            "kategori": "Profesi"
-        },
-        {
-            "id": 55,
-            "penduduk": "Koki",
-            "undercover": "Pembuat Kue",
-            "kategori": "Profesi"
-        },
-        {
-            "id": 56,
-            "penduduk": "Petani",
-            "undercover": "Nelayan",
-            "kategori": "Profesi"
-        },
-        {
-            "id": 57,
-            "penduduk": "Bus",
-            "undercover": "Angkot",
-            "kategori": "Kendaraan"
-        },
-        {
-            "id": 58,
-            "penduduk": "Kapal Laut",
-            "undercover": "Kapal Selam",
-            "kategori": "Kendaraan"
-        },
-        {
-            "id": 59,
-            "penduduk": "Gunung",
-            "undercover": "Bukit",
-            "kategori": "Alam/Tempat"
-        },
-        {
-            "id": 60,
-            "penduduk": "Sungai",
-            "undercover": "Danau",
-            "kategori": "Alam/Tempat"
-        },
-        {
-            "id": 61,
-            "penduduk": "Taman",
-            "undercover": "Hutan",
-            "kategori": "Alam/Tempat"
-        },
-        {
-            "id": 62,
-            "penduduk": "Domba",
-            "undercover": "Kambing",
-            "kategori": "Hewan"
-        },
-        {
-            "id": 63,
-            "penduduk": "Tikus",
-            "undercover": "Hamster",
-            "kategori": "Hewan"
-        },
-        {
-            "id": 64,
-            "penduduk": "Buaya",
-            "undercover": "Komodo",
-            "kategori": "Hewan"
-        },
-        {
-            "id": 65,
-            "penduduk": "Elang",
-            "undercover": "Burung Hantu",
-            "kategori": "Hewan"
-        },
-        {
-            "id": 66,
-            "penduduk": "Apel",
-            "undercover": "Pir",
-            "kategori": "Buah"
-        },
-        {
-            "id": 67,
-            "penduduk": "Jeruk",
-            "undercover": "Lemon",
-            "kategori": "Buah"
-        },
-        {
-            "id": 68,
-            "penduduk": "Pisang",
-            "undercover": "Mangga",
-            "kategori": "Buah"
-        },
-        {
-            "id": 69,
-            "penduduk": "Cabai",
-            "undercover": "Merica",
-            "kategori": "Bumbu"
-        },
-        {
-            "id": 70,
-            "penduduk": "Bawang Merah",
-            "undercover": "Bawang Putih",
-            "kategori": "Bumbu"
-        },
-        {
-            "id": 71,
-            "penduduk": "Keju",
-            "undercover": "Mentega",
-            "kategori": "Bahan Makanan"
-        },
-        {
-            "id": 72,
-            "penduduk": "Cokelat",
-            "undercover": "Permen",
-            "kategori": "Camilan"
-        },
-        {
-            "id": 73,
-            "penduduk": "Kalkulator",
-            "undercover": "Sempoa",
-            "kategori": "Benda"
-        },
-        {
-            "id": 74,
-            "penduduk": "Sepatu Roda",
-            "undercover": "Skateboard",
-            "kategori": "Benda/Olahraga"
-        },
-        {
-            "id": 75,
-            "penduduk": "Catur",
-            "undercover": "Monopoly",
-            "kategori": "Permainan"
-        },
-        {
-            "id": 76,
-            "penduduk": "Sepak Bola",
-            "undercover": "Futsal",
-            "kategori": "Olahraga"
-        },
-        {
-            "id": 77,
-            "penduduk": "Bulu Tangkis",
-            "undercover": "Tenis",
-            "kategori": "Olahraga"
-        },
-        {
-            "id": 78,
-            "penduduk": "Basket",
-            "undercover": "Voli",
-            "kategori": "Olahraga"
-        },
-        {
-            "id": 79,
-            "penduduk": "Memancing",
-            "undercover": "Menjala",
-            "kategori": "Kegiatan"
-        },
-        {
-            "id": 80,
-            "penduduk": "Memasak",
-            "undercover": "Memanggang",
-            "kategori": "Kegiatan"
-        },
-        {
-            "id": 81,
-            "penduduk": "Mencuci Baju",
-            "undercover": "Laundry",
-            "kategori": "Kegiatan"
-        },
-        {
-            "id": 82,
-            "penduduk": "Menyetrika",
-            "undercover": "Melipat Baju",
-            "kategori": "Kegiatan"
-        },
-        {
-            "id": 83,
-            "penduduk": "Menyapu",
-            "undercover": "Mengepel",
-            "kategori": "Kegiatan"
-        },
-        {
-            "id": 84,
-            "penduduk": "Berkebun",
-            "undercover": "Bertani",
-            "kategori": "Kegiatan"
-        },
-        {
-            "id": 85,
-            "penduduk": "Fotografi",
-            "undercover": "Videografi",
-            "kategori": "Kegiatan"
-        },
-        {
-            "id": 86,
-            "penduduk": "Menari",
-            "undercover": "Balet",
-            "kategori": "Kegiatan"
-        },
-        {
-            "id": 87,
-            "penduduk": "Berkemah",
-            "undercover": "Piknik",
-            "kategori": "Kegiatan"
-        },
-        {
-            "id": 88,
-            "penduduk": "Hotel",
-            "undercover": "Villa",
-            "kategori": "Tempat"
-        },
-        {
-            "id": 89,
-            "penduduk": "Kantor",
-            "undercover": "Coworking Space",
-            "kategori": "Tempat"
-        },
-        {
-            "id": 90,
-            "penduduk": "Kafe",
-            "undercover": "Warteg",
-            "kategori": "Tempat"
-        },
-        {
-            "id": 91,
-            "penduduk": "Bank",
-            "undercover": "ATM",
-            "kategori": "Tempat"
-        },
-        {
-            "id": 92,
-            "penduduk": "Mall",
-            "undercover": "Pasar Malam",
-            "kategori": "Tempat"
-        },
-        {
-            "id": 93,
-            "penduduk": "Bandara",
-            "undercover": "Stasiun",
-            "kategori": "Tempat"
-        },
-        {
-            "id": 94,
-            "penduduk": "Cincin",
-            "undercover": "Gelang",
-            "kategori": "Aksesoris"
-        },
-        {
-            "id": 95,
-            "penduduk": "Kalung",
-            "undercover": "Dasi",
-            "kategori": "Aksesoris"
-        },
-        {
-            "id": 96,
-            "penduduk": "Parfum",
-            "undercover": "Deodoran",
-            "kategori": "Benda"
-        },
-        {
-            "id": 97,
-            "penduduk": "Bedak",
-            "undercover": "Lipstik",
-            "kategori": "Kosmetik"
-        },
-        {
-            "id": 98,
-            "penduduk": "Kaca Jendela",
-            "undercover": "Ventilasi",
-            "kategori": "Benda"
-        },
-        {
-            "id": 99,
-            "penduduk": "Tangga",
-            "undercover": "Lift",
-            "kategori": "Benda"
-        },
-        {
-            "id": 100,
-            "penduduk": "Pintu",
-            "undercover": "Gerbang",
-            "kategori": "Benda"
-        },
-        [
-            {
-                "id": 101,
-                "penduduk": "Martabak Manis",
-                "undercover": "Martabak Telur",
-                "kategori": "Makanan"
-            },
-            {
-                "id": 102,
-                "penduduk": "Bakso",
-                "undercover": "Pangsit",
-                "kategori": "Makanan"
-            },
-            {
-                "id": 103,
-                "penduduk": "Soto",
-                "undercover": "Rawon",
-                "kategori": "Makanan"
-            },
-            {
-                "id": 104,
-                "penduduk": "Sate Ayam",
-                "undercover": "Sate Kambing",
-                "kategori": "Makanan"
-            },
-            {
-                "id": 105,
-                "penduduk": "Kurma",
-                "undercover": "Kismis",
-                "kategori": "Makanan"
-            },
-            {
-                "id": 106,
-                "penduduk": "Keripik",
-                "undercover": "Kerupuk",
-                "kategori": "Camilan"
-            },
-            {
-                "id": 107,
-                "penduduk": "Popcorn",
-                "undercover": "Chiki",
-                "kategori": "Camilan"
-            },
-            {
-                "id": 108,
-                "penduduk": "Rendang",
-                "undercover": "Semur",
-                "kategori": "Makanan"
-            },
-            {
-                "id": 109,
-                "penduduk": "Pempek",
-                "undercover": "Otak-otak",
-                "kategori": "Makanan"
-            },
-            {
-                "id": 110,
-                "penduduk": "Donat",
-                "undercover": "Kue Sus",
-                "kategori": "Makanan"
-            },
-            {
-                "id": 111,
-                "penduduk": "Jus",
-                "undercover": "Smoothies",
-                "kategori": "Minuman"
-            },
-            {
-                "id": 112,
-                "penduduk": "Boba",
-                "undercover": "Cendol",
-                "kategori": "Minuman"
-            },
-            {
-                "id": 113,
-                "penduduk": "Es Teler",
-                "undercover": "Es Campur",
-                "kategori": "Minuman"
-            },
-            {
-                "id": 114,
-                "penduduk": "Soda",
-                "undercover": "Air Berkarbonasi",
-                "kategori": "Minuman"
-            },
-            {
-                "id": 115,
-                "penduduk": "Sirup",
-                "undercover": "Squash",
-                "kategori": "Minuman"
-            },
-            {
-                "id": 116,
-                "penduduk": "Mouse",
-                "undercover": "Trackpad",
-                "kategori": "Elektronik"
-            },
-            {
-                "id": 117,
-                "penduduk": "Keyboard",
-                "undercover": "Mesin Tik",
-                "kategori": "Benda"
-            },
-            {
-                "id": 118,
-                "penduduk": "Earphone",
-                "undercover": "Headphone",
-                "kategori": "Elektronik"
-            },
-            {
-                "id": 119,
-                "penduduk": "Kamera",
-                "undercover": "Handycam",
-                "kategori": "Elektronik"
-            },
-            {
-                "id": 120,
-                "penduduk": "Flashdisk",
-                "undercover": "Harddisk",
-                "kategori": "Elektronik"
-            },
-            {
-                "id": 121,
-                "penduduk": "Proyektor",
-                "undercover": "Layar Monitor",
-                "kategori": "Elektronik"
-            },
-            {
-                "id": 122,
-                "penduduk": "Speaker",
-                "undercover": "Soundbar",
-                "kategori": "Elektronik"
-            },
-            {
-                "id": 123,
-                "penduduk": "Smartwatch",
-                "undercover": "Smartband",
-                "kategori": "Elektronik"
-            },
-            {
-                "id": 124,
-                "penduduk": "Kemeja",
-                "undercover": "Kaos Berkerah",
-                "kategori": "Pakaian"
-            },
-            {
-                "id": 125,
-                "penduduk": "Celana Jeans",
-                "undercover": "Celana Chino",
-                "kategori": "Pakaian"
-            },
-            {
-                "id": 126,
-                "penduduk": "Jaket",
-                "undercover": "Sweater",
-                "kategori": "Pakaian"
-            },
-            {
-                "id": 127,
-                "penduduk": "Jas",
-                "undercover": "Blazer",
-                "kategori": "Pakaian"
-            },
-            {
-                "id": 128,
-                "penduduk": "Rok",
-                "undercover": "Gaun",
-                "kategori": "Pakaian"
-            },
-            {
-                "id": 129,
-                "penduduk": "Kebaya",
-                "undercover": "Batik",
-                "kategori": "Pakaian"
-            },
-            {
-                "id": 130,
-                "penduduk": "Dasi Panjang",
-                "undercover": "Dasi Kupu-kupu",
-                "kategori": "Aksesoris"
-            },
-            {
-                "id": 131,
-                "penduduk": "Kaos Kaki",
-                "undercover": "Stocking",
-                "kategori": "Pakaian"
-            },
-            {
-                "id": 132,
-                "penduduk": "Sarung Tangan",
-                "undercover": "Manset",
-                "kategori": "Pakaian"
-            },
-            {
-                "id": 133,
-                "penduduk": "Anjing",
-                "undercover": "Serigala",
-                "kategori": "Hewan"
-            },
-            {
-                "id": 134,
-                "penduduk": "Kelinci",
-                "undercover": "Marmut",
-                "kategori": "Hewan"
-            },
-            {
-                "id": 135,
-                "penduduk": "Bebek",
-                "undercover": "Angsa",
-                "kategori": "Hewan"
-            },
-            {
-                "id": 136,
-                "penduduk": "Kuda",
-                "undercover": "Keledai",
-                "kategori": "Hewan"
-            },
-            {
-                "id": 137,
-                "penduduk": "Lebah",
-                "undercover": "Tawon",
-                "kategori": "Hewan"
-            },
-            {
-                "id": 138,
-                "penduduk": "Nyamuk",
-                "undercover": "Lalat",
-                "kategori": "Hewan"
-            },
-            {
-                "id": 139,
-                "penduduk": "Kupu-kupu",
-                "undercover": "Ngengat",
-                "kategori": "Hewan"
-            },
-            {
-                "id": 140,
-                "penduduk": "Semut",
-                "undercover": "Rayap",
-                "kategori": "Hewan"
-            },
-            {
-                "id": 141,
-                "penduduk": "Lumba-lumba",
-                "undercover": "Paus",
-                "kategori": "Hewan"
-            },
-            {
-                "id": 142,
-                "penduduk": "Hiu",
-                "undercover": "Pari",
-                "kategori": "Hewan"
-            },
-            {
-                "id": 143,
-                "penduduk": "Cicak",
-                "undercover": "Tokek",
-                "kategori": "Hewan"
-            },
-            {
-                "id": 144,
-                "penduduk": "Ular",
-                "undercover": "Belut",
-                "kategori": "Hewan"
-            },
-            {
-                "id": 145,
-                "penduduk": "Unta",
-                "undercover": "Alpaka",
-                "kategori": "Hewan"
-            },
-            {
-                "id": 146,
-                "penduduk": "Katak",
-                "undercover": "Kodok",
-                "kategori": "Hewan"
-            },
-            {
-                "id": 147,
-                "penduduk": "Kepiting",
-                "undercover": "Lobster",
-                "kategori": "Hewan"
-            },
-            {
-                "id": 148,
-                "penduduk": "Gurun",
-                "undercover": "Sabana",
-                "kategori": "Alam/Tempat"
-            },
-            {
-                "id": 149,
-                "penduduk": "Kebun Binatang",
-                "undercover": "Taman Safari",
-                "kategori": "Tempat"
-            },
-            {
-                "id": 150,
-                "penduduk": "Museum",
-                "undercover": "Galeri Seni",
-                "kategori": "Tempat"
-            },
-            {
-                "id": 151,
-                "penduduk": "Perpustakaan",
-                "undercover": "Toko Buku",
-                "kategori": "Tempat"
-            },
-            {
-                "id": 152,
-                "penduduk": "Apotek",
-                "undercover": "Toko Obat",
-                "kategori": "Tempat"
-            },
-            {
-                "id": 153,
-                "penduduk": "Gym",
-                "undercover": "Sanggar Senam",
-                "kategori": "Tempat"
-            },
-            {
-                "id": 154,
-                "penduduk": "Masjid",
-                "undercover": "Musholla",
-                "kategori": "Tempat"
-            },
-            {
-                "id": 155,
-                "penduduk": "Gereja",
-                "undercover": "Katedral",
-                "kategori": "Tempat"
-            },
-            {
-                "id": 156,
-                "penduduk": "Penjara",
-                "undercover": "Sel Tahanan",
-                "kategori": "Tempat"
-            },
-            {
-                "id": 157,
-                "penduduk": "Kastil",
-                "undercover": "Istana",
-                "kategori": "Tempat"
-            },
-            {
-                "id": 158,
-                "penduduk": "Tentara",
-                "undercover": "Militer",
-                "kategori": "Profesi"
-            },
-            {
-                "id": 159,
-                "penduduk": "Pemadam Kebakaran",
-                "undercover": "Tim SAR",
-                "kategori": "Profesi"
-            },
-            {
-                "id": 160,
-                "penduduk": "Hakim",
-                "undercover": "Jaksa",
-                "kategori": "Profesi"
-            },
-            {
-                "id": 161,
-                "penduduk": "Pengacara",
-                "undercover": "Notaris",
-                "kategori": "Profesi"
-            },
-            {
-                "id": 162,
-                "penduduk": "Pramugari",
-                "undercover": "Pelayan Restoran",
-                "kategori": "Profesi"
-            },
-            {
-                "id": 163,
-                "penduduk": "Resepsionis",
-                "undercover": "Kasir",
-                "kategori": "Profesi"
-            },
-            {
-                "id": 164,
-                "penduduk": "Satpam",
-                "undercover": "Bodyguard",
-                "kategori": "Profesi"
-            },
-            {
-                "id": 165,
-                "penduduk": "Penyanyi",
-                "undercover": "Rapper",
-                "kategori": "Profesi"
-            },
-            {
-                "id": 166,
-                "penduduk": "Fotografer",
-                "undercover": "Kameramen",
-                "kategori": "Profesi"
-            },
-            {
-                "id": 167,
-                "penduduk": "Youtuber",
-                "undercover": "Selebgram",
-                "kategori": "Profesi"
-            },
-            {
-                "id": 168,
-                "penduduk": "Belanja",
-                "undercover": "Cuci Mata",
-                "kategori": "Kegiatan"
-            },
-            {
-                "id": 169,
-                "penduduk": "Nonton TV",
-                "undercover": "Main Game",
-                "kategori": "Kegiatan"
-            },
-            {
-                "id": 170,
-                "penduduk": "Belajar",
-                "undercover": "Menghafal",
-                "kategori": "Kegiatan"
-            },
-            {
-                "id": 171,
-                "penduduk": "Berpikir",
-                "undercover": "Melamun",
-                "kategori": "Kegiatan"
-            },
-            {
-                "id": 172,
-                "penduduk": "Tertawa",
-                "undercover": "Tersenyum",
-                "kategori": "Ekspresi"
-            },
-            {
-                "id": 173,
-                "penduduk": "Berteriak",
-                "undercover": "Berbisik",
-                "kategori": "Kegiatan"
-            },
-            {
-                "id": 174,
-                "penduduk": "Menjual",
-                "undercover": "Membeli",
-                "kategori": "Kegiatan"
-            },
-            {
-                "id": 175,
-                "penduduk": "Meminjam",
-                "undercover": "Menyewa",
-                "kategori": "Kegiatan"
-            },
-            {
-                "id": 176,
-                "penduduk": "Berjanji",
-                "undercover": "Sumpah",
-                "kategori": "Kegiatan"
-            },
-            {
-                "id": 177,
-                "penduduk": "Bantal",
-                "undercover": "Guling",
-                "kategori": "Benda"
-            },
-            {
-                "id": 178,
-                "penduduk": "Kasur",
-                "undercover": "Tikar",
-                "kategori": "Benda"
-            },
-            {
-                "id": 179,
-                "penduduk": "Piring",
-                "undercover": "Mangkok",
-                "kategori": "Benda"
-            },
-            {
-                "id": 180,
-                "penduduk": "Gelas",
-                "undercover": "Cangkir",
-                "kategori": "Benda"
-            },
-            {
-                "id": 181,
-                "penduduk": "Wajan",
-                "undercover": "Panci",
-                "kategori": "Benda"
-            },
-            {
-                "id": 182,
-                "penduduk": "Pisau",
-                "undercover": "Gunting",
-                "kategori": "Benda"
-            },
-            {
-                "id": 183,
-                "penduduk": "Ember",
-                "undercover": "Gayung",
-                "kategori": "Benda"
-            },
-            {
-                "id": 184,
-                "penduduk": "Keset",
-                "undercover": "Karpet",
-                "kategori": "Benda"
-            },
-            {
-                "id": 185,
-                "penduduk": "Lemari",
-                "undercover": "Rak Buku",
-                "kategori": "Benda"
-            },
-            {
-                "id": 186,
-                "penduduk": "Sapu lidi",
-                "undercover": "Kemoceng",
-                "kategori": "Benda"
-            },
-            {
-                "id": 187,
-                "penduduk": "Tempat Sampah",
-                "undercover": "Kantong Plastik",
-                "kategori": "Benda"
-            },
-            {
-                "id": 188,
-                "penduduk": "Bowling",
-                "undercover": "Billiard",
-                "kategori": "Olahraga/Permainan"
-            },
-            {
-                "id": 189,
-                "penduduk": "Golf",
-                "undercover": "Mini Golf",
-                "kategori": "Olahraga"
-            },
-            {
-                "id": 190,
-                "penduduk": "Lari Estafet",
-                "undercover": "Maraton",
-                "kategori": "Olahraga"
-            },
-            {
-                "id": 191,
-                "penduduk": "Angkat Beban",
-                "undercover": "Push-up",
-                "kategori": "Olahraga"
-            },
-            {
-                "id": 192,
-                "penduduk": "Yoga",
-                "undercover": "Pilates",
-                "kategori": "Olahraga"
-            },
-            {
-                "id": 193,
-                "penduduk": "Karate",
-                "undercover": "Taekwondo",
-                "kategori": "Olahraga"
-            },
-            {
-                "id": 194,
-                "penduduk": "Selancar",
-                "undercover": "Wakeboarding",
-                "kategori": "Olahraga"
-            },
-            {
-                "id": 195,
-                "penduduk": "Ludo",
-                "undercover": "Ular Tangga",
-                "kategori": "Permainan"
-            },
-            {
-                "id": 196,
-                "penduduk": "PS5",
-                "undercover": "Nintendo Switch",
-                "kategori": "Hiburan/Elektronik"
-            },
-            {
-                "id": 197,
-                "penduduk": "Bulan",
-                "undercover": "Matahari",
-                "kategori": "Alam"
-            },
-            {
-                "id": 198,
-                "penduduk": "Bintang",
-                "undercover": "Planet",
-                "kategori": "Alam"
-            },
-            {
-                "id": 199,
-                "penduduk": "Awan",
-                "undercover": "Kabut",
-                "kategori": "Alam/Cuaca"
-            },
-            {
-                "id": 200,
-                "penduduk": "Petir",
-                "undercover": "Kilat",
-                "kategori": "Alam/Cuaca"
-            },
-            {
-                "id": 201,
-                "penduduk": "Salju",
-                "undercover": "Es Batu",
-                "kategori": "Alam"
-            },
-            {
-                "id": 202,
-                "penduduk": "Tanah",
-                "undercover": "Pasir",
-                "kategori": "Alam"
-            },
-            {
-                "id": 203,
-                "penduduk": "Batu",
-                "undercover": "Kerikil",
-                "kategori": "Alam"
-            },
-            {
-                "id": 204,
-                "penduduk": "Pohon",
-                "undercover": "Rumput",
-                "kategori": "Alam"
-            },
-            {
-                "id": 205,
-                "penduduk": "Bunga",
-                "undercover": "Daun",
-                "kategori": "Alam"
-            },
-            {
-                "id": 206,
-                "penduduk": "Semangka",
-                "undercover": "Melon",
-                "kategori": "Buah"
-            },
-            {
-                "id": 207,
-                "penduduk": "Stroberi",
-                "undercover": "Raspberi",
-                "kategori": "Buah"
-            },
-            {
-                "id": 208,
-                "penduduk": "Anggur",
-                "undercover": "Kranberi",
-                "kategori": "Buah"
-            },
-            {
-                "id": 209,
-                "penduduk": "Alpukat",
-                "undercover": "Durian",
-                "kategori": "Buah"
-            },
-            {
-                "id": 210,
-                "penduduk": "Nanas",
-                "undercover": "Nangka",
-                "kategori": "Buah"
-            },
-            {
-                "id": 211,
-                "penduduk": "Wortel",
-                "undercover": "Lobak",
-                "kategori": "Sayuran"
-            },
-            {
-                "id": 212,
-                "penduduk": "Bayam",
-                "undercover": "Kangkung",
-                "kategori": "Sayuran"
-            },
-            {
-                "id": 213,
-                "penduduk": "Kentang",
-                "undercover": "Ubi",
-                "kategori": "Makanan"
-            },
-            {
-                "id": 214,
-                "penduduk": "Jagung",
-                "undercover": "Gandum",
-                "kategori": "Makanan"
-            },
-            {
-                "id": 215,
-                "penduduk": "Brokoli",
-                "undercover": "Kembang Kol",
-                "kategori": "Sayuran"
-            },
-            {
-                "id": 216,
-                "penduduk": "Kecap Manis",
-                "undercover": "Saus Sambal",
-                "kategori": "Bumbu"
-            },
-            {
-                "id": 217,
-                "penduduk": "Mayones",
-                "undercover": "Mustard",
-                "kategori": "Bumbu"
-            },
-            {
-                "id": 218,
-                "penduduk": "Mentega",
-                "undercover": "Minyak Goreng",
-                "kategori": "Bahan Makanan"
-            },
-            {
-                "id": 219,
-                "penduduk": "Cuka",
-                "undercover": "Air Lemon",
-                "kategori": "Bumbu"
-            },
-            {
-                "id": 220,
-                "penduduk": "Ketumbar",
-                "undercover": "Merica",
-                "kategori": "Bumbu"
-            },
-            {
-                "id": 221,
-                "penduduk": "Gendang",
-                "undercover": "Drum",
-                "kategori": "Alat Musik"
-            },
-            {
-                "id": 222,
-                "penduduk": "Piano",
-                "undercover": "Keyboard Musik",
-                "kategori": "Alat Musik"
-            },
-            {
-                "id": 223,
-                "penduduk": "Biola",
-                "undercover": "Cello",
-                "kategori": "Alat Musik"
-            },
-            {
-                "id": 224,
-                "penduduk": "Seruling",
-                "undercover": "Klarinet",
-                "kategori": "Alat Musik"
-            },
-            {
-                "id": 225,
-                "penduduk": "Terompet",
-                "undercover": "Saksofon",
-                "kategori": "Alat Musik"
-            },
-            {
-                "id": 226,
-                "penduduk": "Stadion",
-                "undercover": "GOR (Gelanggang Olahraga)",
-                "kategori": "Tempat"
-            },
-            {
-                "id": 227,
-                "penduduk": "Pelabuhan",
-                "undercover": "Dermaga",
-                "kategori": "Tempat"
-            },
-            {
-                "id": 228,
-                "penduduk": "Terminal",
-                "undercover": "Halte",
-                "kategori": "Tempat"
-            },
-            {
-                "id": 229,
-                "penduduk": "Alun-alun",
-                "undercover": "Taman Kota",
-                "kategori": "Tempat"
-            },
-            {
-                "id": 230,
-                "penduduk": "Pemandian Air Panas",
-                "undercover": "Sauna",
-                "kategori": "Tempat"
-            },
-            {
-                "id": 231,
-                "penduduk": "Gedung Pencakar Langit",
-                "undercover": "Menara",
-                "kategori": "Tempat"
-            },
-            {
-                "id": 232,
-                "penduduk": "Apartemen",
-                "undercover": "Kondominium",
-                "kategori": "Tempat"
-            },
-            {
-                "id": 233,
-                "penduduk": "Kost",
-                "undercover": "Kontrakan",
-                "kategori": "Tempat"
-            },
-            {
-                "id": 234,
-                "penduduk": "Jembatan",
-                "undercover": "Flyover",
-                "kategori": "Tempat/Infrastruktur"
-            },
-            {
-                "id": 235,
-                "penduduk": "Koin",
-                "undercover": "Uang Kertas",
-                "kategori": "Benda"
-            },
-            {
-                "id": 236,
-                "penduduk": "Korek Api",
-                "undercover": "Zippo",
-                "kategori": "Benda"
-            },
-            {
-                "id": 237,
-                "penduduk": "Peta",
-                "undercover": "Kompas",
-                "kategori": "Benda"
-            },
-            {
-                "id": 238,
-                "penduduk": "Jarum",
-                "undercover": "Peniti",
-                "kategori": "Benda"
-            },
-            {
-                "id": 239,
-                "penduduk": "Benang",
-                "undercover": "Tali Raffia",
-                "kategori": "Benda"
-            },
-            {
-                "id": 240,
-                "penduduk": "Paku",
-                "undercover": "Sekrup",
-                "kategori": "Benda"
-            },
-            {
-                "id": 241,
-                "penduduk": "Palu",
-                "undercover": "Tang",
-                "kategori": "Benda"
-            },
-            {
-                "id": 242,
-                "penduduk": "Obeng",
-                "undercover": "Kunci Inggris",
-                "kategori": "Benda"
-            },
-            {
-                "id": 243,
-                "penduduk": "Cat",
-                "undercover": "Pilox",
-                "kategori": "Benda"
-            },
-            {
-                "id": 244,
-                "penduduk": "Kuas",
-                "undercover": "Rol Cat",
-                "kategori": "Benda"
-            },
-            {
-                "id": 245,
-                "penduduk": "Amplop",
-                "undercover": "Map",
-                "kategori": "Benda"
-            },
-            {
-                "id": 246,
-                "penduduk": "Materai",
-                "undercover": "Prangko",
-                "kategori": "Benda"
-            },
-            {
-                "id": 247,
-                "penduduk": "Stempel",
-                "undercover": "Tinta",
-                "kategori": "Benda"
-            },
-            {
-                "id": 248,
-                "penduduk": "Koran",
-                "undercover": "Majalah",
-                "kategori": "Media"
-            },
-            {
-                "id": 249,
-                "penduduk": "Komik",
-                "undercover": "Novel",
-                "kategori": "Buku"
-            },
-            {
-                "id": 250,
-                "penduduk": "Headset",
-                "undercover": "TWS (True Wireless Stereo)",
-                "kategori": "Elektronik"
-            },
-            {
-                "id": 251,
-                "penduduk": "Gado-gado",
-                "undercover": "Lotek",
-                "kategori": "Makanan"
-            },
-            {
-                "id": 252,
-                "penduduk": "Ketoprak",
-                "undercover": "Karedok",
-                "kategori": "Makanan"
-            },
-            {
-                "id": 253,
-                "penduduk": "Bubur Ayam",
-                "undercover": "Bubur Sumsum",
-                "kategori": "Makanan"
-            },
-            {
-                "id": 254,
-                "penduduk": "Opor Ayam",
-                "undercover": "Gulai Ayam",
-                "kategori": "Makanan"
-            },
-            {
-                "id": 255,
-                "penduduk": "Nasi Goreng",
-                "undercover": "Nasi Gila",
-                "kategori": "Makanan"
-            },
-            {
-                "id": 256,
-                "penduduk": "Nasi Uduk",
-                "undercover": "Nasi Kuning",
-                "kategori": "Makanan"
-            },
-            {
-                "id": 257,
-                "penduduk": "Capcay",
-                "undercover": "Sapo Tahu",
-                "kategori": "Makanan"
-            },
-            {
-                "id": 258,
-                "penduduk": "Fuyunghai",
-                "undercover": "Telur Dadar",
-                "kategori": "Makanan"
-            },
-            {
-                "id": 259,
-                "penduduk": "Siomay",
-                "undercover": "Batagor",
-                "kategori": "Makanan"
-            },
-            {
-                "id": 260,
-                "penduduk": "Cireng",
-                "undercover": "Cilok",
-                "kategori": "Camilan"
-            },
-            {
-                "id": 261,
-                "penduduk": "Tahu Gejrot",
-                "undercover": "Tahu Sumedang",
-                "kategori": "Camilan"
-            },
-            {
-                "id": 262,
-                "penduduk": "Pisang Goreng",
-                "undercover": "Pisang Bakar",
-                "kategori": "Camilan"
-            },
-            {
-                "id": 263,
-                "penduduk": "Roti Bakar",
-                "undercover": "Roti Kukus",
-                "kategori": "Makanan"
-            },
-            {
-                "id": 264,
-                "penduduk": "Es Doger",
-                "undercover": "Es Lilin",
-                "kategori": "Minuman"
-            },
-            {
-                "id": 265,
-                "penduduk": "Bajigur",
-                "undercover": "Bandrek",
-                "kategori": "Minuman"
-            },
-            {
-                "id": 266,
-                "penduduk": "Wedang Ronde",
-                "undercover": "Sekoteng",
-                "kategori": "Minuman"
-            },
-            {
-                "id": 267,
-                "penduduk": "Kopi Hitam",
-                "undercover": "Espresso",
-                "kategori": "Minuman"
-            },
-            {
-                "id": 268,
-                "penduduk": "Susu Cokelat",
-                "undercover": "Susu Stroberi",
-                "kategori": "Minuman"
-            },
-            {
-                "id": 269,
-                "penduduk": "Matcha",
-                "undercover": "Green Tea",
-                "kategori": "Minuman"
-            },
-            {
-                "id": 270,
-                "penduduk": "Waffle",
-                "undercover": "Pancake",
-                "kategori": "Makanan"
-            },
-            {
-                "id": 271,
-                "penduduk": "Spaghetti",
-                "undercover": "Macaroni",
-                "kategori": "Makanan"
-            },
-            {
-                "id": 272,
-                "penduduk": "Lasagna",
-                "undercover": "Pastel Tutup",
-                "kategori": "Makanan"
-            },
-            {
-                "id": 273,
-                "penduduk": "Steak",
-                "undercover": "Barbeque",
-                "kategori": "Makanan"
-            },
-            {
-                "id": 274,
-                "penduduk": "Sosis",
-                "undercover": "Nugget",
-                "kategori": "Makanan"
-            },
-            {
-                "id": 275,
-                "penduduk": "Bakpao",
-                "undercover": "Mantau",
-                "kategori": "Makanan"
-            },
-            {
-                "id": 276,
-                "penduduk": "Kue Cubit",
-                "undercover": "Kue Ape",
-                "kategori": "Camilan"
-            },
-            {
-                "id": 277,
-                "penduduk": "Klepon",
-                "undercover": "Onde-onde",
-                "kategori": "Camilan"
-            },
-            {
-                "id": 278,
-                "penduduk": "Lumpia",
-                "undercover": "Risol",
-                "kategori": "Camilan"
-            },
-            {
-                "id": 279,
-                "penduduk": "Leker",
-                "undercover": "Crepes",
-                "kategori": "Camilan"
-            },
-            {
-                "id": 280,
-                "penduduk": "Kuda Nil",
-                "undercover": "Badak",
-                "kategori": "Hewan"
-            },
-            {
-                "id": 281,
-                "penduduk": "Kangguru",
-                "undercover": "Koala",
-                "kategori": "Hewan"
-            },
-            {
-                "id": 282,
-                "penduduk": "Panda",
-                "undercover": "Beruang",
-                "kategori": "Hewan"
-            },
-            {
-                "id": 283,
-                "penduduk": "Gorila",
-                "undercover": "Simpanse",
-                "kategori": "Hewan"
-            },
-            {
-                "id": 284,
-                "penduduk": "Orangutan",
-                "undercover": "Kera",
-                "kategori": "Hewan"
-            },
-            {
-                "id": 285,
-                "penduduk": "Tupai",
-                "undercover": "Musang",
-                "kategori": "Hewan"
-            },
-            {
-                "id": 286,
-                "penduduk": "Landak",
-                "undercover": "Tenggiling",
-                "kategori": "Hewan"
-            },
-            {
-                "id": 287,
-                "penduduk": "Kura-kura",
-                "undercover": "Penyu",
-                "kategori": "Hewan"
-            },
-            {
-                "id": 288,
-                "penduduk": "Kelelawar",
-                "undercover": "Kalong",
-                "kategori": "Hewan"
-            },
-            {
-                "id": 289,
-                "penduduk": "Burung Unta",
-                "undercover": "Burung Merak",
-                "kategori": "Hewan"
-            },
-            {
-                "id": 290,
-                "penduduk": "Burung Dara",
-                "undercover": "Burung Merpati",
-                "kategori": "Hewan"
-            },
-            {
-                "id": 291,
-                "penduduk": "Burung Beo",
-                "undercover": "Burung Kakaktua",
-                "kategori": "Hewan"
-            },
-            {
-                "id": 292,
-                "penduduk": "Ayam Jago",
-                "undercover": "Ayam Kalkun",
-                "kategori": "Hewan"
-            },
-            {
-                "id": 293,
-                "penduduk": "Gurita",
-                "undercover": "Cumi-cumi",
-                "kategori": "Hewan"
-            },
-            {
-                "id": 294,
-                "penduduk": "Sotong",
-                "undercover": "Ubur-ubur",
-                "kategori": "Hewan"
-            },
-            {
-                "id": 295,
-                "penduduk": "Bintang Laut",
-                "undercover": "Bulubabi",
-                "kategori": "Hewan"
-            },
-            {
-                "id": 296,
-                "penduduk": "Kuda Laut",
-                "undercover": "Ikan Mas",
-                "kategori": "Hewan"
-            },
-            {
-                "id": 297,
-                "penduduk": "Ikan Cupang",
-                "undercover": "Ikan Guppy",
-                "kategori": "Hewan"
-            },
-            {
-                "id": 298,
-                "penduduk": "Ikan Arwana",
-                "undercover": "Ikan Koi",
-                "kategori": "Hewan"
-            },
-            {
-                "id": 299,
-                "penduduk": "Belalang",
-                "undercover": "Jangkrik",
-                "kategori": "Hewan"
-            },
-            {
-                "id": 300,
-                "penduduk": "Kecoak",
-                "undercover": "Kumbang",
-                "kategori": "Hewan"
-            },
-            {
-                "id": 301,
-                "penduduk": "Lintah",
-                "undercover": "Cacing",
-                "kategori": "Hewan"
-            },
-            {
-                "id": 302,
-                "penduduk": "Kelabang",
-                "undercover": "Kalajengking",
-                "kategori": "Hewan"
-            },
-            {
-                "id": 303,
-                "penduduk": "Laba-laba",
-                "undercover": "Tarantula",
-                "kategori": "Hewan"
-            },
-            {
-                "id": 304,
-                "penduduk": "Ulat Bulu",
-                "undercover": "Ulat Sutra",
-                "kategori": "Hewan"
-            },
-            {
-                "id": 305,
-                "penduduk": "Televisi LED",
-                "undercover": "Smart TV",
-                "kategori": "Elektronik"
-            },
-            {
-                "id": 306,
-                "penduduk": "PlayStation",
-                "undercover": "Xbox",
-                "kategori": "Elektronik"
-            },
-            {
-                "id": 307,
-                "penduduk": "Kamera DSLR",
-                "undercover": "Kamera Mirrorless",
-                "kategori": "Elektronik"
-            },
-            {
-                "id": 308,
-                "penduduk": "WiFi",
-                "undercover": "Bluetooth",
-                "kategori": "Teknologi"
-            },
-            {
-                "id": 309,
-                "penduduk": "Modem",
-                "undercover": "Router",
-                "kategori": "Elektronik"
-            },
-            {
-                "id": 310,
-                "penduduk": "Powerbank",
-                "undercover": "Baterai",
-                "kategori": "Elektronik"
-            },
-            {
-                "id": 311,
-                "penduduk": "Sim Card",
-                "undercover": "E-Sim",
-                "kategori": "Teknologi"
-            },
-            {
-                "id": 312,
-                "penduduk": "Email",
-                "undercover": "WhatsApp",
-                "kategori": "Aplikasi"
-            },
-            {
-                "id": 313,
-                "penduduk": "Instagram",
-                "undercover": "TikTok",
-                "kategori": "Aplikasi"
-            },
-            {
-                "id": 314,
-                "penduduk": "Twitter",
-                "undercover": "Threads",
-                "kategori": "Aplikasi"
-            },
-            {
-                "id": 315,
-                "penduduk": "Google",
-                "undercover": "Yahoo",
-                "kategori": "Internet"
-            },
-            {
-                "id": 316,
-                "penduduk": "YouTube",
-                "undercover": "Twitch",
-                "kategori": "Aplikasi"
-            },
-            {
-                "id": 317,
-                "penduduk": "Gojek",
-                "undercover": "Grab",
-                "kategori": "Aplikasi"
-            },
-            {
-                "id": 318,
-                "penduduk": "Shopee",
-                "undercover": "Tokopedia",
-                "kategori": "Aplikasi"
-            },
-            {
-                "id": 319,
-                "penduduk": "Spotify",
-                "undercover": "Apple Music",
-                "kategori": "Aplikasi"
-            },
-            {
-                "id": 320,
-                "penduduk": "Zoom",
-                "undercover": "Google Meet",
-                "kategori": "Aplikasi"
-            },
-            {
-                "id": 321,
-                "penduduk": "Kaos",
-                "undercover": "Singlet",
-                "kategori": "Pakaian"
-            },
-            {
-                "id": 322,
-                "penduduk": "Celana Pendek",
-                "undercover": "Boxer",
-                "kategori": "Pakaian"
-            },
-            {
-                "id": 323,
-                "penduduk": "Tenun",
-                "undercover": "Songket",
-                "kategori": "Pakaian"
-            },
-            {
-                "id": 324,
-                "penduduk": "Hoodie",
-                "undercover": "Jumper",
-                "kategori": "Pakaian"
-            },
-            {
-                "id": 325,
-                "penduduk": "Sandal Jepit",
-                "undercover": "Sandal Gunung",
-                "kategori": "Alas Kaki"
-            },
-            {
-                "id": 326,
-                "penduduk": "Sepatu Pantofel",
-                "undercover": "Sepatu Sneakers",
-                "kategori": "Alas Kaki"
-            },
-            {
-                "id": 327,
-                "penduduk": "Anting",
-                "undercover": "Tindik",
-                "kategori": "Aksesoris"
-            },
-            {
-                "id": 328,
-                "penduduk": "Jepitan Rambut",
-                "undercover": "Bando",
-                "kategori": "Aksesoris"
-            },
-            {
-                "id": 329,
-                "penduduk": "Ikat Pinggang",
-                "undercover": "Suspender",
-                "kategori": "Aksesoris"
-            },
-            {
-                "id": 330,
-                "penduduk": "Masker Kain",
-                "undercover": "Masker Medis",
-                "kategori": "Benda"
-            },
-            {
-                "id": 331,
-                "penduduk": "Candi",
-                "undercover": "Pura",
-                "kategori": "Tempat"
-            },
-            {
-                "id": 332,
-                "penduduk": "Klenteng",
-                "undercover": "Vihara",
-                "kategori": "Tempat"
-            },
-            {
-                "id": 333,
-                "penduduk": "Bioskop IMAX",
-                "undercover": "Bioskop Premiere",
-                "kategori": "Tempat"
-            },
-            {
-                "id": 334,
-                "penduduk": "Kebun Teh",
-                "undercover": "Kebun Kopi",
-                "kategori": "Tempat"
-            },
-            {
-                "id": 335,
-                "penduduk": "Sawah",
-                "undercover": "Ladang",
-                "kategori": "Tempat"
-            },
-            {
-                "id": 336,
-                "penduduk": "Empang",
-                "undercover": "Kolam Ikan",
-                "kategori": "Tempat"
-            },
-            {
-                "id": 337,
-                "penduduk": "Air Terjun",
-                "undercover": "Curug",
-                "kategori": "Alam"
-            },
-            {
-                "id": 338,
-                "penduduk": "Lembah",
-                "undercover": "Ngarai",
-                "kategori": "Alam"
-            },
-            {
-                "id": 339,
-                "penduduk": "Pantai Pasir Putih",
-                "undercover": "Pantai Karang",
-                "kategori": "Alam"
-            },
-            {
-                "id": 340,
-                "penduduk": "Gua",
-                "undercover": "Terowongan",
-                "kategori": "Tempat"
-            },
-            {
-                "id": 341,
-                "penduduk": "Toko Kelontong",
-                "undercover": "Minimarket",
-                "kategori": "Tempat"
-            },
-            {
-                "id": 342,
-                "penduduk": "Toko Baju",
-                "undercover": "Butik",
-                "kategori": "Tempat"
-            },
-            {
-                "id": 343,
-                "penduduk": "Salon",
-                "undercover": "Barbershop",
-                "kategori": "Tempat"
-            },
-            {
-                "id": 344,
-                "penduduk": "Warnet",
-                "undercover": "Game Center",
-                "kategori": "Tempat"
-            },
-            {
-                "id": 345,
-                "penduduk": "Perpustakaan Daerah",
-                "undercover": "Arsip Nasional",
-                "kategori": "Tempat"
-            },
-            {
-                "id": 346,
-                "penduduk": "Taman Bermain",
-                "undercover": "Dunia Fantasi",
-                "kategori": "Tempat"
-            },
-            {
-                "id": 347,
-                "penduduk": "Restoran",
-                "undercover": "Rumah Makan",
-                "kategori": "Tempat"
-            },
-            {
-                "id": 348,
-                "penduduk": "Food Court",
-                "undercover": "Pasar Modern",
-                "kategori": "Tempat"
-            },
-            {
-                "id": 349,
-                "penduduk": "Halte Bus",
-                "undercover": "Stasiun MRT",
-                "kategori": "Tempat"
-            },
-            {
-                "id": 350,
-                "penduduk": "Arsitek",
-                "undercover": "Kontraktor",
-                "kategori": "Profesi"
-            },
-            {
-                "id": 351,
-                "penduduk": "Desainer Grafis",
-                "undercover": "Ilustrator",
-                "kategori": "Profesi"
-            },
-            {
-                "id": 352,
-                "penduduk": "Programmer",
-                "undercover": "Hacker",
-                "kategori": "Profesi"
-            },
-            {
-                "id": 353,
-                "penduduk": "Akuntan",
-                "undercover": "Auditor",
-                "kategori": "Profesi"
-            },
-            {
-                "id": 354,
-                "penduduk": "Wartawan",
-                "undercover": "Reporter",
-                "kategori": "Profesi"
-            },
-            {
-                "id": 355,
-                "penduduk": "Penyiar Radio",
-                "undercover": "Podcaster",
-                "kategori": "Profesi"
-            },
-            {
-                "id": 356,
-                "penduduk": "Aktor",
-                "undercover": "Stuntman",
-                "kategori": "Profesi"
-            },
-            {
-                "id": 357,
-                "penduduk": "Sutradara",
-                "undercover": "Produser Film",
-                "kategori": "Profesi"
-            },
-            {
-                "id": 358,
-                "penduduk": "Model",
-                "undercover": "Manekin",
-                "kategori": "Profesi/Benda"
-            },
-            {
-                "id": 359,
-                "penduduk": "Penyair",
-                "undercover": "Penulis Lagu",
-                "kategori": "Profesi"
-            },
-            {
-                "id": 360,
-                "penduduk": "Kondektur",
-                "undercover": "Supir Bus",
-                "kategori": "Profesi"
-            },
-            {
-                "id": 361,
-                "penduduk": "Nahkoda",
-                "undercover": "Kapten Kapal",
-                "kategori": "Profesi"
-            },
-            {
-                "id": 362,
-                "penduduk": "Peternak Ayam",
-                "undercover": "Peternak Sapi",
-                "kategori": "Profesi"
-            },
-            {
-                "id": 363,
-                "penduduk": "Montir",
-                "undercover": "Tukang Las",
-                "kategori": "Profesi"
-            },
-            {
-                "id": 364,
-                "penduduk": "Tukang Kayu",
-                "undercover": "Tukang Batu",
-                "kategori": "Profesi"
-            },
-            {
-                "id": 365,
-                "penduduk": "Tukang Cukur",
-                "undercover": "Hairstylist",
-                "kategori": "Profesi"
-            },
-            {
-                "id": 366,
-                "penduduk": "Tukang Pijat",
-                "undercover": "Fisioterapis",
-                "kategori": "Profesi"
-            },
-            {
-                "id": 367,
-                "penduduk": "Sales",
-                "undercover": "Marketing",
-                "kategori": "Profesi"
-            },
-            {
-                "id": 368,
-                "penduduk": "Pramuniaga",
-                "undercover": "SPG",
-                "kategori": "Profesi"
-            },
-            {
-                "id": 369,
-                "penduduk": "Bersepeda",
-                "undercover": "Gowes",
-                "kategori": "Kegiatan"
-            },
-            {
-                "id": 370,
-                "penduduk": "Jogging",
-                "undercover": "Jalan Santai",
-                "kategori": "Kegiatan"
-            },
-            {
-                "id": 371,
-                "penduduk": "Fitness",
-                "undercover": "Beban",
-                "kategori": "Kegiatan"
-            },
-            {
-                "id": 372,
-                "penduduk": "Senam Aerobik",
-                "undercover": "Zumba",
-                "kategori": "Kegiatan"
-            },
-            {
-                "id": 373,
-                "penduduk": "Muay Thai",
-                "undercover": "Tinjuan",
-                "kategori": "Olahraga"
-            },
-            {
-                "id": 374,
-                "penduduk": "Pencak Silat",
-                "undercover": "Kungfu",
-                "kategori": "Olahraga"
-            },
-            {
-                "id": 375,
-                "penduduk": "Panahan",
-                "undercover": "Menembak",
-                "kategori": "Olahraga"
-            },
-            {
-                "id": 376,
-                "penduduk": "Berkuda",
-                "undercover": "Balap Karapan",
-                "kategori": "Kegiatan"
-            },
-            {
-                "id": 377,
-                "penduduk": "Mendaki Gunung",
-                "undercover": "Hiking",
-                "kategori": "Kegiatan"
-            },
-            {
-                "id": 378,
-                "penduduk": "Panjat Tebing",
-                "undercover": "Bouldering",
-                "kategori": "Kegiatan"
-            },
-            {
-                "id": 379,
-                "penduduk": "Snorkeling",
-                "undercover": "Diving",
-                "kategori": "Kegiatan"
-            },
-            {
-                "id": 380,
-                "penduduk": "Arung Jeram",
-                "undercover": "Rafting",
-                "kategori": "Kegiatan"
-            },
-            {
-                "id": 381,
-                "penduduk": "Main Layangan",
-                "undercover": "Main Drone",
-                "kategori": "Kegiatan"
-            },
-            {
-                "id": 382,
-                "penduduk": "Main Kelereng",
-                "undercover": "Main Bekel",
-                "kategori": "Permainan"
-            },
-            {
-                "id": 383,
-                "penduduk": "Congklak",
-                "undercover": "Dakon",
-                "kategori": "Permainan"
-            },
-            {
-                "id": 384,
-                "penduduk": "Scrabble",
-                "undercover": "Teka Teki Silang",
-                "kategori": "Permainan"
-            },
-            {
-                "id": 385,
-                "penduduk": "Karambol",
-                "undercover": "Papan Seluncur",
-                "kategori": "Permainan"
-            },
-            {
-                "id": 386,
-                "penduduk": "Sulap",
-                "undercover": "Hipnotis",
-                "kategori": "Hobi/Pertunjukan"
-            },
-            {
-                "id": 387,
-                "penduduk": "Mendongeng",
-                "undercover": "Berpidato",
-                "kategori": "Kegiatan"
-            },
-            {
-                "id": 388,
-                "penduduk": "Kerja Kelompok",
-                "undercover": "Rapat",
-                "kategori": "Kegiatan"
-            },
-            {
-                "id": 389,
-                "penduduk": "Wisuda",
-                "undercover": "Pelantikan",
-                "kategori": "Kegiatan"
-            },
-            {
-                "id": 390,
-                "penduduk": "Ulang Tahun",
-                "undercover": "Anniversary",
-                "kategori": "Kegiatan"
-            },
-            {
-                "id": 391,
-                "penduduk": "Menabung",
-                "undercover": "Investasi",
-                "kategori": "Kegiatan"
-            },
-            {
-                "id": 392,
-                "penduduk": "Sofa",
-                "undercover": "Kursi Empuk",
-                "kategori": "Benda"
-            },
-            {
-                "id": 393,
-                "penduduk": "Meja Makan",
-                "undercover": "Meja Rias",
-                "kategori": "Benda"
-            },
-            {
-                "id": 394,
-                "penduduk": "Kulkas",
-                "undercover": "Freezer",
-                "kategori": "Benda"
-            },
-            {
-                "id": 395,
-                "penduduk": "Microwave",
-                "undercover": "Oven",
-                "kategori": "Benda"
-            },
-            {
-                "id": 396,
-                "penduduk": "Rice Cooker",
-                "undercover": "Magic Com",
-                "kategori": "Benda"
-            },
-            {
-                "id": 397,
-                "penduduk": "Blender",
-                "undercover": "Juicer",
-                "kategori": "Benda"
-            },
-            {
-                "id": 398,
-                "penduduk": "Mixer",
-                "undercover": "Pengocok Telur",
-                "kategori": "Benda"
-            },
-            {
-                "id": 399,
-                "penduduk": "Dispenser",
-                "undercover": "Teko Air",
-                "kategori": "Benda"
-            },
-            {
-                "id": 400,
-                "penduduk": "Termos",
-                "undercover": "Tumbler",
-                "kategori": "Benda"
-            },
-            {
-                "id": 401,
-                "penduduk": "Cangkir Kopi",
-                "undercover": "Gelas Sloki",
-                "kategori": "Benda"
-            },
-            {
-                "id": 402,
-                "penduduk": "Serbet",
-                "undercover": "Tisu Dapur",
-                "kategori": "Benda"
-            },
-            {
-                "id": 403,
-                "penduduk": "Sikat Lantai",
-                "undercover": "Sikat Baju",
-                "kategori": "Benda"
-            },
-            {
-                "id": 404,
-                "penduduk": "Jemuran",
-                "undercover": "Gantungan Baju",
-                "kategori": "Benda"
-            },
-            {
-                "id": 405,
-                "penduduk": "Setrika Uap",
-                "undercover": "Setrika Listrik",
-                "kategori": "Benda"
-            },
-            {
-                "id": 406,
-                "penduduk": "Kalender Dinding",
-                "undercover": "Kalender Meja",
-                "kategori": "Benda"
-            },
-            {
-                "id": 407,
-                "penduduk": "Buku Diari",
-                "undercover": "Buku Catatan",
-                "kategori": "Benda"
-            },
-            {
-                "id": 408,
-                "penduduk": "Pulpen",
-                "undercover": "Pensil",
-                "kategori": "Benda"
-            },
-            {
-                "id": 409,
-                "penduduk": "Penghapus",
-                "undercover": "Tip-Ex",
-                "kategori": "Benda"
-            },
-            {
-                "id": 410,
-                "penduduk": "Penggaris",
-                "undercover": "Meteran Kain",
-                "kategori": "Benda"
-            },
-            {
-                "id": 411,
-                "penduduk": "Stapler",
-                "undercover": "Hekter",
-                "kategori": "Benda"
-            },
-            {
-                "id": 412,
-                "penduduk": "Isolasi",
-                "undercover": "Lem Kertas",
-                "kategori": "Benda"
-            },
-            {
-                "id": 413,
-                "penduduk": "Klip Kertas",
-                "undercover": "Paperclip",
-                "kategori": "Benda"
-            },
-            {
-                "id": 414,
-                "penduduk": "Gunting Kertas",
-                "undercover": "Cutter",
-                "kategori": "Benda"
-            },
-            {
-                "id": 415,
-                "penduduk": "Planet Mars",
-                "undercover": "Planet Jupiter",
-                "kategori": "Sains"
-            },
-            {
-                "id": 416,
-                "penduduk": "Komet",
-                "undercover": "Meteor",
-                "kategori": "Sains"
-            },
-            {
-                "id": 417,
-                "penduduk": "Gerhana Matahari",
-                "undercover": "Gerhana Bulan",
-                "kategori": "Sains"
-            },
-            {
-                "id": 418,
-                "penduduk": "Aurora",
-                "undercover": "Pelangi",
-                "kategori": "Alam"
-            },
-            {
-                "id": 419,
-                "penduduk": "Kabut Tebal",
-                "undercover": "Asap",
-                "kategori": "Alam"
-            },
-            {
-                "id": 420,
-                "penduduk": "Gempa Bumi",
-                "undercover": "Tsunami",
-                "kategori": "Bencana"
-            },
-            {
-                "id": 421,
-                "penduduk": "Gunung Meletus",
-                "undercover": "Erupsi",
-                "kategori": "Bencana"
-            },
-            {
-                "id": 422,
-                "penduduk": "Tanah Longsor",
-                "undercover": "Erosi",
-                "kategori": "Bencana"
-            },
-            {
-                "id": 423,
-                "penduduk": "Banjir",
-                "undercover": "Genangan Air",
-                "kategori": "Bencana"
-            },
-            {
-                "id": 424,
-                "penduduk": "Puting Beliung",
-                "undercover": "Tornado",
-                "kategori": "Bencana"
-            },
-            {
-                "id": 425,
-                "penduduk": "Hutan Bakau",
-                "undercover": "Hutan Pinus",
-                "kategori": "Alam"
-            },
-            {
-                "id": 426,
-                "penduduk": "Rawa",
-                "undercover": "Lumpur Penghisap",
-                "kategori": "Alam"
-            },
-            {
-                "id": 427,
-                "penduduk": "Samudra",
-                "undercover": "Laut",
-                "kategori": "Alam"
-            },
-            {
-                "id": 428,
-                "penduduk": "Selat",
-                "undercover": "Teluk",
-                "kategori": "Alam"
-            },
-            {
-                "id": 429,
-                "penduduk": "Tanjung",
-                "undercover": "Semenanjung",
-                "kategori": "Alam"
-            },
-            {
-                "id": 430,
-                "penduduk": "Pulau",
-                "undercover": "Atol",
-                "kategori": "Alam"
-            },
-            {
-                "id": 431,
-                "penduduk": "Buah Naga",
-                "undercover": "Markisa",
-                "kategori": "Buah"
-            },
-            {
-                "id": 432,
-                "penduduk": "Pepaya",
-                "undercover": "Cempedak",
-                "kategori": "Buah"
-            },
-            {
-                "id": 433,
-                "penduduk": "Salak",
-                "undercover": "Sawo",
-                "kategori": "Buah"
-            },
-            {
-                "id": 434,
-                "penduduk": "Manggis",
-                "undercover": "Rambutan",
-                "kategori": "Buah"
-            },
-            {
-                "id": 435,
-                "penduduk": "Kelapa",
-                "undercover": "Degan",
-                "kategori": "Buah"
-            },
-            {
-                "id": 436,
-                "penduduk": "Kurma Muda",
-                "undercover": "Zaitun",
-                "kategori": "Buah"
-            },
-            {
-                "id": 437,
-                "penduduk": "Tomat",
-                "undercover": "Belimbing Wuluh",
-                "kategori": "Sayuran/Buah"
-            },
-            {
-                "id": 438,
-                "penduduk": "Mentimun",
-                "undercover": "Krai",
-                "kategori": "Sayuran"
-            },
-            {
-                "id": 439,
-                "penduduk": "Terong",
-                "undercover": "Pare",
-                "kategori": "Sayuran"
-            },
-            {
-                "id": 440,
-                "penduduk": "Sawi",
-                "undercover": "Pakcoy",
-                "kategori": "Sayuran"
-            },
-            {
-                "id": 441,
-                "penduduk": "Kubis",
-                "undercover": "Kol",
-                "kategori": "Sayuran"
-            },
-            {
-                "id": 442,
-                "penduduk": "Daun Bawang",
-                "undercover": "Seledri",
-                "kategori": "Sayuran"
-            },
-            {
-                "id": 443,
-                "penduduk": "Serai",
-                "undercover": "Lengkuas",
-                "kategori": "Bumbu"
-            },
-            {
-                "id": 444,
-                "penduduk": "Jahe",
-                "undercover": "Kunyit",
-                "kategori": "Bumbu"
-            },
-            {
-                "id": 445,
-                "penduduk": "Kencur",
-                "undercover": "Temulawak",
-                "kategori": "Bumbu"
-            },
-            {
-                "id": 446,
-                "penduduk": "Pala",
-                "undercover": "Cengkeh",
-                "kategori": "Bumbu"
-            },
-            {
-                "id": 447,
-                "penduduk": "Kayu Manis",
-                "undercover": "Adang",
-                "kategori": "Bumbu"
-            },
-            {
-                "id": 448,
-                "penduduk": "Gula Jawa",
-                "undercover": "Gula Pasir",
-                "kategori": "Bumbu"
-            },
-            {
-                "id": 449,
-                "penduduk": "Garam Dapur",
-                "undercover": "Garam Laut",
-                "kategori": "Bumbu"
-            },
-            {
-                "id": 450,
-                "penduduk": "Minyak Zaitun",
-                "undercover": "Minyak Wijen",
-                "kategori": "Bahan Makanan"
-            },
-            {
-                "id": 451,
-                "penduduk": "Harmonika",
-                "undercover": "Pianika",
-                "kategori": "Alat Musik"
-            },
-            {
-                "id": 452,
-                "penduduk": "Angklung",
-                "undercover": "Calung",
-                "kategori": "Alat Musik"
-            },
-            {
-                "id": 453,
-                "penduduk": "Gamelan",
-                "undercover": "Kulintang",
-                "kategori": "Alat Musik"
-            },
-            {
-                "id": 454,
-                "penduduk": "Kecapi",
-                "undercover": "Sasando",
-                "kategori": "Alat Musik"
-            },
-            {
-                "id": 455,
-                "penduduk": "Rebana",
-                "undercover": "Marawis",
-                "kategori": "Alat Musik"
-            },
-            {
-                "id": 456,
-                "penduduk": "Mural",
-                "undercover": "Grafiti",
-                "kategori": "Seni"
-            },
-            {
-                "id": 457,
-                "penduduk": "Patung",
-                "undercover": "Relief",
-                "kategori": "Seni"
-            },
-            {
-                "id": 458,
-                "penduduk": "Puisi",
-                "undercover": "Pantun",
-                "kategori": "Seni"
-            },
-            {
-                "id": 459,
-                "penduduk": "Teater",
-                "undercover": "Drama Musikal",
-                "kategori": "Seni"
-            },
-            {
-                "id": 460,
-                "penduduk": "Stand Up Comedy",
-                "undercover": "Dagelan",
-                "kategori": "Hiburan"
-            },
-            {
-                "id": 461,
-                "penduduk": "Kembang Api",
-                "undercover": "Petasan",
-                "kategori": "Hiburan"
-            },
-            {
-                "id": 462,
-                "penduduk": "Mobil Listrik",
-                "undercover": "Mobil Hybrid",
-                "kategori": "Kendaraan"
-            },
-            {
-                "id": 463,
-                "penduduk": "Taksi",
-                "undercover": "Ojek",
-                "kategori": "Kendaraan"
-            },
-            {
-                "id": 464,
-                "penduduk": "Bajaj",
-                "undercover": "Bentor",
-                "kategori": "Kendaraan"
-            },
-            {
-                "id": 465,
-                "penduduk": "Becak",
-                "undercover": "Delman",
-                "kategori": "Kendaraan"
-            },
-            {
-                "id": 466,
-                "penduduk": "Kapal Feri",
-                "undercover": "Kapal Pesiar",
-                "kategori": "Kendaraan"
-            },
-            {
-                "id": 467,
-                "penduduk": "Jet Pribadi",
-                "undercover": "Helikopter",
-                "kategori": "Kendaraan"
-            },
-            {
-                "id": 468,
-                "penduduk": "Truk",
-                "undercover": "Fuso",
-                "kategori": "Kendaraan"
-            },
-            {
-                "id": 469,
-                "penduduk": "Mobil Pikap",
-                "undercover": "Mobil Box",
-                "kategori": "Kendaraan"
-            },
-            {
-                "id": 470,
-                "penduduk": "Skuter",
-                "undercover": "Otoped",
-                "kategori": "Kendaraan"
-            },
-            {
-                "id": 471,
-                "penduduk": "Mimpi",
-                "undercover": "Khayalan",
-                "kategori": "Abstrak"
-            },
-            {
-                "id": 472,
-                "penduduk": "Rahasia",
-                "undercover": "Misteri",
-                "kategori": "Abstrak"
-            },
-            {
-                "id": 473,
-                "penduduk": "Rindu",
-                "undercover": "Kangen",
-                "kategori": "Ekspresi/Emosi"
-            },
-            {
-                "id": 474,
-                "penduduk": "Marah",
-                "undercover": "Kesal",
-                "kategori": "Ekspresi/Emosi"
-            },
-            {
-                "id": 475,
-                "penduduk": "Takut",
-                "undercover": "Panik",
-                "kategori": "Ekspresi/Emosi"
-            },
-            {
-                "id": 476,
-                "penduduk": "Cinta",
-                "undercover": "Sayang",
-                "kategori": "Ekspresi/Emosi"
-            },
-            {
-                "id": 477,
-                "penduduk": "Benci",
-                "undercover": "Dendam",
-                "kategori": "Ekspresi/Emosi"
-            },
-            {
-                "id": 478,
-                "penduduk": "Kaya",
-                "undercover": "Mewah",
-                "kategori": "Konsep"
-            },
-            {
-                "id": 479,
-                "penduduk": "Miskin",
-                "undercover": "Sederhana",
-                "kategori": "Konsep"
-            },
-            {
-                "id": 480,
-                "penduduk": "Pintar",
-                "undercover": "Cerdas",
-                "kategori": "Konsep"
-            },
-            {
-                "id": 481,
-                "penduduk": "Cantik",
-                "undercover": "Manis",
-                "kategori": "Konsep"
-            },
-            {
-                "id": 482,
-                "penduduk": "Ganteng",
-                "undercover": "Keren",
-                "kategori": "Konsep"
-            },
-            {
-                "id": 483,
-                "penduduk": "Waktu",
-                "undercover": "Masa Depan",
-                "kategori": "Konsep"
-            },
-            {
-                "id": 484,
-                "penduduk": "Uang",
-                "undercover": "Modal",
-                "kategori": "Konsep"
-            },
-            {
-                "id": 485,
-                "penduduk": "Hadiah",
-                "undercover": "Kado",
-                "kategori": "Benda"
-            },
-            {
-                "id": 486,
-                "penduduk": "Piala",
-                "undercover": "Medali",
-                "kategori": "Benda"
-            },
-            {
-                "id": 487,
-                "penduduk": "Sertifikat",
-                "undercover": "Piagam",
-                "kategori": "Benda"
-            },
-            {
-                "id": 488,
-                "penduduk": "Gosip",
-                "undercover": "Rumor",
-                "kategori": "Abstrak"
-            },
-            {
-                "id": 489,
-                "penduduk": "Fakta",
-                "undercover": "Data",
-                "kategori": "Abstrak"
-            },
-            {
-                "id": 490,
-                "penduduk": "Hoaks",
-                "undercover": "Fitnah",
-                "kategori": "Abstrak"
-            },
-            {
-                "id": 491,
-                "penduduk": "Dongeng",
-                "undercover": "Mitos",
-                "kategori": "Abstrak"
-            },
-            {
-                "id": 492,
-                "penduduk": "Jerapah",
-                "undercover": "Kuda Zebra",
-                "kategori": "Hewan"
-            },
-            {
-                "id": 493,
-                "penduduk": "Cheetah",
-                "undercover": "Macan Kumbang",
-                "kategori": "Hewan"
-            },
-            {
-                "id": 494,
-                "penduduk": "Pelikan",
-                "undercover": "Burung Bangau",
-                "kategori": "Hewan"
-            },
-            {
-                "id": 495,
-                "penduduk": "Capung",
-                "undercover": "Gatgat",
-                "kategori": "Hewan"
-            },
-            {
-                "id": 496,
-                "penduduk": "Toko Baju",
-                "undercover": "Distro",
-                "kategori": "Tempat"
-            },
-            {
-                "id": 497,
-                "penduduk": "Nahkoda",
-                "undercover": "Masinis",
-                "kategori": "Profesi"
-            },
-            {
-                "id": 498,
-                "penduduk": "Nelayan",
-                "undercover": "Penyelam Mutiara",
-                "kategori": "Profesi"
-            },
-            {
-                "id": 499,
-                "penduduk": "Kerja Kelompok",
-                "undercover": "Kerja Bakti",
-                "kategori": "Kegiatan"
-            },
-            {
-                "id": 500,
-                "penduduk": "Utang",
-                "undercover": "Cicilan",
-                "kategori": "Konsep"
-            }
-        ]
-    ]
+  "undercover": [
+    {"id": 1, "penduduk": "Tidur", "undercover": "Meditasi", "kategori": "Kegiatan"},
+    {"id": 2, "penduduk": "Kopi", "undercover": "Teh", "kategori": "Minuman"},
+    {"id": 3, "penduduk": "Kucing", "undercover": "Harimau", "kategori": "Hewan"},
+    {"id": 4, "penduduk": "Bioskop", "undercover": "Teater", "kategori": "Tempat"},
+    {"id": 5, "penduduk": "Sepeda", "undercover": "Sepeda Motor", "kategori": "Kendaraan"},
+    {"id": 6, "penduduk": "Hujan", "undercover": "Badai", "kategori": "Alam/Cuaca"},
+    {"id": 7, "penduduk": "Es Krim", "undercover": "Gelato", "kategori": "Makanan"},
+    {"id": 8, "penduduk": "Dokter", "undercover": "Perawat", "kategori": "Profesi"},
+    {"id": 9, "penduduk": "Buku", "undercover": "E-book", "kategori": "Benda"},
+    {"id": 10, "penduduk": "Pantai", "undercover": "Kolam Renang", "kategori": "Tempat"},
+    {"id": 11, "penduduk": "Cermin", "undercover": "Foto", "kategori": "Benda"},
+    {"id": 12, "penduduk": "Kereta Api", "undercover": "Pesawat", "kategori": "Kendaraan"},
+    {"id": 13, "penduduk": "Berenang", "undercover": "Menyelam", "kategori": "Kegiatan"},
+    {"id": 14, "penduduk": "Gitar", "undercover": "Ukulele", "kategori": "Alat Musik"},
+    {"id": 15, "penduduk": "Rumah Sakit", "undercover": "Puskesmas", "kategori": "Tempat"},
+    {"id": 16, "penduduk": "Nasi", "undercover": "Mie", "kategori": "Makanan"},
+    {"id": 17, "penduduk": "Dompet", "undercover": "Tas", "kategori": "Benda"},
+    {"id": 18, "penduduk": "Handphone", "undercover": "Tablet", "kategori": "Elektronik"},
+    {"id": 19, "penduduk": "Kacamata", "undercover": "Lensa Kontak", "kategori": "Benda"},
+    {"id": 20, "penduduk": "Jam Tangan", "undercover": "Jam Dinding", "kategori": "Benda"},
+    {"id": 21, "penduduk": "Berlari", "undercover": "Berjalan", "kategori": "Kegiatan"},
+    {"id": 22, "penduduk": "Sepatu", "undercover": "Sandal", "kategori": "Alas Kaki"},
+    {"id": 23, "penduduk": "Garpu", "undercover": "Sendok", "kategori": "Benda"},
+    {"id": 24, "penduduk": "Gula", "undercover": "Garam", "kategori": "Bumbu/Bahan"},
+    {"id": 25, "penduduk": "Susu", "undercover": "Yoghurt", "kategori": "Minuman/Makanan"},
+    {"id": 26, "penduduk": "Pizza", "undercover": "Burger", "kategori": "Makanan"},
+    {"id": 27, "penduduk": "Televisi", "undercover": "Netflix", "kategori": "Hiburan"},
+    {"id": 28, "penduduk": "Bernyanyi", "undercover": "Bersiul", "kategori": "Kegiatan"},
+    {"id": 29, "penduduk": "Menangis", "undercover": "Merajuk", "kategori": "Ekspresi/Emosi"},
+    {"id": 30, "penduduk": "Sikat Gigi", "undercover": "Tusuk Gigi", "kategori": "Benda"},
+    {"id": 31, "penduduk": "Payung", "undercover": "Jas Hujan", "kategori": "Benda"},
+    {"id": 32, "penduduk": "Brankas", "undercover": "Celengan", "kategori": "Benda"},
+    {"id": 33, "penduduk": "Topi", "undercover": "Helm", "kategori": "Benda"},
+    {"id": 34, "penduduk": "Singa", "undercover": "Macan Tutul", "kategori": "Hewan"},
+    {"id": 35, "penduduk": "Laptop", "undercover": "Komputer", "kategori": "Elektronik"},
+    {"id": 36, "penduduk": "Kunci", "undercover": "Gembok", "kategori": "Benda"},
+    {"id": 37, "penduduk": "Sabun", "undercover": "Shampo", "kategori": "Benda/Perawatan"},
+    {"id": 38, "penduduk": "Handuk", "undercover": "Selimut", "kategori": "Benda"},
+    {"id": 39, "penduduk": "Lampu", "undercover": "Lilin", "kategori": "Benda"},
+    {"id": 40, "penduduk": "Kipas Angin", "undercover": "AC", "kategori": "Elektronik"},
+    {"id": 41, "penduduk": "Air", "undercover": "Es Batu", "kategori": "Benda"},
+    {"id": 42, "penduduk": "Madu", "undercover": "Sirup", "kategori": "Makanan/Minuman"},
+    {"id": 43, "penduduk": "Ayam", "undercover": "Bebek", "kategori": "Hewan"},
+    {"id": 44, "penduduk": "Telur", "undercover": "Tahu", "kategori": "Makanan"},
+    {"id": 45, "penduduk": "Roti", "undercover": "Biskuit", "kategori": "Makanan"},
+    {"id": 46, "penduduk": "Konser", "undercover": "Festival Musik", "kategori": "Hiburan"},
+    {"id": 47, "penduduk": "Menulis", "undercover": "Menggambar", "kategori": "Kegiatan"},
+    {"id": 48, "penduduk": "Membaca", "undercover": "Mendengar Audiobook", "kategori": "Kegiatan"},
+    {"id": 49, "penduduk": "Sekolah", "undercover": "Universitas", "kategori": "Tempat"},
+    {"id": 50, "penduduk": "Pasar", "undercover": "Supermarket", "kategori": "Tempat"},
+    {"id": 51, "penduduk": "Kuburan", "undercover": "Rumah Hantu", "kategori": "Tempat"},
+    {"id": 52, "penduduk": "Polisi", "undercover": "Satpam", "kategori": "Profesi"},
+    {"id": 53, "penduduk": "Guru", "undercover": "Dosen", "kategori": "Profesi"},
+    {"id": 54, "penduduk": "Pilot", "undercover": "Masinis", "kategori": "Profesi"},
+    {"id": 55, "penduduk": "Koki", "undercover": "Pembuat Kue", "kategori": "Profesi"},
+    {"id": 56, "penduduk": "Petani", "undercover": "Nelayan", "kategori": "Profesi"},
+    {"id": 57, "penduduk": "Bus", "undercover": "Angkot", "kategori": "Kendaraan"},
+    {"id": 58, "penduduk": "Kapal Laut", "undercover": "Kapal Selam", "kategori": "Kendaraan"},
+    {"id": 59, "penduduk": "Gunung", "undercover": "Bukit", "kategori": "Alam/Tempat"},
+    {"id": 60, "penduduk": "Sungai", "undercover": "Danau", "kategori": "Alam/Tempat"},
+    {"id": 61, "penduduk": "Taman", "undercover": "Hutan", "kategori": "Alam/Tempat"},
+    {"id": 62, "penduduk": "Domba", "undercover": "Kambing", "kategori": "Hewan"},
+    {"id": 63, "penduduk": "Tikus", "undercover": "Hamster", "kategori": "Hewan"},
+    {"id": 64, "penduduk": "Buaya", "undercover": "Komodo", "kategori": "Hewan"},
+    {"id": 65, "penduduk": "Elang", "undercover": "Burung Hantu", "kategori": "Hewan"},
+    {"id": 66, "penduduk": "Apel", "undercover": "Pir", "kategori": "Buah"},
+    {"id": 67, "penduduk": "Jeruk", "undercover": "Lemon", "kategori": "Buah"},
+    {"id": 68, "penduduk": "Pisang", "undercover": "Mangga", "kategori": "Buah"},
+    {"id": 69, "penduduk": "Cabai", "undercover": "Merica", "kategori": "Bumbu"},
+    {"id": 70, "penduduk": "Bawang Merah", "undercover": "Bawang Putih", "kategori": "Bumbu"},
+    {"id": 71, "penduduk": "Keju", "undercover": "Mentega", "kategori": "Bahan Makanan"},
+    {"id": 72, "penduduk": "Cokelat", "undercover": "Permen", "kategori": "Camilan"},
+    {"id": 73, "penduduk": "Kalkulator", "undercover": "Sempoa", "kategori": "Benda"},
+    {"id": 74, "penduduk": "Sepatu Roda", "undercover": "Skateboard", "kategori": "Benda/Olahraga"},
+    {"id": 75, "penduduk": "Catur", "undercover": "Monopoly", "kategori": "Permainan"},
+    {"id": 76, "penduduk": "Sepak Bola", "undercover": "Futsal", "kategori": "Olahraga"},
+    {"id": 77, "penduduk": "Bulu Tangkis", "undercover": "Tenis", "kategori": "Olahraga"},
+    {"id": 78, "penduduk": "Basket", "undercover": "Voli", "kategori": "Olahraga"},
+    {"id": 79, "penduduk": "Memancing", "undercover": "Menjala", "kategori": "Kegiatan"},
+    {"id": 80, "penduduk": "Memasak", "undercover": "Memanggang", "kategori": "Kegiatan"},
+    {"id": 81, "penduduk": "Mencuci Baju", "undercover": "Laundry", "kategori": "Kegiatan"},
+    {"id": 82, "penduduk": "Menyetrika", "undercover": "Melipat Baju", "kategori": "Kegiatan"},
+    {"id": 83, "penduduk": "Menyapu", "undercover": "Mengepel", "kategori": "Kegiatan"},
+    {"id": 84, "penduduk": "Berkebun", "undercover": "Bertani", "kategori": "Kegiatan"},
+    {"id": 85, "penduduk": "Fotografi", "undercover": "Videografi", "kategori": "Kegiatan"},
+    {"id": 86, "penduduk": "Menari", "undercover": "Balet", "kategori": "Kegiatan"},
+    {"id": 87, "penduduk": "Berkemah", "undercover": "Piknik", "kategori": "Kegiatan"},
+    {"id": 88, "penduduk": "Hotel", "undercover": "Villa", "kategori": "Tempat"},
+    {"id": 89, "penduduk": "Kantor", "undercover": "Coworking Space", "kategori": "Tempat"},
+    {"id": 90, "penduduk": "Kafe", "undercover": "Warteg", "kategori": "Tempat"},
+    {"id": 91, "penduduk": "Bank", "undercover": "ATM", "kategori": "Tempat"},
+    {"id": 92, "penduduk": "Mall", "undercover": "Pasar Malam", "kategori": "Tempat"},
+    {"id": 93, "penduduk": "Bandara", "undercover": "Stasiun", "kategori": "Tempat"},
+    {"id": 94, "penduduk": "Cincin", "undercover": "Gelang", "kategori": "Aksesoris"},
+    {"id": 95, "penduduk": "Kalung", "undercover": "Dasi", "kategori": "Aksesoris"},
+    {"id": 96, "penduduk": "Parfum", "undercover": "Deodoran", "kategori": "Benda"},
+    {"id": 97, "penduduk": "Bedak", "undercover": "Lipstik", "kategori": "Kosmetik"},
+    {"id": 98, "penduduk": "Kaca Jendela", "undercover": "Ventilasi", "kategori": "Benda"},
+    {"id": 99, "penduduk": "Tangga", "undercover": "Lift", "kategori": "Benda"},
+    {"id": 100, "penduduk": "Pintu", "undercover": "Gerbang", "kategori": "Benda"},
+    {"id": 101, "penduduk": "Martabak Manis", "undercover": "Martabak Telur", "kategori": "Makanan"},
+    {"id": 102, "penduduk": "Bakso", "undercover": "Pangsit", "kategori": "Makanan"},
+    {"id": 103, "penduduk": "Soto", "undercover": "Rawon", "kategori": "Makanan"},
+    {"id": 104, "penduduk": "Sate Ayam", "undercover": "Sate Kambing", "kategori": "Makanan"},
+    {"id": 105, "penduduk": "Kurma", "undercover": "Kismis", "kategori": "Makanan"},
+    {"id": 106, "penduduk": "Keripik", "undercover": "Kerupuk", "kategori": "Camilan"},
+    {"id": 107, "penduduk": "Popcorn", "undercover": "Chiki", "kategori": "Camilan"},
+    {"id": 108, "penduduk": "Rendang", "undercover": "Semur", "kategori": "Makanan"},
+    {"id": 109, "penduduk": "Pempek", "undercover": "Otak-otak", "kategori": "Makanan"},
+    {"id": 110, "penduduk": "Donat", "undercover": "Kue Sus", "kategori": "Makanan"},
+    {"id": 111, "penduduk": "Jus", "undercover": "Smoothies", "kategori": "Minuman"},
+    {"id": 112, "penduduk": "Boba", "undercover": "Cendol", "kategori": "Minuman"},
+    {"id": 113, "penduduk": "Es Teler", "undercover": "Es Campur", "kategori": "Minuman"},
+    {"id": 114, "penduduk": "Soda", "undercover": "Air Berkarbonasi", "kategori": "Minuman"},
+    {"id": 115, "penduduk": "Sirup", "undercover": "Squash", "kategori": "Minuman"},
+    {"id": 116, "penduduk": "Mouse", "undercover": "Trackpad", "kategori": "Elektronik"},
+    {"id": 117, "penduduk": "Keyboard", "undercover": "Mesin Tik", "kategori": "Benda"},
+    {"id": 118, "penduduk": "Earphone", "undercover": "Headphone", "kategori": "Elektronik"},
+    {"id": 119, "penduduk": "Kamera", "undercover": "Handycam", "kategori": "Elektronik"},
+    {"id": 120, "penduduk": "Flashdisk", "undercover": "Harddisk", "kategori": "Elektronik"},
+    {"id": 121, "penduduk": "Proyektor", "undercover": "Layar Monitor", "kategori": "Elektronik"},
+    {"id": 122, "penduduk": "Speaker", "undercover": "Soundbar", "kategori": "Elektronik"},
+    {"id": 123, "penduduk": "Smartwatch", "undercover": "Smartband", "kategori": "Elektronik"},
+    {"id": 124, "penduduk": "Kemeja", "undercover": "Kaos Berkerah", "kategori": "Pakaian"},
+    {"id": 125, "penduduk": "Celana Jeans", "undercover": "Celana Chino", "kategori": "Pakaian"},
+    {"id": 126, "penduduk": "Jaket", "undercover": "Sweater", "kategori": "Pakaian"},
+    {"id": 127, "penduduk": "Jas", "undercover": "Blazer", "kategori": "Pakaian"},
+    {"id": 128, "penduduk": "Rok", "undercover": "Gaun", "kategori": "Pakaian"},
+    {"id": 129, "penduduk": "Kebaya", "undercover": "Batik", "kategori": "Pakaian"},
+    {"id": 130, "penduduk": "Dasi Panjang", "undercover": "Dasi Kupu-kupu", "kategori": "Aksesoris"},
+    {"id": 131, "penduduk": "Kaos Kaki", "undercover": "Stocking", "kategori": "Pakaian"},
+    {"id": 132, "penduduk": "Sarung Tangan", "undercover": "Manset", "kategori": "Pakaian"},
+    {"id": 133, "penduduk": "Anjing", "undercover": "Serigala", "kategori": "Hewan"},
+    {"id": 134, "penduduk": "Kelinci", "undercover": "Marmut", "kategori": "Hewan"},
+    {"id": 135, "penduduk": "Bebek", "undercover": "Angsa", "kategori": "Hewan"},
+    {"id": 136, "penduduk": "Kuda", "undercover": "Keledai", "kategori": "Hewan"},
+    {"id": 137, "penduduk": "Lebah", "undercover": "Tawon", "kategori": "Hewan"},
+    {"id": 138, "penduduk": "Nyamuk", "undercover": "Lalat", "kategori": "Hewan"},
+    {"id": 139, "penduduk": "Kupu-kupu", "undercover": "Ngengat", "kategori": "Hewan"},
+    {"id": 140, "penduduk": "Semut", "undercover": "Rayap", "kategori": "Hewan"},
+    {"id": 141, "penduduk": "Lumba-lumba", "undercover": "Paus", "kategori": "Hewan"},
+    {"id": 142, "penduduk": "Hiu", "undercover": "Pari", "kategori": "Hewan"},
+    {"id": 143, "penduduk": "Cicak", "undercover": "Tokek", "kategori": "Hewan"},
+    {"id": 144, "penduduk": "Ular", "undercover": "Belut", "kategori": "Hewan"},
+    {"id": 145, "penduduk": "Unta", "undercover": "Alpaka", "kategori": "Hewan"},
+    {"id": 146, "penduduk": "Katak", "undercover": "Kodok", "kategori": "Hewan"},
+    {"id": 147, "penduduk": "Kepiting", "undercover": "Lobster", "kategori": "Hewan"},
+    {"id": 148, "penduduk": "Gurun", "undercover": "Sabana", "kategori": "Alam/Tempat"},
+    {"id": 149, "penduduk": "Kebun Binatang", "undercover": "Taman Safari", "kategori": "Tempat"},
+    {"id": 150, "penduduk": "Museum", "undercover": "Galeri Seni", "kategori": "Tempat"},
+    {"id": 151, "penduduk": "Perpustakaan", "undercover": "Toko Buku", "kategori": "Tempat"},
+    {"id": 152, "penduduk": "Apotek", "undercover": "Toko Obat", "kategori": "Tempat"},
+    {"id": 153, "penduduk": "Gym", "undercover": "Sanggar Senam", "kategori": "Tempat"},
+    {"id": 154, "penduduk": "Masjid", "undercover": "Musholla", "kategori": "Tempat"},
+    {"id": 155, "penduduk": "Gereja", "undercover": "Katedral", "kategori": "Tempat"},
+    {"id": 156, "penduduk": "Penjara", "undercover": "Sel Tahanan", "kategori": "Tempat"},
+    {"id": 157, "penduduk": "Kastil", "undercover": "Istana", "kategori": "Tempat"},
+    {"id": 158, "penduduk": "Tentara", "undercover": "Militer", "kategori": "Profesi"},
+    {"id": 159, "penduduk": "Pemadam Kebakaran", "undercover": "Tim SAR", "kategori": "Profesi"},
+    {"id": 160, "penduduk": "Hakim", "undercover": "Jaksa", "kategori": "Profesi"},
+    {"id": 161, "penduduk": "Pengacara", "undercover": "Notaris", "kategori": "Profesi"},
+    {"id": 162, "penduduk": "Pramugari", "undercover": "Pelayan Restoran", "kategori": "Profesi"},
+    {"id": 163, "penduduk": "Resepsionis", "undercover": "Kasir", "kategori": "Profesi"},
+    {"id": 164, "penduduk": "Satpam", "undercover": "Bodyguard", "kategori": "Profesi"},
+    {"id": 165, "penduduk": "Penyanyi", "undercover": "Rapper", "kategori": "Profesi"},
+    {"id": 166, "penduduk": "Fotografer", "undercover": "Kameramen", "kategori": "Profesi"},
+    {"id": 167, "penduduk": "Youtuber", "undercover": "Selebgram", "kategori": "Profesi"},
+    {"id": 168, "penduduk": "Belanja", "undercover": "Cuci Mata", "kategori": "Kegiatan"},
+    {"id": 169, "penduduk": "Nonton TV", "undercover": "Main Game", "kategori": "Kegiatan"},
+    {"id": 170, "penduduk": "Belajar", "undercover": "Menghafal", "kategori": "Kegiatan"},
+    {"id": 171, "penduduk": "Berpikir", "undercover": "Melamun", "kategori": "Kegiatan"},
+    {"id": 172, "penduduk": "Tertawa", "undercover": "Tersenyum", "kategori": "Ekspresi"},
+    {"id": 173, "penduduk": "Berteriak", "undercover": "Berbisik", "kategori": "Kegiatan"},
+    {"id": 174, "penduduk": "Menjual", "undercover": "Membeli", "kategori": "Kegiatan"},
+    {"id": 175, "penduduk": "Meminjam", "undercover": "Menyewa", "kategori": "Kegiatan"},
+    {"id": 176, "penduduk": "Berjanji", "undercover": "Sumpah", "kategori": "Kegiatan"},
+    {"id": 177, "penduduk": "Bantal", "undercover": "Guling", "kategori": "Benda"},
+    {"id": 178, "penduduk": "Kasur", "undercover": "Tikar", "kategori": "Benda"},
+    {"id": 179, "penduduk": "Piring", "undercover": "Mangkok", "kategori": "Benda"},
+    {"id": 180, "penduduk": "Gelas", "undercover": "Cangkir", "kategori": "Benda"},
+    {"id": 181, "penduduk": "Wajan", "undercover": "Panci", "kategori": "Benda"},
+    {"id": 182, "penduduk": "Pisau", "undercover": "Gunting", "kategori": "Benda"},
+    {"id": 183, "penduduk": "Ember", "undercover": "Gayung", "kategori": "Benda"},
+    {"id": 184, "penduduk": "Keset", "undercover": "Karpet", "kategori": "Benda"},
+    {"id": 185, "penduduk": "Lemari", "undercover": "Rak Buku", "kategori": "Benda"},
+    {"id": 186, "penduduk": "Sapu lidi", "undercover": "Kemoceng", "kategori": "Benda"},
+    {"id": 187, "penduduk": "Tempat Sampah", "undercover": "Kantong Plastik", "kategori": "Benda"},
+    {"id": 188, "penduduk": "Bowling", "undercover": "Billiard", "kategori": "Olahraga/Permainan"},
+    {"id": 189, "penduduk": "Golf", "undercover": "Mini Golf", "kategori": "Olahraga"},
+    {"id": 190, "penduduk": "Lari Estafet", "undercover": "Maraton", "kategori": "Olahraga"},
+    {"id": 191, "penduduk": "Angkat Beban", "undercover": "Push-up", "kategori": "Olahraga"},
+    {"id": 192, "penduduk": "Yoga", "undercover": "Pilates", "kategori": "Olahraga"},
+    {"id": 193, "penduduk": "Karate", "undercover": "Taekwondo", "kategori": "Olahraga"},
+    {"id": 194, "penduduk": "Selancar", "undercover": "Wakeboarding", "kategori": "Olahraga"},
+    {"id": 195, "penduduk": "Ludo", "undercover": "Ular Tangga", "kategori": "Permainan"},
+    {"id": 196, "penduduk": "PS5", "undercover": "Nintendo Switch", "kategori": "Hiburan/Elektronik"},
+    {"id": 197, "penduduk": "Bulan", "undercover": "Matahari", "kategori": "Alam"},
+    {"id": 198, "penduduk": "Bintang", "undercover": "Planet", "kategori": "Alam"},
+    {"id": 199, "penduduk": "Awan", "undercover": "Kabut", "kategori": "Alam/Cuaca"},
+    {"id": 200, "penduduk": "Petir", "undercover": "Kilat", "kategori": "Alam/Cuaca"},
+    {"id": 201, "penduduk": "Salju", "undercover": "Es Batu", "kategori": "Alam"},
+    {"id": 202, "penduduk": "Tanah", "undercover": "Pasir", "kategori": "Alam"},
+    {"id": 203, "penduduk": "Batu", "undercover": "Kerikil", "kategori": "Alam"},
+    {"id": 204, "penduduk": "Pohon", "undercover": "Rumput", "kategori": "Alam"},
+    {"id": 205, "penduduk": "Bunga", "undercover": "Daun", "kategori": "Alam"},
+    {"id": 206, "penduduk": "Semangka", "undercover": "Melon", "kategori": "Buah"},
+    {"id": 207, "penduduk": "Stroberi", "undercover": "Raspberi", "kategori": "Buah"},
+    {"id": 208, "penduduk": "Anggur", "undercover": "Kranberi", "kategori": "Buah"},
+    {"id": 209, "penduduk": "Alpukat", "undercover": "Durian", "kategori": "Buah"},
+    {"id": 210, "penduduk": "Nanas", "undercover": "Nangka", "kategori": "Buah"},
+    {"id": 211, "penduduk": "Wortel", "undercover": "Lobak", "kategori": "Sayuran"},
+    {"id": 212, "penduduk": "Bayam", "undercover": "Kangkung", "kategori": "Sayuran"},
+    {"id": 213, "penduduk": "Kentang", "undercover": "Ubi", "kategori": "Makanan"},
+    {"id": 214, "penduduk": "Jagung", "undercover": "Gandum", "kategori": "Makanan"},
+    {"id": 215, "penduduk": "Brokoli", "undercover": "Kembang Kol", "kategori": "Sayuran"},
+    {"id": 216, "penduduk": "Kecap Manis", "undercover": "Saus Sambal", "kategori": "Bumbu"},
+    {"id": 217, "penduduk": "Mayones", "undercover": "Mustard", "kategori": "Bumbu"},
+    {"id": 218, "penduduk": "Mentega", "undercover": "Minyak Goreng", "kategori": "Bahan Makanan"},
+    {"id": 219, "penduduk": "Cuka", "undercover": "Air Lemon", "kategori": "Bumbu"},
+    {"id": 220, "penduduk": "Ketumbar", "undercover": "Merica", "kategori": "Bumbu"},
+    {"id": 221, "penduduk": "Gendang", "undercover": "Drum", "kategori": "Alat Musik"},
+    {"id": 222, "penduduk": "Piano", "undercover": "Keyboard Musik", "kategori": "Alat Musik"},
+    {"id": 223, "penduduk": "Biola", "undercover": "Cello", "kategori": "Alat Musik"},
+    {"id": 224, "penduduk": "Seruling", "undercover": "Klarinet", "kategori": "Alat Musik"},
+    {"id": 225, "penduduk": "Terompet", "undercover": "Saksofon", "kategori": "Alat Musik"},
+    {"id": 226, "penduduk": "Stadion", "undercover": "GOR (Gelanggang Olahraga)", "kategori": "Tempat"},
+    {"id": 227, "penduduk": "Pelabuhan", "undercover": "Dermaga", "kategori": "Tempat"},
+    {"id": 228, "penduduk": "Terminal", "undercover": "Halte", "kategori": "Tempat"},
+    {"id": 229, "penduduk": "Alun-alun", "undercover": "Taman Kota", "kategori": "Tempat"},
+    {"id": 230, "penduduk": "Pemandian Air Panas", "undercover": "Sauna", "kategori": "Tempat"},
+    {"id": 231, "penduduk": "Gedung Pencakar Langit", "undercover": "Menara", "kategori": "Tempat"},
+    {"id": 232, "penduduk": "Apartemen", "undercover": "Kondominium", "kategori": "Tempat"},
+    {"id": 233, "penduduk": "Kost", "undercover": "Kontrakan", "kategori": "Tempat"},
+    {"id": 234, "penduduk": "Jembatan", "undercover": "Flyover", "kategori": "Tempat/Infrastruktur"},
+    {"id": 235, "penduduk": "Koin", "undercover": "Uang Kertas", "kategori": "Benda"},
+    {"id": 236, "penduduk": "Korek Api", "undercover": "Zippo", "kategori": "Benda"},
+    {"id": 237, "penduduk": "Peta", "undercover": "Kompas", "kategori": "Benda"},
+    {"id": 238, "penduduk": "Jarum", "undercover": "Peniti", "kategori": "Benda"},
+    {"id": 239, "penduduk": "Benang", "undercover": "Tali Raffia", "kategori": "Benda"},
+    {"id": 240, "penduduk": "Paku", "undercover": "Sekrup", "kategori": "Benda"},
+    {"id": 241, "penduduk": "Palu", "undercover": "Tang", "kategori": "Benda"},
+    {"id": 242, "penduduk": "Obeng", "undercover": "Kunci Inggris", "kategori": "Benda"},
+    {"id": 243, "penduduk": "Cat", "undercover": "Pilox", "kategori": "Benda"},
+    {"id": 244, "penduduk": "Kuas", "undercover": "Rol Cat", "kategori": "Benda"},
+    {"id": 245, "penduduk": "Amplop", "undercover": "Map", "kategori": "Benda"},
+    {"id": 246, "penduduk": "Materai", "undercover": "Prangko", "kategori": "Benda"},
+    {"id": 247, "penduduk": "Stempel", "undercover": "Tinta", "kategori": "Benda"},
+    {"id": 248, "penduduk": "Koran", "undercover": "Majalah", "kategori": "Media"},
+    {"id": 249, "penduduk": "Komik", "undercover": "Novel", "kategori": "Buku"},
+    {"id": 250, "penduduk": "Headset", "undercover": "TWS (True Wireless Stereo)", "kategori": "Elektronik"},
+    {"id": 251, "penduduk": "Gado-gado", "undercover": "Lotek", "kategori": "Makanan"},
+    {"id": 252, "penduduk": "Ketoprak", "undercover": "Karedok", "kategori": "Makanan"},
+    {"id": 253, "penduduk": "Bubur Ayam", "undercover": "Bubur Sumsum", "kategori": "Makanan"},
+    {"id": 254, "penduduk": "Opor Ayam", "undercover": "Gulai Ayam", "kategori": "Makanan"},
+    {"id": 255, "penduduk": "Nasi Goreng", "undercover": "Nasi Gila", "kategori": "Makanan"},
+    {"id": 256, "penduduk": "Nasi Uduk", "undercover": "Nasi Kuning", "kategori": "Makanan"},
+    {"id": 257, "penduduk": "Capcay", "undercover": "Sapo Tahu", "kategori": "Makanan"},
+    {"id": 258, "penduduk": "Fuyunghai", "undercover": "Telur Dadar", "kategori": "Makanan"},
+    {"id": 259, "penduduk": "Siomay", "undercover": "Batagor", "kategori": "Makanan"},
+    {"id": 260, "penduduk": "Cireng", "undercover": "Cilok", "kategori": "Camilan"},
+    {"id": 261, "penduduk": "Tahu Gejrot", "undercover": "Tahu Sumedang", "kategori": "Camilan"},
+    {"id": 262, "penduduk": "Pisang Goreng", "undercover": "Pisang Bakar", "kategori": "Camilan"},
+    {"id": 263, "penduduk": "Roti Bakar", "undercover": "Roti Kukus", "kategori": "Makanan"},
+    {"id": 264, "penduduk": "Es Doger", "undercover": "Es Lilin", "kategori": "Minuman"},
+    {"id": 265, "penduduk": "Bajigur", "undercover": "Bandrek", "kategori": "Minuman"},
+    {"id": 266, "penduduk": "Wedang Ronde", "undercover": "Sekoteng", "kategori": "Minuman"},
+    {"id": 267, "penduduk": "Kopi Hitam", "undercover": "Espresso", "kategori": "Minuman"},
+    {"id": 268, "penduduk": "Susu Cokelat", "undercover": "Susu Stroberi", "kategori": "Minuman"},
+    {"id": 269, "penduduk": "Matcha", "undercover": "Green Tea", "kategori": "Minuman"},
+    {"id": 270, "penduduk": "Waffle", "undercover": "Pancake", "kategori": "Makanan"},
+    {"id": 271, "penduduk": "Spaghetti", "undercover": "Macaroni", "kategori": "Makanan"},
+    {"id": 272, "penduduk": "Lasagna", "undercover": "Pastel Tutup", "kategori": "Makanan"},
+    {"id": 273, "penduduk": "Steak", "undercover": "Barbeque", "kategori": "Makanan"},
+    {"id": 274, "penduduk": "Sosis", "undercover": "Nugget", "kategori": "Makanan"},
+    {"id": 275, "penduduk": "Bakpao", "undercover": "Mantau", "kategori": "Makanan"},
+    {"id": 276, "penduduk": "Kue Cubit", "undercover": "Kue Ape", "kategori": "Camilan"},
+    {"id": 277, "penduduk": "Klepon", "undercover": "Onde-onde", "kategori": "Camilan"},
+    {"id": 278, "penduduk": "Lumpia", "undercover": "Risol", "kategori": "Camilan"},
+    {"id": 279, "penduduk": "Leker", "undercover": "Crepes", "kategori": "Camilan"},
+    {"id": 280, "penduduk": "Kuda Nil", "undercover": "Badak", "kategori": "Hewan"},
+    {"id": 281, "penduduk": "Kangguru", "undercover": "Koala", "kategori": "Hewan"},
+    {"id": 282, "penduduk": "Panda", "undercover": "Beruang", "kategori": "Hewan"},
+    {"id": 283, "penduduk": "Gorila", "undercover": "Simpanse", "kategori": "Hewan"},
+    {"id": 284, "penduduk": "Orangutan", "undercover": "Kera", "kategori": "Hewan"},
+    {"id": 285, "penduduk": "Tupai", "undercover": "Musang", "kategori": "Hewan"},
+    {"id": 286, "penduduk": "Landak", "undercover": "Tenggiling", "kategori": "Hewan"},
+    {"id": 287, "penduduk": "Kura-kura", "undercover": "Penyu", "kategori": "Hewan"},
+    {"id": 288, "penduduk": "Kelelawar", "undercover": "Kalong", "kategori": "Hewan"},
+    {"id": 289, "penduduk": "Burung Unta", "undercover": "Burung Merak", "kategori": "Hewan"},
+    {"id": 290, "penduduk": "Burung Dara", "undercover": "Burung Merpati", "kategori": "Hewan"},
+    {"id": 291, "penduduk": "Burung Beo", "undercover": "Burung Kakaktua", "kategori": "Hewan"},
+    {"id": 292, "penduduk": "Ayam Jago", "undercover": "Ayam Kalkun", "kategori": "Hewan"},
+    {"id": 293, "penduduk": "Gurita", "undercover": "Cumi-cumi", "kategori": "Hewan"},
+    {"id": 294, "penduduk": "Sotong", "undercover": "Ubur-ubur", "kategori": "Hewan"},
+    {"id": 295, "penduduk": "Bintang Laut", "undercover": "Bulubabi", "kategori": "Hewan"},
+    {"id": 296, "penduduk": "Kuda Laut", "undercover": "Ikan Mas", "kategori": "Hewan"},
+    {"id": 297, "penduduk": "Ikan Cupang", "undercover": "Ikan Guppy", "kategori": "Hewan"},
+    {"id": 298, "penduduk": "Ikan Arwana", "undercover": "Ikan Koi", "kategori": "Hewan"},
+    {"id": 299, "penduduk": "Belalang", "undercover": "Jangkrik", "kategori": "Hewan"},
+    {"id": 300, "penduduk": "Kecoak", "undercover": "Kumbang", "kategori": "Hewan"},
+    {"id": 301, "penduduk": "Lintah", "undercover": "Cacing", "kategori": "Hewan"},
+    {"id": 302, "penduduk": "Kelabang", "undercover": "Kalajengking", "kategori": "Hewan"},
+    {"id": 303, "penduduk": "Laba-laba", "undercover": "Tarantula", "kategori": "Hewan"},
+    {"id": 304, "penduduk": "Ulat Bulu", "undercover": "Ulat Sutra", "kategori": "Hewan"},
+    {"id": 305, "penduduk": "Televisi LED", "undercover": "Smart TV", "kategori": "Elektronik"},
+    {"id": 306, "penduduk": "PlayStation", "undercover": "Xbox", "kategori": "Elektronik"},
+    {"id": 307, "penduduk": "Kamera DSLR", "undercover": "Kamera Mirrorless", "kategori": "Elektronik"},
+    {"id": 308, "penduduk": "WiFi", "undercover": "Bluetooth", "kategori": "Teknologi"},
+    {"id": 309, "penduduk": "Modem", "undercover": "Router", "kategori": "Elektronik"},
+    {"id": 310, "penduduk": "Powerbank", "undercover": "Baterai", "kategori": "Elektronik"},
+    {"id": 311, "penduduk": "Sim Card", "undercover": "E-Sim", "kategori": "Teknologi"},
+    {"id": 312, "penduduk": "Email", "undercover": "WhatsApp", "kategori": "Aplikasi"},
+    {"id": 313, "penduduk": "Instagram", "undercover": "TikTok", "kategori": "Aplikasi"},
+    {"id": 314, "penduduk": "Twitter", "undercover": "Threads", "kategori": "Aplikasi"},
+    {"id": 315, "penduduk": "Google", "undercover": "Yahoo", "kategori": "Internet"},
+    {"id": 316, "penduduk": "YouTube", "undercover": "Twitch", "kategori": "Aplikasi"},
+    {"id": 317, "penduduk": "Gojek", "undercover": "Grab", "kategori": "Aplikasi"},
+    {"id": 318, "penduduk": "Shopee", "undercover": "Tokopedia", "kategori": "Aplikasi"},
+    {"id": 319, "penduduk": "Spotify", "undercover": "Apple Music", "kategori": "Aplikasi"},
+    {"id": 320, "penduduk": "Zoom", "undercover": "Google Meet", "kategori": "Aplikasi"},
+    {"id": 321, "penduduk": "Kaos", "undercover": "Singlet", "kategori": "Pakaian"},
+    {"id": 322, "penduduk": "Celana Pendek", "undercover": "Boxer", "kategori": "Pakaian"},
+    {"id": 323, "penduduk": "Tenun", "undercover": "Songket", "kategori": "Pakaian"},
+    {"id": 324, "penduduk": "Hoodie", "undercover": "Jumper", "kategori": "Pakaian"},
+    {"id": 325, "penduduk": "Sandal Jepit", "undercover": "Sandal Gunung", "kategori": "Alas Kaki"},
+    {"id": 326, "penduduk": "Sepatu Pantofel", "undercover": "Sepatu Sneakers", "kategori": "Alas Kaki"},
+    {"id": 327, "penduduk": "Anting", "undercover": "Tindik", "kategori": "Aksesoris"},
+    {"id": 328, "penduduk": "Jepitan Rambut", "undercover": "Bando", "kategori": "Aksesoris"},
+    {"id": 329, "penduduk": "Ikat Pinggang", "undercover": "Suspender", "kategori": "Aksesoris"},
+    {"id": 330, "penduduk": "Masker Kain", "undercover": "Masker Medis", "kategori": "Benda"},
+    {"id": 331, "penduduk": "Candi", "undercover": "Pura", "kategori": "Tempat"},
+    {"id": 332, "penduduk": "Klenteng", "undercover": "Vihara", "kategori": "Tempat"},
+    {"id": 333, "penduduk": "Bioskop IMAX", "undercover": "Bioskop Premiere", "kategori": "Tempat"},
+    {"id": 334, "penduduk": "Kebun Teh", "undercover": "Kebun Kopi", "kategori": "Tempat"},
+    {"id": 335, "penduduk": "Sawah", "undercover": "Ladang", "kategori": "Tempat"},
+    {"id": 336, "penduduk": "Empang", "undercover": "Kolam Ikan", "kategori": "Tempat"},
+    {"id": 337, "penduduk": "Air Terjun", "undercover": "Curug", "kategori": "Alam"},
+    {"id": 338, "penduduk": "Lembah", "undercover": "Ngarai", "kategori": "Alam"},
+    {"id": 339, "penduduk": "Pantai Pasir Putih", "undercover": "Pantai Karang", "kategori": "Alam"},
+    {"id": 340, "penduduk": "Gua", "undercover": "Terowongan", "kategori": "Tempat"},
+    {"id": 341, "penduduk": "Toko Kelontong", "undercover": "Minimarket", "kategori": "Tempat"},
+    {"id": 342, "penduduk": "Toko Baju", "undercover": "Butik", "kategori": "Tempat"},
+    {"id": 343, "penduduk": "Salon", "undercover": "Barbershop", "kategori": "Tempat"},
+    {"id": 344, "penduduk": "Warnet", "undercover": "Game Center", "kategori": "Tempat"},
+    {"id": 345, "penduduk": "Perpustakaan Daerah", "undercover": "Arsip Nasional", "kategori": "Tempat"},
+    {"id": 346, "penduduk": "Taman Bermain", "undercover": "Dunia Fantasi", "kategori": "Tempat"},
+    {"id": 347, "penduduk": "Restoran", "undercover": "Rumah Makan", "kategori": "Tempat"},
+    {"id": 348, "penduduk": "Food Court", "undercover": "Pasar Modern", "kategori": "Tempat"},
+    {"id": 349, "penduduk": "Halte Bus", "undercover": "Stasiun MRT", "kategori": "Tempat"},
+    {"id": 350, "penduduk": "Arsitek", "undercover": "Kontraktor", "kategori": "Profesi"},
+    {"id": 351, "penduduk": "Desainer Grafis", "undercover": "Ilustrator", "kategori": "Profesi"},
+    {"id": 352, "penduduk": "Programmer", "undercover": "Hacker", "kategori": "Profesi"},
+    {"id": 353, "penduduk": "Akuntan", "undercover": "Auditor", "kategori": "Profesi"},
+    {"id": 354, "penduduk": "Wartawan", "undercover": "Reporter", "kategori": "Profesi"},
+    {"id": 355, "penduduk": "Penyiar Radio", "undercover": "Podcaster", "kategori": "Profesi"},
+    {"id": 356, "penduduk": "Aktor", "undercover": "Stuntman", "kategori": "Profesi"},
+    {"id": 357, "penduduk": "Sutradara", "undercover": "Produser Film", "kategori": "Profesi"},
+    {"id": 358, "penduduk": "Model", "undercover": "Manekin", "kategori": "Profesi/Benda"},
+    {"id": 359, "penduduk": "Penyair", "undercover": "Penulis Lagu", "kategori": "Profesi"},
+    {"id": 360, "penduduk": "Kondektur", "undercover": "Supir Bus", "kategori": "Profesi"},
+    {"id": 361, "penduduk": "Nahkoda", "undercover": "Kapten Kapal", "kategori": "Profesi"},
+    {"id": 362, "penduduk": "Peternak Ayam", "undercover": "Peternak Sapi", "kategori": "Profesi"},
+    {"id": 363, "penduduk": "Montir", "undercover": "Tukang Las", "kategori": "Profesi"},
+    {"id": 364, "penduduk": "Tukang Kayu", "undercover": "Tukang Batu", "kategori": "Profesi"},
+    {"id": 365, "penduduk": "Tukang Cukur", "undercover": "Hairstylist", "kategori": "Profesi"},
+    {"id": 366, "penduduk": "Tukang Pijat", "undercover": "Fisioterapis", "kategori": "Profesi"},
+    {"id": 367, "penduduk": "Sales", "undercover": "Marketing", "kategori": "Profesi"},
+    {"id": 368, "penduduk": "Pramuniaga", "undercover": "SPG", "kategori": "Profesi"},
+    {"id": 369, "penduduk": "Bersepeda", "undercover": "Gowes", "kategori": "Kegiatan"},
+    {"id": 370, "penduduk": "Jogging", "undercover": "Jalan Santai", "kategori": "Kegiatan"},
+    {"id": 371, "penduduk": "Fitness", "undercover": "Beban", "kategori": "Kegiatan"},
+    {"id": 372, "penduduk": "Senam Aerobik", "undercover": "Zumba", "kategori": "Kegiatan"},
+    {"id": 373, "penduduk": "Muay Thai", "undercover": "Tinjuan", "kategori": "Olahraga"},
+    {"id": 374, "penduduk": "Pencak Silat", "undercover": "Kungfu", "kategori": "Olahraga"},
+    {"id": 375, "penduduk": "Panahan", "undercover": "Menembak", "kategori": "Olahraga"},
+    {"id": 376, "penduduk": "Berkuda", "undercover": "Balap Karapan", "kategori": "Kegiatan"},
+    {"id": 377, "penduduk": "Mendaki Gunung", "undercover": "Hiking", "kategori": "Kegiatan"},
+    {"id": 378, "penduduk": "Panjat Tebing", "undercover": "Bouldering", "kategori": "Kegiatan"},
+    {"id": 379, "penduduk": "Snorkeling", "undercover": "Diving", "kategori": "Kegiatan"},
+    {"id": 380, "penduduk": "Arung Jeram", "undercover": "Rafting", "kategori": "Kegiatan"},
+    {"id": 381, "penduduk": "Main Layangan", "undercover": "Main Drone", "kategori": "Kegiatan"},
+    {"id": 382, "penduduk": "Main Kelereng", "undercover": "Main Bekel", "kategori": "Permainan"},
+    {"id": 383, "penduduk": "Congklak", "undercover": "Dakon", "kategori": "Permainan"},
+    {"id": 384, "penduduk": "Scrabble", "undercover": "Teka Teki Silang", "kategori": "Permainan"},
+    {"id": 385, "penduduk": "Karambol", "undercover": "Papan Seluncur", "kategori": "Permainan"},
+    {"id": 386, "penduduk": "Sulap", "undercover": "Hipnotis", "kategori": "Hobi/Pertunjukan"},
+    {"id": 387, "penduduk": "Mendongeng", "undercover": "Berpidato", "kategori": "Kegiatan"},
+    {"id": 388, "penduduk": "Kerja Kelompok", "undercover": "Rapat", "kategori": "Kegiatan"},
+    {"id": 389, "penduduk": "Wisuda", "undercover": "Pelantikan", "kategori": "Kegiatan"},
+    {"id": 390, "penduduk": "Ulang Tahun", "undercover": "Anniversary", "kategori": "Kegiatan"},
+    {"id": 391, "penduduk": "Menabung", "undercover": "Investasi", "kategori": "Kegiatan"},
+    {"id": 392, "penduduk": "Sofa", "undercover": "Kursi Empuk", "kategori": "Benda"},
+    {"id": 393, "penduduk": "Meja Makan", "undercover": "Meja Rias", "kategori": "Benda"},
+    {"id": 394, "penduduk": "Kulkas", "undercover": "Freezer", "kategori": "Benda"},
+    {"id": 395, "penduduk": "Microwave", "undercover": "Oven", "kategori": "Benda"},
+    {"id": 396, "penduduk": "Rice Cooker", "undercover": "Magic Com", "kategori": "Benda"},
+    {"id": 397, "penduduk": "Blender", "undercover": "Juicer", "kategori": "Benda"},
+    {"id": 398, "penduduk": "Mixer", "undercover": "Pengocok Telur", "kategori": "Benda"},
+    {"id": 399, "penduduk": "Dispenser", "undercover": "Teko Air", "kategori": "Benda"},
+    {"id": 400, "penduduk": "Termos", "undercover": "Tumbler", "kategori": "Benda"},
+    {"id": 401, "penduduk": "Cangkir Kopi", "undercover": "Gelas Sloki", "kategori": "Benda"},
+    {"id": 402, "penduduk": "Serbet", "undercover": "Tisu Dapur", "kategori": "Benda"},
+    {"id": 403, "penduduk": "Sikat Lantai", "undercover": "Sikat Baju", "kategori": "Benda"},
+    {"id": 404, "penduduk": "Jemuran", "undercover": "Gantungan Baju", "kategori": "Benda"},
+    {"id": 405, "penduduk": "Setrika Uap", "undercover": "Setrika Listrik", "kategori": "Benda"},
+    {"id": 406, "penduduk": "Kalender Dinding", "undercover": "Kalender Meja", "kategori": "Benda"},
+    {"id": 407, "penduduk": "Buku Diari", "undercover": "Buku Catatan", "kategori": "Benda"},
+    {"id": 408, "penduduk": "Pulpen", "undercover": "Pensil", "kategori": "Benda"},
+    {"id": 409, "penduduk": "Penghapus", "undercover": "Tip-Ex", "kategori": "Benda"},
+    {"id": 410, "penduduk": "Penggaris", "undercover": "Meteran Kain", "kategori": "Benda"},
+    {"id": 411, "penduduk": "Stapler", "undercover": "Hekter", "kategori": "Benda"},
+    {"id": 412, "penduduk": "Isolasi", "undercover": "Lem Kertas", "kategori": "Benda"},
+    {"id": 413, "penduduk": "Klip Kertas", "undercover": "Paperclip", "kategori": "Benda"},
+    {"id": 414, "penduduk": "Gunting Kertas", "undercover": "Cutter", "kategori": "Benda"},
+    {"id": 415, "penduduk": "Planet Mars", "undercover": "Planet Jupiter", "kategori": "Sains"},
+    {"id": 416, "penduduk": "Komet", "undercover": "Meteor", "kategori": "Sains"},
+    {"id": 417, "penduduk": "Gerhana Matahari", "undercover": "Gerhana Bulan", "kategori": "Sains"},
+    {"id": 418, "penduduk": "Aurora", "undercover": "Pelangi", "kategori": "Alam"},
+    {"id": 419, "penduduk": "Kabut Tebal", "undercover": "Asap", "kategori": "Alam"},
+    {"id": 420, "penduduk": "Gempa Bumi", "undercover": "Tsunami", "kategori": "Bencana"},
+    {"id": 421, "penduduk": "Gunung Meletus", "undercover": "Erupsi", "kategori": "Bencana"},
+    {"id": 422, "penduduk": "Tanah Longsor", "undercover": "Erosi", "kategori": "Bencana"},
+    {"id": 423, "penduduk": "Banjir", "undercover": "Genangan Air", "kategori": "Bencana"},
+    {"id": 424, "penduduk": "Puting Beliung", "undercover": "Tornado", "kategori": "Bencana"},
+    {"id": 425, "penduduk": "Hutan Bakau", "undercover": "Hutan Pinus", "kategori": "Alam"},
+    {"id": 426, "penduduk": "Rawa", "undercover": "Lumpur Penghisap", "kategori": "Alam"},
+    {"id": 427, "penduduk": "Samudra", "undercover": "Laut", "kategori": "Alam"},
+    {"id": 428, "penduduk": "Selat", "undercover": "Teluk", "kategori": "Alam"},
+    {"id": 429, "penduduk": "Tanjung", "undercover": "Semenanjung", "kategori": "Alam"},
+    {"id": 430, "penduduk": "Pulau", "undercover": "Atol", "kategori": "Alam"},
+    {"id": 431, "penduduk": "Buah Naga", "undercover": "Markisa", "kategori": "Buah"},
+    {"id": 432, "penduduk": "Pepaya", "undercover": "Cempedak", "kategori": "Buah"},
+    {"id": 433, "penduduk": "Salak", "undercover": "Sawo", "kategori": "Buah"},
+    {"id": 434, "penduduk": "Manggis", "undercover": "Rambutan", "kategori": "Buah"},
+    {"id": 435, "penduduk": "Kelapa", "undercover": "Degan", "kategori": "Buah"},
+    {"id": 436, "penduduk": "Kurma Muda", "undercover": "Zaitun", "kategori": "Buah"},
+    {"id": 437, "penduduk": "Tomat", "undercover": "Belimbing Wuluh", "kategori": "Sayuran/Buah"},
+    {"id": 438, "penduduk": "Mentimun", "undercover": "Krai", "kategori": "Sayuran"},
+    {"id": 439, "penduduk": "Terong", "undercover": "Pare", "kategori": "Sayuran"},
+    {"id": 440, "penduduk": "Sawi", "undercover": "Pakcoy", "kategori": "Sayuran"},
+    {"id": 441, "penduduk": "Kubis", "undercover": "Kol", "kategori": "Sayuran"},
+    {"id": 442, "penduduk": "Daun Bawang", "undercover": "Seledri", "kategori": "Sayuran"},
+    {"id": 443, "penduduk": "Serai", "undercover": "Lengkuas", "kategori": "Bumbu"},
+    {"id": 444, "penduduk": "Jahe", "undercover": "Kunyit", "kategori": "Bumbu"},
+    {"id": 445, "penduduk": "Kencur", "undercover": "Temulawak", "kategori": "Bumbu"},
+    {"id": 446, "penduduk": "Pala", "undercover": "Cengkeh", "kategori": "Bumbu"},
+    {"id": 447, "penduduk": "Kayu Manis", "undercover": "Adang", "kategori": "Bumbu"},
+    {"id": 448, "penduduk": "Gula Jawa", "undercover": "Gula Pasir", "kategori": "Bumbu"},
+    {"id": 449, "penduduk": "Garam Dapur", "undercover": "Garam Laut", "kategori": "Bumbu"},
+    {"id": 450, "penduduk": "Minyak Zaitun", "undercover": "Minyak Wijen", "kategori": "Bahan Makanan"},
+    {"id": 451, "penduduk": "Harmonika", "undercover": "Pianika", "kategori": "Alat Musik"},
+    {"id": 452, "penduduk": "Angklung", "undercover": "Calung", "kategori": "Alat Musik"},
+    {"id": 453, "penduduk": "Gamelan", "undercover": "Kulintang", "kategori": "Alat Musik"},
+    {"id": 454, "penduduk": "Kecapi", "undercover": "Sasando", "kategori": "Alat Musik"},
+    {"id": 455, "penduduk": "Rebana", "undercover": "Marawis", "kategori": "Alat Musik"},
+    {"id": 456, "penduduk": "Mural", "undercover": "Grafiti", "kategori": "Seni"},
+    {"id": 457, "penduduk": "Patung", "undercover": "Relief", "kategori": "Seni"},
+    {"id": 458, "penduduk": "Puisi", "undercover": "Pantun", "kategori": "Seni"},
+    {"id": 459, "penduduk": "Teater", "undercover": "Drama Musikal", "kategori": "Seni"},
+    {"id": 460, "penduduk": "Stand Up Comedy", "undercover": "Dagelan", "kategori": "Hiburan"},
+    {"id": 461, "penduduk": "Kembang Api", "undercover": "Petasan", "kategori": "Hiburan"},
+    {"id": 462, "penduduk": "Mobil Listrik", "undercover": "Mobil Hybrid", "kategori": "Kendaraan"},
+    {"id": 463, "penduduk": "Taksi", "undercover": "Ojek", "kategori": "Kendaraan"},
+    {"id": 464, "penduduk": "Bajaj", "undercover": "Bentor", "kategori": "Kendaraan"},
+    {"id": 465, "penduduk": "Becak", "undercover": "Delman", "kategori": "Kendaraan"},
+    {"id": 466, "penduduk": "Kapal Feri", "undercover": "Kapal Pesiar", "kategori": "Kendaraan"},
+    {"id": 467, "penduduk": "Jet Pribadi", "undercover": "Helikopter", "kategori": "Kendaraan"},
+    {"id": 468, "penduduk": "Truk", "undercover": "Fuso", "kategori": "Kendaraan"},
+    {"id": 469, "penduduk": "Mobil Pikap", "undercover": "Mobil Box", "kategori": "Kendaraan"},
+    {"id": 470, "penduduk": "Skuter", "undercover": "Otoped", "kategori": "Kendaraan"},
+    {"id": 471, "penduduk": "Mimpi", "undercover": "Khayalan", "kategori": "Abstrak"},
+    {"id": 472, "penduduk": "Rahasia", "undercover": "Misteri", "kategori": "Abstrak"},
+    {"id": 473, "penduduk": "Rindu", "undercover": "Kangen", "kategori": "Ekspresi/Emosi"},
+    {"id": 474, "penduduk": "Marah", "undercover": "Kesal", "kategori": "Ekspresi/Emosi"},
+    {"id": 475, "penduduk": "Takut", "undercover": "Panik", "kategori": "Ekspresi/Emosi"},
+    {"id": 476, "penduduk": "Cinta", "undercover": "Sayang", "kategori": "Ekspresi/Emosi"},
+    {"id": 477, "penduduk": "Benci", "undercover": "Dendam", "kategori": "Ekspresi/Emosi"},
+    {"id": 478, "penduduk": "Kaya", "undercover": "Mewah", "kategori": "Konsep"},
+    {"id": 479, "penduduk": "Miskin", "undercover": "Sederhana", "kategori": "Konsep"},
+    {"id": 480, "penduduk": "Pintar", "undercover": "Cerdas", "kategori": "Konsep"},
+    {"id": 481, "penduduk": "Cantik", "undercover": "Manis", "kategori": "Konsep"},
+    {"id": 482, "penduduk": "Ganteng", "undercover": "Keren", "kategori": "Konsep"},
+    {"id": 483, "penduduk": "Waktu", "undercover": "Masa Depan", "kategori": "Konsep"},
+    {"id": 484, "penduduk": "Uang", "undercover": "Modal", "kategori": "Konsep"},
+    {"id": 485, "penduduk": "Hadiah", "undercover": "Kado", "kategori": "Benda"},
+    {"id": 486, "penduduk": "Piala", "undercover": "Medali", "kategori": "Benda"},
+    {"id": 487, "penduduk": "Sertifikat", "undercover": "Piagam", "kategori": "Benda"},
+    {"id": 488, "penduduk": "Gosip", "undercover": "Rumor", "kategori": "Abstrak"},
+    {"id": 489, "penduduk": "Fakta", "undercover": "Data", "kategori": "Abstrak"},
+    {"id": 490, "penduduk": "Hoaks", "undercover": "Fitnah", "kategori": "Abstrak"},
+    {"id": 491, "penduduk": "Dongeng", "undercover": "Mitos", "kategori": "Abstrak"},
+    {"id": 492, "penduduk": "Jerapah", "undercover": "Kuda Zebra", "kategori": "Hewan"},
+    {"id": 493, "penduduk": "Cheetah", "undercover": "Macan Kumbang", "kategori": "Hewan"},
+    {"id": 494, "penduduk": "Pelikan", "undercover": "Burung Bangau", "kategori": "Hewan"},
+    {"id": 495, "penduduk": "Capung", "undercover": "Gatgat", "kategori": "Hewan"},
+    {"id": 496, "penduduk": "Toko Baju", "undercover": "Distro", "kategori": "Tempat"},
+    {"id": 497, "penduduk": "Nahkoda", "undercover": "Masinis", "kategori": "Profesi"},
+    {"id": 498, "penduduk": "Nelayan", "undercover": "Penyelam Mutiara", "kategori": "Profesi"},
+    {"id": 499, "penduduk": "Kerja Kelompok", "undercover": "Kerja Bakti", "kategori": "Kegiatan"},
+    {"id": 500, "penduduk": "Utang", "undercover": "Cicilan", "kategori": "Konsep"},
+    {"id": 501, "penduduk": "Gudeg", "undercover": "Brongkos", "kategori": "Kuliner Nusantara"},
+    {"id": 502, "penduduk": "Rawon", "undercover": "Sop Buntut", "kategori": "Kuliner Nusantara"},
+    {"id": 503, "penduduk": "Nasi Padang", "undercover": "Nasi Kapau", "kategori": "Kuliner Nusantara"},
+    {"id": 504, "penduduk": "Coto Makassar", "undercover": "Konro", "kategori": "Kuliner Nusantara"},
+    {"id": 505, "penduduk": "Mie Aceh", "undercover": "Mie Kocok", "kategori": "Kuliner Nusantara"},
+    {"id": 506, "penduduk": "Ayam Betutu", "undercover": "Ayam Taliwang", "kategori": "Kuliner Nusantara"},
+    {"id": 507, "penduduk": "Pecel Lele", "undercover": "Pecel Ayam", "kategori": "Kuliner Nusantara"},
+    {"id": 508, "penduduk": "Lontong Sayur", "undercover": "Ketupat Sayur", "kategori": "Kuliner Nusantara"},
+    {"id": 509, "penduduk": "Nasi Liwet", "undercover": "Nasi Timbel", "kategori": "Kuliner Nusantara"},
+    {"id": 510, "penduduk": "Seblak", "undercover": "Mie Nyemek", "kategori": "Kuliner Nusantara"},
+    {"id": 511, "penduduk": "Tengkleng", "undercover": "Tongseng", "kategori": "Kuliner Nusantara"},
+    {"id": 512, "penduduk": "Papeda", "undercover": "Sagu Lempeng", "kategori": "Kuliner Nusantara"},
+    {"id": 513, "penduduk": "Bika Ambon", "undercover": "Kue Lapis", "kategori": "Kuliner Nusantara"},
+    {"id": 514, "penduduk": "Kerak Telor", "undercover": "Martabak Mini", "kategori": "Kuliner Nusantara"},
+    {"id": 515, "penduduk": "Rujak Cingur", "undercover": "Rujak Buah", "kategori": "Kuliner Nusantara"},
+    {"id": 516, "penduduk": "Mie Ayam", "undercover": "Bakmi Goreng", "kategori": "Kuliner Nusantara"},
+    {"id": 517, "penduduk": "Sate Padang", "undercover": "Sate Madura", "kategori": "Kuliner Nusantara"},
+    {"id": 518, "penduduk": "Ayam Geprek", "undercover": "Ayam Penyet", "kategori": "Kuliner Nusantara"},
+    {"id": 519, "penduduk": "Nasi Kucing", "undercover": "Nasi Bungkus", "kategori": "Kuliner Nusantara"},
+    {"id": 520, "penduduk": "Lemper", "undercover": "Arem-arem", "kategori": "Kuliner Nusantara"},
+    {"id": 521, "penduduk": "Serabi", "undercover": "Kue Lumpur", "kategori": "Kuliner Nusantara"},
+    {"id": 522, "penduduk": "Dodol", "undercover": "Wajik", "kategori": "Kuliner Nusantara"},
+    {"id": 523, "penduduk": "Es Pisang Ijo", "undercover": "Es Palu Butung", "kategori": "Kuliner Nusantara"},
+    {"id": 524, "penduduk": "Kolak", "undercover": "Bubur Candil", "kategori": "Kuliner Nusantara"},
+    {"id": 525, "penduduk": "Tahu Tek", "undercover": "Tahu Campur", "kategori": "Kuliner Nusantara"},
+    {"id": 526, "penduduk": "Gethuk", "undercover": "Tiwul", "kategori": "Kuliner Nusantara"},
+    {"id": 527, "penduduk": "Kopi Susu Gula Aren", "undercover": "Kopi Kekinian", "kategori": "Minuman"},
+    {"id": 528, "penduduk": "Teh Tarik", "undercover": "Teh Susu", "kategori": "Minuman"},
+    {"id": 529, "penduduk": "Es Kopi Susu", "undercover": "Es Cappuccino", "kategori": "Minuman"},
+    {"id": 530, "penduduk": "Jamu Kunyit Asam", "undercover": "Beras Kencur", "kategori": "Minuman"},
+    {"id": 531, "penduduk": "Air Kelapa", "undercover": "Es Degan", "kategori": "Minuman"},
+    {"id": 532, "penduduk": "Wedang Jahe", "undercover": "Wedang Uwuh", "kategori": "Minuman"},
+    {"id": 533, "penduduk": "Thai Tea", "undercover": "Milk Tea", "kategori": "Minuman"},
+    {"id": 534, "penduduk": "Lemon Tea", "undercover": "Es Teh Manis", "kategori": "Minuman"},
+    {"id": 535, "penduduk": "Ujian", "undercover": "Kuis", "kategori": "Sekolah & Kerja"},
+    {"id": 536, "penduduk": "PR", "undercover": "Tugas Kelompok", "kategori": "Sekolah & Kerja"},
+    {"id": 537, "penduduk": "Rapor", "undercover": "Transkrip Nilai", "kategori": "Sekolah & Kerja"},
+    {"id": 538, "penduduk": "Seragam", "undercover": "Almamater", "kategori": "Sekolah & Kerja"},
+    {"id": 539, "penduduk": "Upacara Bendera", "undercover": "Apel Pagi", "kategori": "Sekolah & Kerja"},
+    {"id": 540, "penduduk": "Kantin", "undercover": "Koperasi Sekolah", "kategori": "Sekolah & Kerja"},
+    {"id": 541, "penduduk": "Wali Kelas", "undercover": "Guru BK", "kategori": "Sekolah & Kerja"},
+    {"id": 542, "penduduk": "Kepala Sekolah", "undercover": "Rektor", "kategori": "Sekolah & Kerja"},
+    {"id": 543, "penduduk": "Ekskul", "undercover": "UKM Kampus", "kategori": "Sekolah & Kerja"},
+    {"id": 544, "penduduk": "Skripsi", "undercover": "Tesis", "kategori": "Sekolah & Kerja"},
+    {"id": 545, "penduduk": "Magang", "undercover": "Kerja Paruh Waktu", "kategori": "Sekolah & Kerja"},
+    {"id": 546, "penduduk": "Gaji", "undercover": "Bonus", "kategori": "Sekolah & Kerja"},
+    {"id": 547, "penduduk": "Lembur", "undercover": "Shift Malam", "kategori": "Sekolah & Kerja"},
+    {"id": 548, "penduduk": "Cuti", "undercover": "Izin Sakit", "kategori": "Sekolah & Kerja"},
+    {"id": 549, "penduduk": "Presentasi", "undercover": "Pitching", "kategori": "Sekolah & Kerja"},
+    {"id": 550, "penduduk": "Atasan", "undercover": "Rekan Kerja", "kategori": "Sekolah & Kerja"},
+    {"id": 551, "penduduk": "Wawancara Kerja", "undercover": "Psikotes", "kategori": "Sekolah & Kerja"},
+    {"id": 552, "penduduk": "Absensi", "undercover": "Fingerprint", "kategori": "Sekolah & Kerja"},
+    {"id": 553, "penduduk": "Meeting Online", "undercover": "Webinar", "kategori": "Sekolah & Kerja"},
+    {"id": 554, "penduduk": "Deadline", "undercover": "Target", "kategori": "Sekolah & Kerja"},
+    {"id": 555, "penduduk": "Bimbel", "undercover": "Les Privat", "kategori": "Sekolah & Kerja"},
+    {"id": 556, "penduduk": "Papan Tulis", "undercover": "Proyektor Kelas", "kategori": "Sekolah & Kerja"},
+    {"id": 557, "penduduk": "Tas Sekolah", "undercover": "Tas Laptop", "kategori": "Sekolah & Kerja"},
+    {"id": 558, "penduduk": "CV", "undercover": "Portofolio", "kategori": "Sekolah & Kerja"},
+    {"id": 559, "penduduk": "Kamar Mandi", "undercover": "Toilet", "kategori": "Rumah Tangga"},
+    {"id": 560, "penduduk": "Dapur", "undercover": "Pantry", "kategori": "Rumah Tangga"},
+    {"id": 561, "penduduk": "Ruang Tamu", "undercover": "Teras", "kategori": "Rumah Tangga"},
+    {"id": 562, "penduduk": "Garasi", "undercover": "Carport", "kategori": "Rumah Tangga"},
+    {"id": 563, "penduduk": "Atap", "undercover": "Plafon", "kategori": "Rumah Tangga"},
+    {"id": 564, "penduduk": "Jendela", "undercover": "Jalusi", "kategori": "Rumah Tangga"},
+    {"id": 565, "penduduk": "Gorden", "undercover": "Tirai Bambu", "kategori": "Rumah Tangga"},
+    {"id": 566, "penduduk": "Kran Air", "undercover": "Shower", "kategori": "Rumah Tangga"},
+    {"id": 567, "penduduk": "Mesin Cuci", "undercover": "Pengering Baju", "kategori": "Rumah Tangga"},
+    {"id": 568, "penduduk": "Vacuum Cleaner", "undercover": "Robot Pel", "kategori": "Rumah Tangga"},
+    {"id": 569, "penduduk": "Rak Sepatu", "undercover": "Lemari Sepatu", "kategori": "Rumah Tangga"},
+    {"id": 570, "penduduk": "Lampu Tidur", "undercover": "Lampu Belajar", "kategori": "Rumah Tangga"},
+    {"id": 571, "penduduk": "Colokan", "undercover": "Stop Kontak", "kategori": "Rumah Tangga"},
+    {"id": 572, "penduduk": "Sprei", "undercover": "Sarung Bantal", "kategori": "Rumah Tangga"},
+    {"id": 573, "penduduk": "Jam Weker", "undercover": "Alarm HP", "kategori": "Rumah Tangga"},
+    {"id": 574, "penduduk": "Pengharum Ruangan", "undercover": "Dupa", "kategori": "Rumah Tangga"},
+    {"id": 575, "penduduk": "Tutup Panci", "undercover": "Talenan", "kategori": "Rumah Tangga"},
+    {"id": 576, "penduduk": "Sendok Sayur", "undercover": "Spatula", "kategori": "Rumah Tangga"},
+    {"id": 577, "penduduk": "Pagar Rumah", "undercover": "Tembok", "kategori": "Rumah Tangga"},
+    {"id": 578, "penduduk": "Kunci Pintu", "undercover": "Gerendel", "kategori": "Rumah Tangga"},
+    {"id": 579, "penduduk": "Flu", "undercover": "Pilek", "kategori": "Tubuh & Kesehatan"},
+    {"id": 580, "penduduk": "Batuk", "undercover": "Sakit Tenggorokan", "kategori": "Tubuh & Kesehatan"},
+    {"id": 581, "penduduk": "Demam", "undercover": "Meriang", "kategori": "Tubuh & Kesehatan"},
+    {"id": 582, "penduduk": "Sakit Kepala", "undercover": "Migrain", "kategori": "Tubuh & Kesehatan"},
+    {"id": 583, "penduduk": "Sakit Gigi", "undercover": "Sariawan", "kategori": "Tubuh & Kesehatan"},
+    {"id": 584, "penduduk": "Vitamin", "undercover": "Suplemen", "kategori": "Tubuh & Kesehatan"},
+    {"id": 585, "penduduk": "Obat Tablet", "undercover": "Kapsul", "kategori": "Tubuh & Kesehatan"},
+    {"id": 586, "penduduk": "Plester", "undercover": "Perban", "kategori": "Tubuh & Kesehatan"},
+    {"id": 587, "penduduk": "Termometer", "undercover": "Tensimeter", "kategori": "Tubuh & Kesehatan"},
+    {"id": 588, "penduduk": "Masker Wajah", "undercover": "Skincare", "kategori": "Tubuh & Kesehatan"},
+    {"id": 589, "penduduk": "Rambut", "undercover": "Alis", "kategori": "Tubuh & Kesehatan"},
+    {"id": 590, "penduduk": "Jari", "undercover": "Kuku", "kategori": "Tubuh & Kesehatan"},
+    {"id": 591, "penduduk": "Lutut", "undercover": "Siku", "kategori": "Tubuh & Kesehatan"},
+    {"id": 592, "penduduk": "Jantung", "undercover": "Paru-paru", "kategori": "Tubuh & Kesehatan"},
+    {"id": 593, "penduduk": "Tidur Siang", "undercover": "Rebahan", "kategori": "Tubuh & Kesehatan"},
+    {"id": 594, "penduduk": "Diet", "undercover": "Puasa", "kategori": "Tubuh & Kesehatan"},
+    {"id": 595, "penduduk": "Olahraga Pagi", "undercover": "Peregangan", "kategori": "Tubuh & Kesehatan"},
+    {"id": 596, "penduduk": "Kacamata Minus", "undercover": "Kacamata Baca", "kategori": "Tubuh & Kesehatan"},
+    {"id": 597, "penduduk": "Klinik", "undercover": "Posyandu", "kategori": "Tubuh & Kesehatan"},
+    {"id": 598, "penduduk": "Vaksin", "undercover": "Imunisasi", "kategori": "Tubuh & Kesehatan"},
+    {"id": 599, "penduduk": "Lebaran", "undercover": "Natal", "kategori": "Budaya & Tradisi"},
+    {"id": 600, "penduduk": "Mudik", "undercover": "Pulang Kampung", "kategori": "Budaya & Tradisi"},
+    {"id": 601, "penduduk": "THR", "undercover": "Angpao", "kategori": "Budaya & Tradisi"},
+    {"id": 602, "penduduk": "Ketupat", "undercover": "Opor", "kategori": "Budaya & Tradisi"},
+    {"id": 603, "penduduk": "Takbiran", "undercover": "Malam Tahun Baru", "kategori": "Budaya & Tradisi"},
+    {"id": 604, "penduduk": "Imlek", "undercover": "Cap Go Meh", "kategori": "Budaya & Tradisi"},
+    {"id": 605, "penduduk": "Nyepi", "undercover": "Galungan", "kategori": "Budaya & Tradisi"},
+    {"id": 606, "penduduk": "Sahur", "undercover": "Buka Puasa", "kategori": "Budaya & Tradisi"},
+    {"id": 607, "penduduk": "Halal Bihalal", "undercover": "Arisan", "kategori": "Budaya & Tradisi"},
+    {"id": 608, "penduduk": "Kondangan", "undercover": "Lamaran", "kategori": "Budaya & Tradisi"},
+    {"id": 609, "penduduk": "Pengajian", "undercover": "Tahlilan", "kategori": "Budaya & Tradisi"},
+    {"id": 610, "penduduk": "Wayang Kulit", "undercover": "Wayang Golek", "kategori": "Budaya & Tradisi"},
+    {"id": 611, "penduduk": "Reog", "undercover": "Kuda Lumping", "kategori": "Budaya & Tradisi"},
+    {"id": 612, "penduduk": "Ondel-ondel", "undercover": "Barongsai", "kategori": "Budaya & Tradisi"},
+    {"id": 613, "penduduk": "Karapan Sapi", "undercover": "Pacu Jalur", "kategori": "Budaya & Tradisi"},
+    {"id": 614, "penduduk": "Tari Saman", "undercover": "Tari Kecak", "kategori": "Budaya & Tradisi"},
+    {"id": 615, "penduduk": "Keris", "undercover": "Kujang", "kategori": "Budaya & Tradisi"},
+    {"id": 616, "penduduk": "Batik Tulis", "undercover": "Batik Cap", "kategori": "Budaya & Tradisi"},
+    {"id": 617, "penduduk": "Blangkon", "undercover": "Peci", "kategori": "Budaya & Tradisi"},
+    {"id": 618, "penduduk": "Panjat Pinang", "undercover": "Balap Karung", "kategori": "Budaya & Tradisi"},
+    {"id": 619, "penduduk": "Pasar Malam", "undercover": "Bazar", "kategori": "Budaya & Tradisi"},
+    {"id": 620, "penduduk": "Gotong Royong", "undercover": "Kerja Bakti RT", "kategori": "Budaya & Tradisi"},
+    {"id": 621, "penduduk": "Story", "undercover": "Status WA", "kategori": "Internet & Gaming"},
+    {"id": 622, "penduduk": "Like", "undercover": "Komentar", "kategori": "Internet & Gaming"},
+    {"id": 623, "penduduk": "Follower", "undercover": "Subscriber", "kategori": "Internet & Gaming"},
+    {"id": 624, "penduduk": "Live Streaming", "undercover": "Podcast", "kategori": "Internet & Gaming"},
+    {"id": 625, "penduduk": "Meme", "undercover": "Stiker", "kategori": "Internet & Gaming"},
+    {"id": 626, "penduduk": "Password", "undercover": "PIN", "kategori": "Internet & Gaming"},
+    {"id": 627, "penduduk": "Screenshot", "undercover": "Rekam Layar", "kategori": "Internet & Gaming"},
+    {"id": 628, "penduduk": "Grup Chat", "undercover": "Channel", "kategori": "Internet & Gaming"},
+    {"id": 629, "penduduk": "Influencer", "undercover": "Content Creator", "kategori": "Internet & Gaming"},
+    {"id": 630, "penduduk": "Endorse", "undercover": "Iklan", "kategori": "Internet & Gaming"},
+    {"id": 631, "penduduk": "Mabar", "undercover": "Push Rank", "kategori": "Internet & Gaming"},
+    {"id": 632, "penduduk": "Top Up", "undercover": "Voucher Game", "kategori": "Internet & Gaming"},
+    {"id": 633, "penduduk": "Skin", "undercover": "Item Langka", "kategori": "Internet & Gaming"},
+    {"id": 634, "penduduk": "Lag", "undercover": "Ping Tinggi", "kategori": "Internet & Gaming"},
+    {"id": 635, "penduduk": "Gacha", "undercover": "Lootbox", "kategori": "Internet & Gaming"},
+    {"id": 636, "penduduk": "Emoji", "undercover": "GIF", "kategori": "Internet & Gaming"},
+    {"id": 637, "penduduk": "Unduh", "undercover": "Unggah", "kategori": "Internet & Gaming"},
+    {"id": 638, "penduduk": "Akun Utama", "undercover": "Akun Kedua", "kategori": "Internet & Gaming"},
+    {"id": 639, "penduduk": "Notifikasi", "undercover": "Pengingat", "kategori": "Internet & Gaming"},
+    {"id": 640, "penduduk": "Online Shop", "undercover": "Marketplace", "kategori": "Internet & Gaming"},
+    {"id": 641, "penduduk": "Ojol", "undercover": "Taksi Online", "kategori": "Internet & Gaming"},
+    {"id": 642, "penduduk": "Dompet Digital", "undercover": "Mobile Banking", "kategori": "Internet & Gaming"},
+    {"id": 643, "penduduk": "Kode OTP", "undercover": "Captcha", "kategori": "Internet & Gaming"},
+    {"id": 644, "penduduk": "Video Call", "undercover": "Voice Note", "kategori": "Internet & Gaming"},
+    {"id": 645, "penduduk": "Film Horor", "undercover": "Film Thriller", "kategori": "Film & Musik"},
+    {"id": 646, "penduduk": "Film Kartun", "undercover": "Anime", "kategori": "Film & Musik"},
+    {"id": 647, "penduduk": "Sinetron", "undercover": "Drama Korea", "kategori": "Film & Musik"},
+    {"id": 648, "penduduk": "Konser", "undercover": "Fan Meeting", "kategori": "Film & Musik"},
+    {"id": 649, "penduduk": "Penyanyi Solo", "undercover": "Boyband", "kategori": "Film & Musik"},
+    {"id": 650, "penduduk": "Album", "undercover": "Single", "kategori": "Film & Musik"},
+    {"id": 651, "penduduk": "Lirik", "undercover": "Chord", "kategori": "Film & Musik"},
+    {"id": 652, "penduduk": "Karaoke", "undercover": "Cover Lagu", "kategori": "Film & Musik"},
+    {"id": 653, "penduduk": "Dangdut", "undercover": "Koplo", "kategori": "Film & Musik"},
+    {"id": 654, "penduduk": "Band Indie", "undercover": "Band Rock", "kategori": "Film & Musik"},
+    {"id": 655, "penduduk": "Sutradara", "undercover": "Penulis Skenario", "kategori": "Film & Musik"},
+    {"id": 656, "penduduk": "Trailer", "undercover": "Spoiler", "kategori": "Film & Musik"},
+    {"id": 657, "penduduk": "Kursi Bioskop", "undercover": "Kursi Sofa Bioskop", "kategori": "Film & Musik"},
+    {"id": 658, "penduduk": "Popcorn Asin", "undercover": "Popcorn Karamel", "kategori": "Film & Musik"},
+    {"id": 659, "penduduk": "Superhero", "undercover": "Penjahat", "kategori": "Film & Musik"},
+    {"id": 660, "penduduk": "Sekuel", "undercover": "Remake", "kategori": "Film & Musik"},
+    {"id": 661, "penduduk": "Piala Citra", "undercover": "Piala Oscar", "kategori": "Film & Musik"},
+    {"id": 662, "penduduk": "Musik Klasik", "undercover": "Jazz", "kategori": "Film & Musik"},
+    {"id": 663, "penduduk": "DJ", "undercover": "Produser Musik", "kategori": "Film & Musik"},
+    {"id": 664, "penduduk": "Penonton", "undercover": "Fans", "kategori": "Film & Musik"},
+    {"id": 665, "penduduk": "Penalti", "undercover": "Tendangan Bebas", "kategori": "Olahraga"},
+    {"id": 666, "penduduk": "Kiper", "undercover": "Bek", "kategori": "Olahraga"},
+    {"id": 667, "penduduk": "Wasit", "undercover": "Hakim Garis", "kategori": "Olahraga"},
+    {"id": 668, "penduduk": "Kartu Kuning", "undercover": "Kartu Merah", "kategori": "Olahraga"},
+    {"id": 669, "penduduk": "Gol", "undercover": "Assist", "kategori": "Olahraga"},
+    {"id": 670, "penduduk": "Ring Basket", "undercover": "Gawang", "kategori": "Olahraga"},
+    {"id": 671, "penduduk": "Raket", "undercover": "Bet Pingpong", "kategori": "Olahraga"},
+    {"id": 672, "penduduk": "Shuttlecock", "undercover": "Bola Tenis", "kategori": "Olahraga"},
+    {"id": 673, "penduduk": "Tenis Meja", "undercover": "Squash", "kategori": "Olahraga"},
+    {"id": 674, "penduduk": "Lompat Jauh", "undercover": "Lompat Tinggi", "kategori": "Olahraga"},
+    {"id": 675, "penduduk": "Lari Sprint", "undercover": "Lari Gawang", "kategori": "Olahraga"},
+    {"id": 676, "penduduk": "Sepak Takraw", "undercover": "Bola Voli Pantai", "kategori": "Olahraga"},
+    {"id": 677, "penduduk": "Tinju", "undercover": "Gulat", "kategori": "Olahraga"},
+    {"id": 678, "penduduk": "Renang Gaya Bebas", "undercover": "Renang Gaya Dada", "kategori": "Olahraga"},
+    {"id": 679, "penduduk": "Bersepeda Gunung", "undercover": "Balap Sepeda", "kategori": "Olahraga"},
+    {"id": 680, "penduduk": "Medali Emas", "undercover": "Medali Perak", "kategori": "Olahraga"},
+    {"id": 681, "penduduk": "Olimpiade", "undercover": "SEA Games", "kategori": "Olahraga"},
+    {"id": 682, "penduduk": "Pelatih", "undercover": "Kapten Tim", "kategori": "Olahraga"},
+    {"id": 683, "penduduk": "Pemanasan", "undercover": "Pendinginan", "kategori": "Olahraga"},
+    {"id": 684, "penduduk": "Matras", "undercover": "Treadmill", "kategori": "Olahraga"},
+    {"id": 685, "penduduk": "KRL", "undercover": "MRT", "kategori": "Transportasi"},
+    {"id": 686, "penduduk": "LRT", "undercover": "Transjakarta", "kategori": "Transportasi"},
+    {"id": 687, "penduduk": "Bus Malam", "undercover": "Travel", "kategori": "Transportasi"},
+    {"id": 688, "penduduk": "Kereta Cepat", "undercover": "Kereta Bandara", "kategori": "Transportasi"},
+    {"id": 689, "penduduk": "Tol", "undercover": "Jalan Raya", "kategori": "Transportasi"},
+    {"id": 690, "penduduk": "Lampu Merah", "undercover": "Rambu Lalu Lintas", "kategori": "Transportasi"},
+    {"id": 691, "penduduk": "Parkir", "undercover": "Valet", "kategori": "Transportasi"},
+    {"id": 692, "penduduk": "SIM", "undercover": "STNK", "kategori": "Transportasi"},
+    {"id": 693, "penduduk": "Bensin", "undercover": "Solar", "kategori": "Transportasi"},
+    {"id": 694, "penduduk": "Pom Bensin", "undercover": "Bengkel", "kategori": "Transportasi"},
+    {"id": 695, "penduduk": "Ban Bocor", "undercover": "Ban Kempes", "kategori": "Transportasi"},
+    {"id": 696, "penduduk": "Macet", "undercover": "Antre", "kategori": "Transportasi"},
+    {"id": 697, "penduduk": "Klakson", "undercover": "Sirene", "kategori": "Transportasi"},
+    {"id": 698, "penduduk": "Helm Full Face", "undercover": "Helm Bogo", "kategori": "Transportasi"},
+    {"id": 699, "penduduk": "Tiket Pesawat", "undercover": "Boarding Pass", "kategori": "Transportasi"},
+    {"id": 700, "penduduk": "Koper", "undercover": "Ransel", "kategori": "Transportasi"},
+    {"id": 701, "penduduk": "Kapal Nelayan", "undercover": "Perahu Dayung", "kategori": "Transportasi"},
+    {"id": 702, "penduduk": "Kereta Barang", "undercover": "Truk Tangki", "kategori": "Transportasi"},
+    {"id": 703, "penduduk": "Motor Matic", "undercover": "Motor Kopling", "kategori": "Transportasi"},
+    {"id": 704, "penduduk": "Ambulans", "undercover": "Mobil Jenazah", "kategori": "Transportasi"},
+    {"id": 705, "penduduk": "Gerimis", "undercover": "Hujan Deras", "kategori": "Cuaca"},
+    {"id": 706, "penduduk": "Mendung", "undercover": "Berawan", "kategori": "Cuaca"},
+    {"id": 707, "penduduk": "Kemarau", "undercover": "Musim Kering", "kategori": "Cuaca"},
+    {"id": 708, "penduduk": "Angin Kencang", "undercover": "Angin Puting", "kategori": "Cuaca"},
+    {"id": 709, "penduduk": "Panas Terik", "undercover": "Gerah", "kategori": "Cuaca"},
+    {"id": 710, "penduduk": "Embun", "undercover": "Kabut Pagi", "kategori": "Cuaca"},
+    {"id": 711, "penduduk": "Hujan Es", "undercover": "Salju Tipis", "kategori": "Cuaca"},
+    {"id": 712, "penduduk": "Musim Hujan", "undercover": "Musim Pancaroba", "kategori": "Cuaca"},
+    {"id": 713, "penduduk": "Matahari Terbit", "undercover": "Matahari Terbenam", "kategori": "Cuaca"},
+    {"id": 714, "penduduk": "Bulan Purnama", "undercover": "Bulan Sabit", "kategori": "Cuaca"},
+    {"id": 715, "penduduk": "Malu", "undercover": "Gugup", "kategori": "Perasaan & Sifat"},
+    {"id": 716, "penduduk": "Bosan", "undercover": "Jenuh", "kategori": "Perasaan & Sifat"},
+    {"id": 717, "penduduk": "Capek", "undercover": "Ngantuk", "kategori": "Perasaan & Sifat"},
+    {"id": 718, "penduduk": "Senang", "undercover": "Bangga", "kategori": "Perasaan & Sifat"},
+    {"id": 719, "penduduk": "Sedih", "undercover": "Kecewa", "kategori": "Perasaan & Sifat"},
+    {"id": 720, "penduduk": "Iri", "undercover": "Cemburu", "kategori": "Perasaan & Sifat"},
+    {"id": 721, "penduduk": "Penasaran", "undercover": "Kepo", "kategori": "Perasaan & Sifat"},
+    {"id": 722, "penduduk": "Sabar", "undercover": "Tenang", "kategori": "Perasaan & Sifat"},
+    {"id": 723, "penduduk": "Rajin", "undercover": "Disiplin", "kategori": "Perasaan & Sifat"},
+    {"id": 724, "penduduk": "Pemalas", "undercover": "Santai", "kategori": "Perasaan & Sifat"},
+    {"id": 725, "penduduk": "Pelit", "undercover": "Hemat", "kategori": "Perasaan & Sifat"},
+    {"id": 726, "penduduk": "Sombong", "undercover": "Pamer", "kategori": "Perasaan & Sifat"},
+    {"id": 727, "penduduk": "Galak", "undercover": "Tegas", "kategori": "Perasaan & Sifat"},
+    {"id": 728, "penduduk": "Lucu", "undercover": "Receh", "kategori": "Perasaan & Sifat"},
+    {"id": 729, "penduduk": "Jujur", "undercover": "Polos", "kategori": "Perasaan & Sifat"},
+    {"id": 730, "penduduk": "Bingung", "undercover": "Ragu", "kategori": "Perasaan & Sifat"},
+    {"id": 731, "penduduk": "Lega", "undercover": "Puas", "kategori": "Perasaan & Sifat"},
+    {"id": 732, "penduduk": "Kesepian", "undercover": "Rindu Rumah", "kategori": "Perasaan & Sifat"},
+    {"id": 733, "penduduk": "Semangat", "undercover": "Ambisius", "kategori": "Perasaan & Sifat"},
+    {"id": 734, "penduduk": "Gengsi", "undercover": "Jaim", "kategori": "Perasaan & Sifat"},
+    {"id": 735, "penduduk": "Ayam Kampung", "undercover": "Ayam Broiler", "kategori": "Hewan"},
+    {"id": 736, "penduduk": "Sapi Perah", "undercover": "Kerbau", "kategori": "Hewan"},
+    {"id": 737, "penduduk": "Kambing Etawa", "undercover": "Domba Garut", "kategori": "Hewan"},
+    {"id": 738, "penduduk": "Burung Kenari", "undercover": "Burung Lovebird", "kategori": "Hewan"},
+    {"id": 739, "penduduk": "Ikan Lele", "undercover": "Ikan Patin", "kategori": "Hewan"},
+    {"id": 740, "penduduk": "Ikan Nila", "undercover": "Ikan Gurame", "kategori": "Hewan"},
+    {"id": 741, "penduduk": "Udang", "undercover": "Rajungan", "kategori": "Hewan"},
+    {"id": 742, "penduduk": "Kerang", "undercover": "Tiram", "kategori": "Hewan"},
+    {"id": 743, "penduduk": "Anjing Pudel", "undercover": "Anjing Husky", "kategori": "Hewan"},
+    {"id": 744, "penduduk": "Kucing Persia", "undercover": "Kucing Kampung", "kategori": "Hewan"},
+    {"id": 745, "penduduk": "Rusa", "undercover": "Kijang", "kategori": "Hewan"},
+    {"id": 746, "penduduk": "Monyet", "undercover": "Lutung", "kategori": "Hewan"},
+    {"id": 747, "penduduk": "Biawak", "undercover": "Iguana", "kategori": "Hewan"},
+    {"id": 748, "penduduk": "Burung Gagak", "undercover": "Burung Jalak", "kategori": "Hewan"},
+    {"id": 749, "penduduk": "Kunang-kunang", "undercover": "Capung Jarum", "kategori": "Hewan"},
+    {"id": 750, "penduduk": "Dokter Gigi", "undercover": "Dokter Hewan", "kategori": "Profesi"},
+    {"id": 751, "penduduk": "Bidan", "undercover": "Perawat Anak", "kategori": "Profesi"},
+    {"id": 752, "penduduk": "Ojek Online", "undercover": "Kurir Paket", "kategori": "Profesi"},
+    {"id": 753, "penduduk": "Barista", "undercover": "Bartender", "kategori": "Profesi"},
+    {"id": 754, "penduduk": "Chef", "undercover": "Juru Masak Katering", "kategori": "Profesi"},
+    {"id": 755, "penduduk": "Tukang Parkir", "undercover": "Juru Parkir Liar", "kategori": "Profesi"},
+    {"id": 756, "penduduk": "Petugas Kebersihan", "undercover": "Pemulung", "kategori": "Profesi"},
+    {"id": 757, "penduduk": "Guru Ngaji", "undercover": "Guru Les", "kategori": "Profesi"},
+    {"id": 758, "penduduk": "Editor Video", "undercover": "Animator", "kategori": "Profesi"},
+    {"id": 759, "penduduk": "Data Analyst", "undercover": "Data Scientist", "kategori": "Profesi"},
+    {"id": 760, "penduduk": "UI Designer", "undercover": "UX Researcher", "kategori": "Profesi"},
+    {"id": 761, "penduduk": "Admin Media Sosial", "undercover": "Copywriter", "kategori": "Profesi"},
+    {"id": 762, "penduduk": "Satpam Kompleks", "undercover": "Hansip", "kategori": "Profesi"},
+    {"id": 763, "penduduk": "Tukang Sayur", "undercover": "Pedagang Pasar", "kategori": "Profesi"},
+    {"id": 764, "penduduk": "Penjahit", "undercover": "Tukang Permak", "kategori": "Profesi"},
+    {"id": 765, "penduduk": "Apoteker", "undercover": "Laboran", "kategori": "Profesi"},
+    {"id": 766, "penduduk": "Pengusaha", "undercover": "Investor", "kategori": "Profesi"},
+    {"id": 767, "penduduk": "Dalang", "undercover": "Sinden", "kategori": "Profesi"},
+    {"id": 768, "penduduk": "Sneakers", "undercover": "Sepatu Lari", "kategori": "Fashion"},
+    {"id": 769, "penduduk": "Kemeja Flanel", "undercover": "Kemeja Kotak", "kategori": "Fashion"},
+    {"id": 770, "penduduk": "Gamis", "undercover": "Abaya", "kategori": "Fashion"},
+    {"id": 771, "penduduk": "Hijab", "undercover": "Pashmina", "kategori": "Fashion"},
+    {"id": 772, "penduduk": "Kaos Oversize", "undercover": "Kaos Polos", "kategori": "Fashion"},
+    {"id": 773, "penduduk": "Celana Kulot", "undercover": "Celana Cargo", "kategori": "Fashion"},
+    {"id": 774, "penduduk": "Jam Tangan Digital", "undercover": "Jam Tangan Analog", "kategori": "Fashion"},
+    {"id": 775, "penduduk": "Topi Baseball", "undercover": "Topi Bucket", "kategori": "Fashion"},
+    {"id": 776, "penduduk": "Tas Selempang", "undercover": "Waist Bag", "kategori": "Fashion"},
+    {"id": 777, "penduduk": "Kacamata Hitam", "undercover": "Kacamata Bening", "kategori": "Fashion"},
+    {"id": 778, "penduduk": "Lipstik Matte", "undercover": "Lip Gloss", "kategori": "Fashion"},
+    {"id": 779, "penduduk": "Sunscreen", "undercover": "Moisturizer", "kategori": "Fashion"},
+    {"id": 780, "penduduk": "Parfum Pria", "undercover": "Body Mist", "kategori": "Fashion"},
+    {"id": 781, "penduduk": "Kaos Kaki Panjang", "undercover": "Kaos Kaki Pendek", "kategori": "Fashion"},
+    {"id": 782, "penduduk": "Jaket Kulit", "undercover": "Jaket Jeans", "kategori": "Fashion"}
+  ]
 }

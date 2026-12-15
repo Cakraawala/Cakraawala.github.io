@@ -2,24 +2,51 @@
 
 import { useState, useMemo } from "react";
 import ToolLayout from "@/components/ToolLayout";
-import { CalendarDays, Gift, Star } from "lucide-react";
+import { CalendarDays, Gift, Sparkles, Star } from "lucide-react";
 
 const ZODIAC = [
-  { sign: "Capricorn", symbol: "♑", start: [12, 22], end: [1, 19] },
-  { sign: "Aquarius", symbol: "♒", start: [1, 20], end: [2, 18] },
-  { sign: "Pisces", symbol: "♓", start: [2, 19], end: [3, 20] },
-  { sign: "Aries", symbol: "♈", start: [3, 21], end: [4, 19] },
-  { sign: "Taurus", symbol: "♉", start: [4, 20], end: [5, 20] },
-  { sign: "Gemini", symbol: "♊", start: [5, 21], end: [6, 20] },
-  { sign: "Cancer", symbol: "♋", start: [6, 21], end: [7, 22] },
-  { sign: "Leo", symbol: "♌", start: [7, 23], end: [8, 22] },
-  { sign: "Virgo", symbol: "♍", start: [8, 23], end: [9, 22] },
-  { sign: "Libra", symbol: "♎", start: [9, 23], end: [10, 22] },
-  { sign: "Scorpio", symbol: "♏", start: [10, 23], end: [11, 21] },
-  { sign: "Sagittarius", symbol: "♐", start: [11, 22], end: [12, 21] },
+  { sign: "Capricorn", start: [12, 22], end: [1, 19] },
+  { sign: "Aquarius", start: [1, 20], end: [2, 18] },
+  { sign: "Pisces", start: [2, 19], end: [3, 20] },
+  { sign: "Aries", start: [3, 21], end: [4, 19] },
+  { sign: "Taurus", start: [4, 20], end: [5, 20] },
+  { sign: "Gemini", start: [5, 21], end: [6, 20] },
+  { sign: "Cancer", start: [6, 21], end: [7, 22] },
+  { sign: "Leo", start: [7, 23], end: [8, 22] },
+  { sign: "Virgo", start: [8, 23], end: [9, 22] },
+  { sign: "Libra", start: [9, 23], end: [10, 22] },
+  { sign: "Scorpio", start: [10, 23], end: [11, 21] },
+  { sign: "Sagittarius", start: [11, 22], end: [12, 21] },
 ];
 
 const CHINESE_ZODIAC = ["Tikus", "Kerbau", "Harimau", "Kelinci", "Naga", "Ular", "Kuda", "Kambing", "Monyet", "Ayam", "Anjing", "Babi"];
+
+/**
+ * Shio follows the lunar year, which starts at Imlek (late Jan - mid Feb).
+ * Intl's Chinese calendar gives the Gregorian year in which that lunar year began.
+ */
+function getShio(date: Date): { name: string; lunarYear: number; beforeImlek: boolean } {
+  let lunarYear = date.getFullYear();
+  try {
+    const part = new Intl.DateTimeFormat("en-u-ca-chinese", { year: "numeric" })
+      .formatToParts(date)
+      .find((p) => (p.type as string) === "relatedYear");
+    if (part) lunarYear = Number(part.value);
+  } catch {
+    /* old browser: fall back to Gregorian year */
+  }
+  return {
+    name: CHINESE_ZODIAC[(((lunarYear - 4) % 12) + 12) % 12],
+    lunarYear,
+    beforeImlek: lunarYear < date.getFullYear(),
+  };
+}
+
+/** "YYYY-MM-DD" as local midnight (new Date("YYYY-MM-DD") would be UTC). */
+const parseLocal = (s: string) => {
+  const [y, m, d] = s.split("-").map(Number);
+  return new Date(y, m - 1, d);
+};
 
 function getZodiac(month: number, day: number) {
   for (const z of ZODIAC) {
@@ -42,8 +69,8 @@ export default function AgeCalculatorPage() {
   const result = useMemo(() => {
     if (!birthDate || !targetDate) return null;
 
-    const birth = new Date(birthDate);
-    const target = new Date(targetDate);
+    const birth = parseLocal(birthDate);
+    const target = parseLocal(targetDate);
 
     if (isNaN(birth.getTime()) || isNaN(target.getTime()) || birth >= target) return null;
 
@@ -75,7 +102,8 @@ export default function AgeCalculatorPage() {
     // Zodiac
     const zodiac = getZodiac(birth.getMonth() + 1, birth.getDate());
     // Chinese zodiac
-    const chineseZodiac = CHINESE_ZODIAC[(birth.getFullYear() - 4) % 12];
+    const shio = getShio(birth);
+    const chineseZodiac = shio.name;
 
     const dayOfWeek = birth.toLocaleDateString("id-ID", { weekday: "long" });
 
@@ -83,7 +111,7 @@ export default function AgeCalculatorPage() {
       years, months, days,
       totalDays, totalWeeks, totalMonths, totalHours,
       daysToNext, nextAge, nextBirthday,
-      zodiac, chineseZodiac, dayOfWeek,
+      zodiac, chineseZodiac, shio, dayOfWeek,
     };
   }, [birthDate, targetDate]);
 
@@ -153,7 +181,7 @@ export default function AgeCalculatorPage() {
                 <p className="text-sm font-medium text-soft">Ulang Tahun ke-{result.nextAge}</p>
                 <p className="text-xs text-muted">
                   {result.nextBirthday.toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" })}
-                  &nbsp;- {result.daysToNext === 0 ? "🎉 Hari ini!" : `${result.daysToNext} hari lagi`}
+                  &nbsp;- {result.daysToNext === 0 ? "hari ini" : `${result.daysToNext} hari lagi`}
                 </p>
               </div>
             </div>
@@ -161,7 +189,7 @@ export default function AgeCalculatorPage() {
             {/* Zodiac */}
             <div className="grid grid-cols-2 gap-4">
               <div className="bg-surface rounded-xl p-5 border border-line flex items-center gap-3">
-                <span className="text-3xl">{result.zodiac.symbol}</span>
+                <Sparkles size={28} className="text-amber-700 flex-shrink-0" />
                 <div>
                   <p className="text-xs text-muted">Zodiak Barat</p>
                   <p className="text-soft font-semibold">{result.zodiac.sign}</p>
@@ -172,6 +200,9 @@ export default function AgeCalculatorPage() {
                 <div>
                   <p className="text-xs text-muted">Shio</p>
                   <p className="text-soft font-semibold">{result.chineseZodiac}</p>
+                  {result.shio.beforeImlek && (
+                    <p className="text-[10px] text-muted">lahir sebelum Imlek, ikut tahun {result.shio.lunarYear}</p>
+                  )}
                 </div>
               </div>
             </div>

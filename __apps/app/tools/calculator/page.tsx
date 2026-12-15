@@ -2,6 +2,7 @@
 import { useState, useCallback, useEffect } from "react";
 import { Delete } from "lucide-react";
 import ToolLayout from "@/components/ToolLayout";
+import { useLocalStorage } from "@/lib/useLocalStorage";
 
 type ButtonVariant = "number" | "operator" | "action" | "equals";
 
@@ -30,9 +31,17 @@ export default function CalculatorPage() {
   const [prevValue, setPrevValue] = useState<number | null>(null);
   const [operator, setOperator] = useState<string | null>(null);
   const [justEvaluated, setJustEvaluated] = useState(false);
+  const [history, setHistory] = useLocalStorage<string[]>("calculator-history", []);
+  const isError = display === "Error";
 
   const inputDigit = useCallback(
     (digit: string) => {
+      if (display === "Error") {
+        setDisplay(digit);
+        setExpression("");
+        setJustEvaluated(false);
+        return;
+      }
       if (waitingForOperand) {
         setDisplay(digit);
         setWaitingForOperand(false);
@@ -55,7 +64,7 @@ export default function CalculatorPage() {
   );
 
   const inputDecimal = useCallback(() => {
-    if (waitingForOperand) {
+    if (waitingForOperand || display === "Error") {
       setDisplay("0.");
       setWaitingForOperand(false);
       return;
@@ -68,12 +77,13 @@ export default function CalculatorPage() {
 
   const toggleSign = useCallback(() => {
     const val = parseFloat(display);
-    if (val !== 0) setDisplay(String(-val));
+    if (display !== "Error" && val !== 0) setDisplay(String(-val));
   }, [display]);
 
   const inputPercent = useCallback(() => {
+    if (display === "Error") return;
     const val = parseFloat(display);
-    setDisplay(String(val / 100));
+    setDisplay(formatResult(val / 100));
     setJustEvaluated(false);
   }, [display]);
 
@@ -87,20 +97,31 @@ export default function CalculatorPage() {
   }, []);
 
   const deleteLast = useCallback(() => {
-    if (display.length > 1) {
+    if (display === "Error" || justEvaluated) {
+      setDisplay("0");
+    } else if (display.length > 1 && !(display.length === 2 && display.startsWith("-"))) {
       setDisplay(display.slice(0, -1));
     } else {
       setDisplay("0");
     }
-  }, [display]);
+  }, [display, justEvaluated]);
 
   const handleOperator = useCallback(
     (op: string) => {
+      if (display === "Error") return;
       const current = parseFloat(display);
 
       if (prevValue !== null && operator && !waitingForOperand) {
         const result = calculate(prevValue, current, operator);
         const resultStr = formatResult(result);
+        if (resultStr === "Error") {
+          setExpression(`${prevValue} ${operator} ${current}: tidak bisa dibagi 0`);
+          setDisplay("Error");
+          setPrevValue(null);
+          setOperator(null);
+          setWaitingForOperand(false);
+          return;
+        }
         setExpression(`${resultStr} ${op}`);
         setDisplay(resultStr);
         setPrevValue(result);
@@ -120,14 +141,16 @@ export default function CalculatorPage() {
     if (prevValue !== null && operator) {
       const result = calculate(prevValue, current, operator);
       const resultStr = formatResult(result);
-      setExpression(`${prevValue} ${operator} ${current} =`);
+      const expr = `${prevValue} ${operator} ${current}`;
+      setExpression(resultStr === "Error" ? `${expr}: tidak bisa dibagi 0` : `${expr} =`);
       setDisplay(resultStr);
+      if (resultStr !== "Error") setHistory((h) => [`${expr} = ${resultStr}`, ...h].slice(0, 10));
       setPrevValue(null);
       setOperator(null);
       setWaitingForOperand(false);
       setJustEvaluated(true);
     }
-  }, [display, prevValue, operator]);
+  }, [display, prevValue, operator, setHistory]);
 
   // Keyboard support
   useEffect(() => {
@@ -136,7 +159,10 @@ export default function CalculatorPage() {
       else if (e.key === ".") inputDecimal();
       else if (e.key === "+" || e.key === "-" || e.key === "*" || e.key === "/")
         handleOperator(e.key);
-      else if (e.key === "Enter" || e.key === "=") handleEquals();
+      else if (e.key === "Enter" || e.key === "=") {
+        e.preventDefault(); // don't also "click" a focused button
+        handleEquals();
+      }
       else if (e.key === "Backspace") deleteLast();
       else if (e.key === "Escape") clearAll();
       else if (e.key === "%") inputPercent();
@@ -153,7 +179,7 @@ export default function CalculatorPage() {
       case "×":
       case "*": return a * b;
       case "÷":
-      case "/": return b !== 0 ? a / b : 0;
+      case "/": return b === 0 ? NaN : a / b; // shown as "Error"
       default: return b;
     }
   }
@@ -233,15 +259,15 @@ export default function CalculatorPage() {
           {/* Display */}
           <div className="bg-surface border border-line rounded-2xl p-5 mb-3 min-h-[110px] flex flex-col justify-between overflow-hidden">
             {/* Expression */}
-            <div className="text-muted/50 text-sm font-mono text-right min-h-[20px] truncate">
+            <div className="text-muted text-sm text-right min-h-[20px] truncate">
               {expression || "\u00A0"}
             </div>
 
             {/* Main display */}
             <div
-              className={`text-right font-mono text-soft font-light tracking-tight transition-all ${displaySize}`}
+              className={`text-right text-soft font-light tracking-tight transition-all ${displaySize}`}
             >
-              {formatDisplay(display)}
+              {isError ? "Error" : formatDisplay(display)}
             </div>
           </div>
 
@@ -249,7 +275,7 @@ export default function CalculatorPage() {
           <div className="flex justify-end mb-2 px-1">
             <button
               onClick={deleteLast}
-              className="flex items-center gap-1.5 text-xs text-muted/40 hover:text-muted transition-colors px-2 py-1 rounded-lg hover:bg-ink/5"
+              className="flex items-center gap-1.5 text-xs text-muted hover:text-ink transition-colors px-2 py-1 rounded-lg hover:bg-ink/5"
               title="Backspace"
             >
               <Delete size={13} /> del
@@ -276,8 +302,37 @@ export default function CalculatorPage() {
             ))}
           </div>
 
+          {/* History */}
+          {history.length > 0 && (
+            <div className="mt-5 border border-line bg-surface p-3">
+              <div className="flex items-center justify-between mb-2 text-[10px] text-muted">
+                <span>Riwayat</span>
+                <button onClick={() => setHistory([])} className="hover:text-maroon transition-colors">
+                  hapus
+                </button>
+              </div>
+              <ul className="space-y-1 text-xs">
+                {history.map((h, i) => (
+                  <li key={i}>
+                    <button
+                      onClick={() => {
+                        clearAll();
+                        setDisplay(h.split(" = ").pop() ?? "0");
+                        setJustEvaluated(true);
+                      }}
+                      className="w-full text-right text-muted hover:text-ink transition-colors truncate"
+                      title="Pakai hasil ini"
+                    >
+                      {h}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
           {/* Keyboard hint */}
-          <p className="text-center text-muted/30 text-xs mt-5 font-mono">
+          <p className="text-center text-muted text-xs mt-5">
             keyboard supported · Esc to clear
           </p>
         </div>

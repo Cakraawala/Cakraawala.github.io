@@ -78,16 +78,16 @@ export default function TemperaturePage() {
         <div className="space-y-3">
           {unitConfig.map(({ key, label, symbol, color }) => (
             <div key={key} className="bg-surface border border-line rounded-2xl p-5">
-              <label className="text-xs text-muted font-mono mb-2 block">{label}</label>
+              <label className="text-xs text-muted mb-2 block">{label}</label>
               <div className="flex items-center gap-3">
                 <input
                   type="number"
                   value={values[key]}
                   onChange={(e) => handleChange(key, e.target.value)}
                   placeholder="0"
-                  className="flex-1 bg-bg border border-line rounded-xl px-4 py-3 text-soft text-2xl font-mono focus:outline-none focus:border-ink transition-colors placeholder:text-muted/30"
+                  className="flex-1 bg-bg border border-line rounded-xl px-4 py-3 text-soft text-2xl focus:outline-none focus:border-ink transition-colors placeholder:text-muted/70"
                 />
-                <span className={`text-2xl font-mono font-bold ${color} w-12 text-right`}>
+                <span className={`text-2xl font-bold ${color} w-12 text-right`}>
                   {symbol}
                 </span>
               </div>
@@ -97,13 +97,13 @@ export default function TemperaturePage() {
 
         {/* Presets */}
         <div>
-          <p className="text-xs text-muted font-mono mb-3">Preset umum</p>
+          <p className="text-xs text-muted mb-3">Preset umum</p>
           <div className="flex flex-wrap gap-2">
             {presets.map((p) => (
               <button
                 key={p.label}
                 onClick={() => applyPreset(p.celsius)}
-                className="px-3 py-1.5 rounded-xl bg-surface border border-line text-muted text-xs font-mono hover:text-soft hover:border-ink/40 transition-all"
+                className="px-3 py-1.5 rounded-xl bg-surface border border-line text-muted text-xs hover:text-soft hover:border-ink/40 transition-all"
               >
                 {p.label}
                 <span className="ml-1.5 text-primary opacity-70">{p.celsius}°C</span>
@@ -114,10 +114,10 @@ export default function TemperaturePage() {
 
         {/* Formula reference */}
         <div className="bg-surface border border-line rounded-2xl p-5 space-y-2">
-          <p className="text-xs text-muted font-mono mb-3">Rumus konversi</p>
-          <p className="text-xs text-soft font-mono">°F = (°C × 9/5) + 32</p>
-          <p className="text-xs text-soft font-mono">K  = °C + 273.15</p>
-          <p className="text-xs text-soft font-mono">°C = (°F − 32) × 5/9</p>
+          <p className="text-xs text-muted mb-3">Rumus konversi</p>
+          <p className="text-xs text-soft">°F = (°C × 9/5) + 32</p>
+          <p className="text-xs text-soft">K  = °C + 273.15</p>
+          <p className="text-xs text-soft">°C = (°F − 32) × 5/9</p>
         </div>
       </div>
     </ToolLayout>

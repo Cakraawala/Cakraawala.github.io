@@ -2,6 +2,7 @@
 import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { RefreshCw, Clock, Zap, Target } from "lucide-react";
 import ToolLayout from "@/components/ToolLayout";
+import { useLocalStorage } from "@/lib/useLocalStorage";
 
 // ── Word banks ────────────────────────────────────────────────────────────────
 
@@ -110,6 +111,10 @@ export default function TypingSpeedPage() {
   const [wrongWords, setWrongWords]     = useState(0);
   const [totalTyped, setTotalTyped]     = useState(0);
   const [correctChars, setCorrectChars] = useState(0);
+  const [samples, setSamples] = useState<number[]>([]); // WPM at each second
+  const [best, setBest] = useLocalStorage<Record<string, { wpm: number; accuracy: number; at: number }>>("typing-best", {});
+  const [newRecord, setNewRecord] = useState(false);
+  const bestKey = `${lang}-${duration}`;
 
   const inputRef  = useRef<HTMLInputElement>(null);
   const timerRef  = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -122,6 +127,23 @@ export default function TypingSpeedPage() {
   const wpm = elapsed > 0 ? Math.round((correctWords / elapsed) * 60) : 0;
   const rawWpm = elapsed > 0 ? Math.round(((correctWords + wrongWords) / elapsed) * 60) : 0;
   const accuracy = totalTyped > 0 ? Math.round((correctChars / totalTyped) * 100) : 100;
+
+  // One WPM sample per elapsed second (for the result chart)
+  useEffect(() => {
+    if (gameState === "running" && elapsed > 0) setSamples((s) => [...s, wpm]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- sample only when the clock ticks
+  }, [timeLeft]);
+
+  // Save best score per language + duration
+  useEffect(() => {
+    if (gameState !== "finished" || correctWords === 0) return;
+    const prev = best[bestKey];
+    if (!prev || wpm > prev.wpm || (wpm === prev.wpm && accuracy > prev.accuracy)) {
+      setBest((b) => ({ ...b, [bestKey]: { wpm, accuracy, at: Date.now() } }));
+      setNewRecord(true);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- run once when a game finishes
+  }, [gameState]);
 
   // ── Auto-scroll active word into view ─────────────────────────────────────
   useEffect(() => {
@@ -143,6 +165,8 @@ export default function TypingSpeedPage() {
     setWrongWords(0);
     setTotalTyped(0);
     setCorrectChars(0);
+    setSamples([]);
+    setNewRecord(false);
     setTimeLeft(duration);
     setGameState("idle");
   }, [lang, duration]);
@@ -276,9 +300,9 @@ export default function TypingSpeedPage() {
 
   // ── Grades ────────────────────────────────────────────────────────────────
   const grade = useMemo(() => {
-    if (wpm >= 80 && accuracy >= 97) return { label: "S", color: "text-amber-400", desc: "Luar biasa!" };
-    if (wpm >= 60 && accuracy >= 95) return { label: "A", color: "text-emerald-400", desc: "Sangat baik!" };
-    if (wpm >= 40 && accuracy >= 90) return { label: "B", color: "text-blue-400", desc: "Baik!" };
+    if (wpm >= 80 && accuracy >= 97) return { label: "S", color: "text-amber-400", desc: "Cepat sekali" };
+    if (wpm >= 60 && accuracy >= 95) return { label: "A", color: "text-emerald-400", desc: "Di atas rata-rata" };
+    if (wpm >= 40 && accuracy >= 90) return { label: "B", color: "text-blue-400", desc: "Sudah lancar" };
     if (wpm >= 25 && accuracy >= 80) return { label: "C", color: "text-violet-400", desc: "Lumayan" };
     return { label: "D", color: "text-muted", desc: "Perlu latihan" };
   }, [wpm, accuracy]);
@@ -308,7 +332,7 @@ export default function TypingSpeedPage() {
                     onClick={() => setLang(l.key)}
                     className={`px-3 py-1.5 rounded-xl text-xs font-mono border transition-all ${
                       lang === l.key
-                        ? "bg-primary/10 border-primary/40 text-primary"
+                        ? "bg-ink border-ink text-bg"
                         : "bg-surface border-line text-muted hover:text-soft hover:border-ink/40"
                     }`}
                   >
@@ -331,7 +355,7 @@ export default function TypingSpeedPage() {
                     onClick={() => setDuration(d)}
                     className={`px-3 py-1.5 rounded-xl text-xs font-mono border transition-all ${
                       duration === d
-                        ? "bg-primary/10 border-primary/40 text-primary"
+                        ? "bg-ink border-ink text-bg"
                         : "bg-surface border-line text-muted hover:text-soft hover:border-ink/40"
                     }`}
                   >
@@ -409,7 +433,7 @@ export default function TypingSpeedPage() {
                         ? "text-emerald-400/50"
                         : wd.status === "done-wrong"
                         ? "text-red-400/50 line-through decoration-red-400/40"
-                        : "text-muted/30"
+                        : "text-muted"
                     }`}
                   >
                     {wd.status === "active"
@@ -421,7 +445,7 @@ export default function TypingSpeedPage() {
                                 ? "text-soft"
                                 : ch.status === "wrong"
                                 ? "text-red-400 bg-red-400/10 rounded"
-                                : "text-muted/40"
+                                : "text-muted"
                             } ${ci === curCharIdx && ci >= (input?.length ?? 0) ? "after:content-['|'] after:text-primary after:animate-pulse after:ml-0.5" : ""}`}
                           >
                             {ch.char}
@@ -447,7 +471,7 @@ export default function TypingSpeedPage() {
                 autoCorrect="off"
                 autoCapitalize="off"
                 spellCheck={false}
-                className="w-full bg-bg border border-line rounded-xl px-4 py-3 text-soft text-base font-mono focus:outline-none focus:border-ink transition-colors placeholder:text-muted/30 disabled:opacity-40 disabled:cursor-not-allowed"
+                className="w-full bg-bg border border-line rounded-xl px-4 py-3 text-soft text-base font-mono focus:outline-none focus:border-ink transition-colors placeholder:text-muted/70 disabled:opacity-40 disabled:cursor-not-allowed"
               />
             </div>
 
@@ -480,7 +504,36 @@ export default function TypingSpeedPage() {
               <p className="text-xs text-muted font-mono">Nilai</p>
               <p className={`text-7xl font-mono font-bold ${grade.color}`}>{grade.label}</p>
               <p className="text-sm text-muted font-mono">{grade.desc}</p>
+              {newRecord ? (
+                <p className="inline-block mt-2 px-2 py-0.5 border border-maroon text-maroon font-mono text-xs">Rekor baru ({lang.toUpperCase()} · {duration}s)</p>
+              ) : best[bestKey] ? (
+                <p className="text-xs text-muted font-mono">Rekor kamu: {best[bestKey].wpm} WPM · {best[bestKey].accuracy}%</p>
+              ) : null}
             </div>
+
+            {/* WPM over time */}
+            {samples.length > 2 && (() => {
+              const max = Math.max(...samples, 10);
+              const W = 600, H = 120;
+              const pts = samples.map((v, i) => `${(i / (samples.length - 1)) * W},${H - (v / max) * (H - 10)}`).join(" ");
+              const avg = samples.reduce((a, b) => a + b, 0) / samples.length;
+              return (
+                <div className="bg-surface border border-line rounded-2xl p-5">
+                  <div className="flex justify-between text-xs font-mono text-muted mb-2">
+                    <span>WPM per detik</span>
+                    <span>puncak {Math.max(...samples)} · min {Math.min(...samples.slice(Math.min(3, samples.length - 1)))}</span>
+                  </div>
+                  <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-28" preserveAspectRatio="none" role="img" aria-label="Grafik WPM per detik">
+                    <line x1="0" x2={W} y1={H - (avg / max) * (H - 10)} y2={H - (avg / max) * (H - 10)} stroke="#D6D5CE" strokeDasharray="4 4" />
+                    <polyline points={pts} fill="none" stroke="#8B1E1E" strokeWidth="2" vectorEffect="non-scaling-stroke" />
+                  </svg>
+                  <div className="flex justify-between text-[10px] font-mono text-muted">
+                    <span>0s</span>
+                    <span>{samples.length}s</span>
+                  </div>
+                </div>
+              );
+            })()}
 
             {/* Stats grid */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -512,7 +565,7 @@ export default function TypingSpeedPage() {
                 { label: "Kamu",               wpm,    color: "bg-primary" },
               ].map((item) => (
                 <div key={item.label}>
-                  <div className="flex justify-between text-[11px] font-mono text-muted/60 mb-1">
+                  <div className="flex justify-between text-[11px] font-mono text-muted mb-1">
                     <span>{item.label}</span>
                     <span>{item.wpm} WPM</span>
                   </div>
@@ -562,7 +615,7 @@ function StatCard({
         <span className="text-[10px] font-mono">{label}</span>
       </div>
       <p className={`text-2xl font-mono font-bold ${color}`}>{value}</p>
-      <p className="text-[10px] font-mono text-muted/50">{sub}</p>
+      <p className="text-[10px] font-mono text-muted">{sub}</p>
     </div>
   );
 }

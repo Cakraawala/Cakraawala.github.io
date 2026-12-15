@@ -1,8 +1,9 @@
 "use client";
 
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
 import ToolLayout from "@/components/ToolLayout";
 import { RefreshCw, Copy, Check, Download } from "lucide-react";
+import { downloadText, toCSV } from "@/lib/format";
 
 const rand = <T,>(arr: T[]): T => arr[Math.floor(Math.random() * arr.length)];
 const randInt = (min: number, max: number) => Math.floor(Math.random() * (max - min + 1)) + min;
@@ -12,8 +13,28 @@ const FIRST_NAMES_F = ["Sari", "Dewi", "Ayu", "Rina", "Nita", "Fitri", "Indah", 
 const LAST_NAMES = ["Santoso", "Wijaya", "Kusuma", "Setiawan", "Pratama", "Hartono", "Gunawan", "Saputra", "Hidayat", "Nugroho", "Purnama", "Andriani", "Susanto", "Rahayu", "Wibowo", "Firmansyah", "Kurniawan", "Maulana", "Permana", "Ramadan"];
 const DOMAINS = ["gmail.com", "yahoo.com", "hotmail.com", "outlook.com", "proton.me", "icloud.com"];
 const COMPANIES = ["PT Maju Jaya", "CV Berkah Abadi", "PT Nusantara Digital", "PT Sinar Mas", "CV Harapan Bangsa", "PT Teknologi Nusantara", "PT Karya Mandiri", "CV Sukses Bersama"];
-const CITIES = ["Jakarta", "Surabaya", "Bandung", "Medan", "Semarang", "Makassar", "Palembang", "Tangerang", "Depok", "Bekasi", "Yogyakarta", "Solo", "Malang", "Bogor", "Balikpapan"];
-const PROVINCES = ["Jawa Barat", "Jawa Tengah", "Jawa Timur", "DKI Jakarta", "Banten", "Sumatera Utara", "Sulawesi Selatan", "Kalimantan Timur", "DIY Yogyakarta", "Bali"];
+/** City -> province + real kab/kota code (first 4 digits of NIK). */
+const REGIONS = [
+  { city: "Jakarta Pusat", prov: "DKI Jakarta", code: "3171" },
+  { city: "Jakarta Selatan", prov: "DKI Jakarta", code: "3174" },
+  { city: "Surabaya", prov: "Jawa Timur", code: "3578" },
+  { city: "Malang", prov: "Jawa Timur", code: "3573" },
+  { city: "Bandung", prov: "Jawa Barat", code: "3273" },
+  { city: "Bogor", prov: "Jawa Barat", code: "3271" },
+  { city: "Depok", prov: "Jawa Barat", code: "3276" },
+  { city: "Bekasi", prov: "Jawa Barat", code: "3275" },
+  { city: "Semarang", prov: "Jawa Tengah", code: "3374" },
+  { city: "Surakarta", prov: "Jawa Tengah", code: "3372" },
+  { city: "Yogyakarta", prov: "DI Yogyakarta", code: "3471" },
+  { city: "Tangerang", prov: "Banten", code: "3671" },
+  { city: "Medan", prov: "Sumatera Utara", code: "1275" },
+  { city: "Palembang", prov: "Sumatera Selatan", code: "1671" },
+  { city: "Makassar", prov: "Sulawesi Selatan", code: "7371" },
+  { city: "Balikpapan", prov: "Kalimantan Timur", code: "6471" },
+  { city: "Denpasar", prov: "Bali", code: "5171" },
+];
+/** Common operator prefixes (Telkomsel, Indosat, XL, Tri, Smartfren). */
+const PHONE_PREFIX = ["0811", "0812", "0813", "0821", "0822", "0852", "0853", "0856", "0857", "0858", "0817", "0818", "0819", "0859", "0877", "0878", "0895", "0896", "0897", "0898", "0881", "0882", "0887", "0888"];
 const STREETS = ["Jl. Merdeka", "Jl. Sudirman", "Jl. Gatot Subroto", "Jl. Ahmad Yani", "Jl. Diponegoro", "Jl. Pahlawan", "Jl. Kebon Jeruk", "Jl. Raya Bogor", "Jl. Pemuda", "Jl. Veteran"];
 const JOBS = ["Software Engineer", "Data Analyst", "Desainer Grafis", "Manajer Pemasaran", "Akuntan", "Dokter Umum", "Guru", "Pengacara", "Arsitek", "Jurnalis", "HRD Manager", "Product Manager"];
 
@@ -25,15 +46,19 @@ function generateOne(type: DataType): Record<string, string> {
   const lastName = rand(LAST_NAMES);
   const fullName = `${firstName} ${lastName}`;
   const email = `${firstName.toLowerCase()}.${lastName.toLowerCase()}${randInt(1, 99)}@${rand(DOMAINS)}`;
-  const phone = `08${rand(["1", "2", "5", "7", "8", "9"])}${randInt(10000000, 99999999)}`;
-  const city = rand(CITIES);
-  const prov = rand(PROVINCES);
+  const phone = `${rand(PHONE_PREFIX)}${String(randInt(0, 99999999)).padStart(randInt(6, 8), "0").slice(-randInt(6, 8))}`;
+  const region = rand(REGIONS);
+  const city = region.city;
+  const prov = region.prov;
   const street = `${rand(STREETS)} No.${randInt(1, 200)}, ${city}, ${prov}`;
+  const birth = new Date(randInt(1970, 2005), randInt(0, 11), randInt(1, 28));
+  const pad = (n: number) => String(n).padStart(2, "0");
+  const birthStr = `${birth.getFullYear()}-${pad(birth.getMonth() + 1)}-${pad(birth.getDate())}`;
   const job = rand(JOBS);
   const company = rand(COMPANIES);
 
-  // NIK: 16 digit
-  const nik = `${randInt(10, 99)}${randInt(10, 99)}${randInt(10, 99)}${String(randInt(100101, 311299))}${String(randInt(1000, 9999))}`;
+  // NIK (16 digit): kode kab/kota (4) + kecamatan (2) + tgl lahir DDMMYY (perempuan: DD + 40) + nomor urut (4)
+  const nik = `${region.code}${pad(randInt(1, 20))}${pad(birth.getDate() + (isMale ? 0 : 40))}${pad(birth.getMonth() + 1)}${String(birth.getFullYear()).slice(-2)}${String(randInt(1, 9999)).padStart(4, "0")}`;
 
   switch (type) {
     case "nama": return { Nama: fullName };
@@ -42,10 +67,10 @@ function generateOne(type: DataType): Record<string, string> {
     case "alamat": return { Nama: fullName, Alamat: street };
     case "pekerjaan": return { Nama: fullName, Pekerjaan: job };
     case "perusahaan": return { Nama: fullName, Perusahaan: company };
-    case "nik": return { Nama: fullName, NIK: nik };
+    case "nik": return { Nama: fullName, NIK: nik, "Tgl Lahir": birthStr, Gender: isMale ? "L" : "P", Kota: city };
     case "lengkap":
     default:
-      return { Nama: fullName, Email: email, Telepon: phone, NIK: nik, Pekerjaan: job, Perusahaan: company, Kota: city, Alamat: street };
+      return { Nama: fullName, Gender: isMale ? "L" : "P", "Tgl Lahir": birthStr, Email: email, Telepon: phone, NIK: nik, Pekerjaan: job, Perusahaan: company, Kota: city, Provinsi: prov, Alamat: street };
   }
 }
 
@@ -63,7 +88,9 @@ const DATA_TYPES: { value: DataType; label: string }[] = [
 export default function FakeDataGeneratorPage() {
   const [type, setType] = useState<DataType>("lengkap");
   const [count, setCount] = useState("5");
-  const [data, setData] = useState<Record<string, string>[]>(() => Array.from({ length: 5 }, () => generateOne("lengkap")));
+  const [data, setData] = useState<Record<string, string>[]>([]);
+  // client only: avoids shipping one fixed "random" dataset in the static HTML
+  useEffect(() => setData(Array.from({ length: 5 }, () => generateOne("lengkap"))), []);
   const [copiedIdx, setCopiedIdx] = useState<number | null>(null);
   const [copiedAll, setCopiedAll] = useState(false);
 
@@ -80,22 +107,26 @@ export default function FakeDataGeneratorPage() {
 
   const copyAll = () => {
     const keys = Object.keys(data[0] || {});
-    const csv = [keys.join(","), ...data.map((row) => keys.map((k) => `"${row[k] || ""}"`).join(","))].join("\n");
-    navigator.clipboard.writeText(csv);
+    navigator.clipboard.writeText(toCSV([keys, ...data.map((row) => keys.map((k) => row[k] ?? ""))]));
     setCopiedAll(true);
     setTimeout(() => setCopiedAll(false), 1500);
   };
 
-  const downloadCSV = () => {
+  const exportAs = (fmt: "csv" | "json" | "sql") => {
     const keys = Object.keys(data[0] || {});
-    const csv = [keys.join(","), ...data.map((row) => keys.map((k) => `"${row[k] || ""}"`).join(","))].join("\n");
-    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `fake-data-${Date.now()}.csv`;
-    a.click();
-    URL.revokeObjectURL(url);
+    const col = (k: string) => k.toLowerCase().replace(/\s+/g, "_");
+    const stamp = Date.now();
+    if (fmt === "csv") downloadText(`fake-data-${stamp}.csv`, toCSV([keys, ...data.map((r) => keys.map((k) => r[k] ?? ""))]), "text/csv");
+    if (fmt === "json")
+      downloadText(`fake-data-${stamp}.json`, JSON.stringify(data.map((r) => Object.fromEntries(keys.map((k) => [col(k), r[k]]))), null, 2), "application/json");
+    if (fmt === "sql") {
+      const esc = (v: string) => `'${v.replace(/'/g, "''")}'`;
+      const sql =
+        `INSERT INTO users (${keys.map(col).join(", ")}) VALUES\n` +
+        data.map((r) => `  (${keys.map((k) => esc(r[k] ?? "")).join(", ")})`).join(",\n") +
+        ";\n";
+      downloadText(`fake-data-${stamp}.sql`, sql, "application/sql");
+    }
   };
 
   const keys = data.length > 0 ? Object.keys(data[0]) : [];
@@ -154,13 +185,16 @@ export default function FakeDataGeneratorPage() {
                   {copiedAll ? <Check size={13} /> : <Copy size={13} />}
                   Salin CSV
                 </button>
-                <button
-                  onClick={downloadCSV}
-                  className="flex items-center gap-1.5 text-xs text-muted hover:text-soft transition-colors"
-                >
-                  <Download size={13} />
-                  Download CSV
-                </button>
+                {(["csv", "json", "sql"] as const).map((f) => (
+                  <button
+                    key={f}
+                    onClick={() => exportAs(f)}
+                    className="flex items-center gap-1.5 text-xs text-muted hover:text-soft transition-colors uppercase font-mono"
+                  >
+                    <Download size={13} />
+                    {f}
+                  </button>
+                ))}
               </div>
             </div>
 
@@ -203,7 +237,7 @@ export default function FakeDataGeneratorPage() {
         )}
 
         <p className="text-xs text-muted text-center">
-          Data yang di-generate bersifat fiktif dan hanya untuk keperluan testing / prototyping.
+          Data fiktif untuk testing. NIK mengikuti format resmi (kode wilayah + tanggal lahir, perempuan +40) tapi nomornya acak; jangan dipakai untuk apa pun selain testing.
         </p>
       </div>
     </ToolLayout>

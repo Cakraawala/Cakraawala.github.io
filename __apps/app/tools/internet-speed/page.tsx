@@ -2,6 +2,7 @@
 import { useState, useRef, useCallback } from "react";
 import { Wifi, RefreshCw, Activity, ArrowDown, ArrowUp } from "lucide-react";
 import ToolLayout from "@/components/ToolLayout";
+import { useLocalStorage } from "@/lib/useLocalStorage";
 
 type Phase = "idle" | "latency" | "download" | "upload" | "done";
 
@@ -59,8 +60,28 @@ function qualityLabel(dl: number | null): string {
   return "Sangat Lambat";
 }
 
+interface HistoryEntry {
+  at: number;
+  download: number;
+  upload: number;
+  latency: number;
+}
+
+/** What a connection can handle: needs download, upload and latency. */
+const USE_CASES = [
+  { label: "Browsing & chat", dl: 1, ul: 0.5, ping: 300 },
+  { label: "Video call (Zoom/Meet)", dl: 3, ul: 3, ping: 150 },
+  { label: "Streaming HD", dl: 5, ul: 0, ping: 500 },
+  { label: "Streaming 4K", dl: 25, ul: 0, ping: 500 },
+  { label: "Game online", dl: 5, ul: 1, ping: 60 },
+  { label: "Live streaming 1080p", dl: 5, ul: 6, ping: 150 },
+  { label: "Upload file besar / kerja remote", dl: 20, ul: 10, ping: 200 },
+];
+
 export default function InternetSpeedPage() {
   const [phase, setPhase] = useState<Phase>("idle");
+  const [history, setHistory] = useLocalStorage<HistoryEntry[]>("speed-history", []);
+  const [error, setError] = useState("");
   const [results, setResults] = useState<Results>({ latency: null, jitter: null, download: null, upload: null });
   const [progress, setProgress] = useState(0);
   const [currentSpeed, setCurrentSpeed] = useState<number | null>(null);
@@ -129,6 +150,7 @@ export default function InternetSpeedPage() {
     setResults({ latency: null, jitter: null, download: null, upload: null });
     setCurrentSpeed(null);
     setProgress(0);
+    setError("");
 
     try {
       // Latency
@@ -153,9 +175,11 @@ export default function InternetSpeedPage() {
       setCurrentSpeed(null);
 
       setPhase("done");
+      setHistory((h) => [{ at: Date.now(), download: dl, upload: ul, latency: avg }, ...h].slice(0, 10));
     } catch (e: unknown) {
       if ((e as Error)?.name !== "AbortError") {
         console.error("Speed test error:", e);
+        setError("Tes gagal. Cek koneksi, atau ad-blocker/VPN mungkin memblokir speed.cloudflare.com.");
         setPhase("idle");
       }
     }
@@ -196,15 +220,15 @@ export default function InternetSpeedPage() {
           <div className="min-h-[60px] flex flex-col items-center justify-center">
             {isRunning && currentSpeed !== null ? (
               <>
-                <span className="text-4xl font-mono font-bold text-primary">
+                <span className="text-4xl font-bold text-primary">
                   {formatSpeed(currentSpeed)}
                 </span>
-                <span className="text-xs text-muted font-mono mt-1">
+                <span className="text-xs text-muted mt-1">
                   {phaseLabels[phase]}
                 </span>
               </>
             ) : (
-              <span className="text-sm text-muted font-mono">
+              <span className="text-sm text-muted">
                 {phase === "done" ? qualityLabel(results.download) : isRunning ? phaseLabels[phase] : "Siap untuk diuji"}
               </span>
             )}
@@ -241,13 +265,13 @@ export default function InternetSpeedPage() {
         <div className="grid grid-cols-2 gap-3">
           {/* Latency */}
           <div className="bg-surface border border-line rounded-2xl p-5 space-y-1">
-            <p className="text-xs text-muted font-mono">Latency (Ping)</p>
-            <p className={`text-3xl font-mono font-bold ${latencyColor(results.latency)}`}>
+            <p className="text-xs text-muted">Latency (Ping)</p>
+            <p className={`text-3xl font-bold ${latencyColor(results.latency)}`}>
               {results.latency !== null ? `${results.latency}` : "-"}
               {results.latency !== null && <span className="text-sm ml-1">ms</span>}
             </p>
             {results.jitter !== null && (
-              <p className="text-[11px] text-muted font-mono">jitter {results.jitter} ms</p>
+              <p className="text-[11px] text-muted">jitter {results.jitter} ms</p>
             )}
           </div>
 
@@ -255,9 +279,9 @@ export default function InternetSpeedPage() {
           <div className="bg-surface border border-line rounded-2xl p-5 space-y-1">
             <div className="flex items-center gap-1.5">
               <ArrowDown size={12} className="text-blue-400" />
-              <p className="text-xs text-muted font-mono">Download</p>
+              <p className="text-xs text-muted">Download</p>
             </div>
-            <p className={`text-3xl font-mono font-bold ${speedColor(results.download, "dl")}`}>
+            <p className={`text-3xl font-bold ${speedColor(results.download, "dl")}`}>
               {results.download !== null ? `${results.download.toFixed(1)}` : "-"}
               {results.download !== null && <span className="text-sm ml-1">Mbps</span>}
             </p>
@@ -267,36 +291,77 @@ export default function InternetSpeedPage() {
           <div className="col-span-2 bg-surface border border-line rounded-2xl p-5 space-y-1">
             <div className="flex items-center gap-1.5">
               <ArrowUp size={12} className="text-emerald-400" />
-              <p className="text-xs text-muted font-mono">Upload</p>
+              <p className="text-xs text-muted">Upload</p>
             </div>
-            <p className={`text-3xl font-mono font-bold ${speedColor(results.upload, "ul")}`}>
+            <p className={`text-3xl font-bold ${speedColor(results.upload, "ul")}`}>
               {results.upload !== null ? `${results.upload.toFixed(1)}` : "-"}
               {results.upload !== null && <span className="text-sm ml-1">Mbps</span>}
             </p>
           </div>
         </div>
 
-        {/* Speed quality reference */}
+        {error && <p className="border border-maroon text-maroon text-sm p-3">{error}</p>}
+
+        {/* What this connection can handle */}
         <div className="bg-surface border border-line rounded-2xl p-5">
-          <p className="text-xs text-muted font-mono mb-3">Referensi kecepatan download</p>
-          <div className="grid grid-cols-2 gap-2">
-            {[
-              { label: "Browsing",   min: "1 Mbps",  color: "text-muted" },
-              { label: "SD Video",   min: "3 Mbps",  color: "text-amber-400" },
-              { label: "HD Video",   min: "10 Mbps", color: "text-blue-400" },
-              { label: "4K Video",   min: "25 Mbps", color: "text-violet-400" },
-              { label: "Gaming",     min: "15 Mbps", color: "text-emerald-400" },
-              { label: "Video Call", min: "5 Mbps",  color: "text-pink-400" },
-            ].map((item) => (
-              <div key={item.label} className="flex justify-between text-xs font-mono">
-                <span className="text-muted/60">{item.label}</span>
-                <span className={item.color}>{item.min}</span>
-              </div>
-            ))}
+          <p className="text-xs text-muted mb-3">
+            {phase === "done" ? "Koneksi ini cukup untuk:" : "Kebutuhan minimum (download / upload / ping)"}
+          </p>
+          <div className="space-y-1.5">
+            {USE_CASES.map((u) => {
+              const done = phase === "done" && results.download !== null && results.upload !== null && results.latency !== null;
+              const ok = done && results.download! >= u.dl && results.upload! >= u.ul && results.latency! <= u.ping;
+              return (
+                <div key={u.label} className="flex items-center justify-between gap-3 text-xs">
+                  <span className={done ? (ok ? "text-soft" : "text-muted line-through") : "text-muted"}>
+                    {done ? (ok ? "✓ " : "✗ ") : ""}
+                    {u.label}
+                  </span>
+                  <span className="text-muted/70 whitespace-nowrap">
+                    {u.dl} / {u.ul || "-"} Mbps · &lt;{u.ping}ms
+                  </span>
+                </div>
+              );
+            })}
           </div>
         </div>
 
-        <p className="text-center text-muted/30 text-xs font-mono">
+        {/* History */}
+        {history.length > 0 && (
+          <div className="bg-surface border border-line rounded-2xl overflow-hidden">
+            <div className="flex items-center justify-between px-5 py-3 border-b border-line">
+              <p className="text-xs text-muted">Riwayat tes (tersimpan di browser ini)</p>
+              <button onClick={() => setHistory([])} className="text-[11px] text-muted hover:text-maroon">hapus</button>
+            </div>
+            <table className="w-full text-xs tabular-nums">
+              <thead>
+                <tr className="text-muted">
+                  <th className="px-5 py-2 text-left font-normal">Waktu</th>
+                  <th className="px-3 py-2 text-right font-normal">↓ Mbps</th>
+                  <th className="px-3 py-2 text-right font-normal">↑ Mbps</th>
+                  <th className="px-5 py-2 text-right font-normal">Ping</th>
+                </tr>
+              </thead>
+              <tbody>
+                {history.map((h) => (
+                  <tr key={h.at} className="border-t border-line/60">
+                    <td className="px-5 py-1.5">{new Date(h.at).toLocaleString("id-ID", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" })}</td>
+                    <td className="px-3 py-1.5 text-right">{h.download.toFixed(1)}</td>
+                    <td className="px-3 py-1.5 text-right">{h.upload.toFixed(1)}</td>
+                    <td className="px-5 py-1.5 text-right">{Math.round(h.latency)} ms</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            {history.length > 1 && (
+              <p className="px-5 py-2 border-t border-line text-[11px] text-muted">
+                Rata-rata download {(history.reduce((a, h) => a + h.download, 0) / history.length).toFixed(1)} Mbps dari {history.length} tes.
+              </p>
+            )}
+          </div>
+        )}
+
+        <p className="text-center text-muted text-xs">
           Menggunakan Cloudflare Speed Test · Hasil dapat bervariasi
         </p>
       </div>
