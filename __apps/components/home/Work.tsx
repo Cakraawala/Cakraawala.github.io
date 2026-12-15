@@ -19,8 +19,8 @@ export default function Work() {
   const cols = "md:grid-cols-[4.5rem_minmax(0,1.4fr)_minmax(0,1.3fr)_4.5rem_2rem]";
 
   return (
-    <section id="work" aria-label="Selected projects" className="border-b border-ink">
-      <SectionHead num="02" title="Selected Projects" meta="Index directory / click to expand" />
+    <section id="work" aria-label="Selected tools" className="border-b border-ink">
+      <SectionHead num="02" title="Selected Tools" meta={`${PROJECTS.length} of ${READY_TOOLS.length} tools / click to expand`} />
 
       <div className={`hidden md:grid ${cols} gap-4 section-pad py-3 border-b border-ink font-mono text-[11px] uppercase text-muted`} aria-hidden="true">
         <span>No.</span>

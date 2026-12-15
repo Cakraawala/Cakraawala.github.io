@@ -100,7 +100,7 @@ export const STACK: StackModule[] = [
   },
 ];
 
-/* ── 02 Work ───────────────────────────────────────────────────────────── */
+/* ── 02 Selected tools (real client projects come later) ───────────────────────────────────────────────────────────── */
 
 export interface Project {
   name: string;
@@ -115,79 +115,92 @@ const REPO = "https://github.com/Cakraawala/Cakraawala.github.io";
 
 export const PROJECTS: Project[] = [
   {
-    name: "Tools Hub",
-    category: "Web App / Next.js · React",
+    name: "Di Balik Layar Judol",
+    category: "Edu / Simulation · Probability",
     year: 2026,
-    desc: "Kumpulan tool dan minigame yang berjalan 100% di browser: converter, generator, dev tools, kalkulator keuangan.",
-    arch: [
-      "Registry terpusat - filter kategori, tag & search",
-      "Static export, tanpa backend",
-      "Web Crypto API untuk hash, UUID & password",
-    ],
+    desc: "Main slot simulasi, lalu buka panel bandar yang mengatur tiap spin. Semua setting bisa diubah dan diuji ke 1.000 pemain.",
+    arch: ["Engine dengan alasan per spin + RNG ber-seed (sesi bisa di-replay)", "Monte Carlo 1.000 pemain, dijalankan bertahap agar UI tetap responsif", "Gambler's ruin & simulasi Martingale untuk membongkar mitos"],
     links: [
-      { label: "Live", href: "/tools/" },
-      { label: "GitHub", href: REPO },
+      { label: "Buka tool", href: "/tools/judol-exposed/" },
+      { label: "Lihat kode", href: `${REPO}/tree/master/__apps/app/tools/judol-exposed` },
     ],
   },
   {
     name: "Undercover",
     category: "Party Game / React · JSON Dataset",
     year: 2026,
-    desc: "Game deduksi sosial pass-and-play: Civilian, Undercover, dan Mr. White dengan 500 pasangan kata.",
-    arch: [
-      "State machine: setup - card pick - playing",
-      "Validasi kuota peran (maks. setengah pemain)",
-      "sessionStorage agar kata tidak berulang",
+    desc: "Game tebak penyusup untuk 3-10 orang dengan 782 pasangan kata dalam 19 kategori.",
+    arch: ["Cek menang otomatis + tebakan Mr. White", "Kategori dataset dirapikan jadi 19 grup", "Papan skor & timer diskusi tersimpan di browser"],
+    links: [
+      { label: "Buka tool", href: "/tools/undercover/" },
+      { label: "Lihat kode", href: `${REPO}/tree/master/__apps/app/tools/undercover` },
     ],
-    links: [{ label: "Live", href: "/tools/undercover/" }],
   },
   {
-    name: "Truth or Dare",
-    category: "Party Game / Bilingual Dataset",
+    name: "Kalkulator Gaji Bersih",
+    category: "Finance / Tax Logic",
     year: 2026,
-    desc: "300 kartu Truth & Dare dalam Bahasa Indonesia dan Inggris, dengan filter level dan riwayat kartu.",
-    arch: [
-      "Dataset JSON statis, di-fetch client-side",
-      "Pool tanpa pengulangan sampai kartu habis",
-      "Filter mode & level secara live",
+    desc: "Gaji bersih setelah PPh 21 (tarif progresif UU HPP) dan BPJS, dengan rincian pajak setahun.",
+    arch: ["Bruto termasuk premi JKK, JKM, BPJS Kesehatan bagian kantor", "Biaya jabatan, iuran pensiun, PTKP sesuai status", "Rumus terpisah di lib/ dan diuji otomatis"],
+    links: [
+      { label: "Buka tool", href: "/tools/gaji-bersih/" },
+      { label: "Lihat kode", href: `${REPO}/tree/master/__apps/app/tools/gaji-bersih` },
     ],
-    links: [{ label: "Live", href: "/tools/truth-or-dare/" }],
   },
   {
-    name: "Di Balik Layar Judol",
-    category: "Edu / Simulation · Probability",
+    name: "CSV Analyzer",
+    category: "Data / Parsing · Statistics",
     year: 2026,
-    desc: "Main slot simulasi, lalu buka panel bandar yang mengatur tiap spin. Semua setting bisa diubah dan diuji ke 1.000 pemain.",
-    arch: [
-      "Engine dengan alasan per spin + RNG ber-seed (sesi bisa di-replay)",
-      "Monte Carlo 1.000 pemain, dijalankan bertahap agar UI tetap responsif",
-      "Gambler's ruin & simulasi Martingale untuk membongkar mitos",
+    desc: "Buka file CSV di browser, lihat statistik tiap kolom, urutkan, kelompokkan, dan ekspor.",
+    arch: ["Parser RFC 4180 sendiri + deteksi pemisah otomatis", "Deteksi tipe kolom, histogram, group by ala pivot", "Format angka Indonesia (1.234,5) dipahami"],
+    links: [
+      { label: "Buka tool", href: "/tools/csv-analyzer/" },
+      { label: "Lihat kode", href: `${REPO}/tree/master/__apps/app/tools/csv-analyzer` },
     ],
-    links: [{ label: "Live", href: "/tools/judol-exposed/" }],
+  },
+  {
+    name: "WhatsApp Link & Template",
+    category: "Integration / WhatsApp Business API",
+    year: 2026,
+    desc: "Link wa.me dengan pesan otomatis, dan perancang template WhatsApp Business lengkap dengan preview.",
+    arch: ["Validasi batas karakter & variabel template", "Output JSON siap kirim ke Cloud API", "Normalisasi nomor 08xx ke 628xx"],
+    links: [
+      { label: "Buka tool", href: "/tools/whatsapp-link/" },
+      { label: "Lihat kode", href: `${REPO}/tree/master/__apps/app/tools/whatsapp-link` },
+    ],
+  },
+  {
+    name: "Split Bill",
+    category: "Finance / Everyday",
+    year: 2026,
+    desc: "Bagi tagihan per item atau rata, dengan PPN, service, diskon, dan ongkir yang dibagi proporsional.",
+    arch: ["Centang siapa ikut makan apa", "PPN dihitung dari subtotal + service", "Kirim hasil langsung ke WhatsApp"],
+    links: [
+      { label: "Buka tool", href: "/tools/split-bill/" },
+      { label: "Lihat kode", href: `${REPO}/tree/master/__apps/app/tools/split-bill` },
+    ],
+  },
+  {
+    name: "Kalkulator Cicilan",
+    category: "Finance / Loan Math",
+    year: 2026,
+    desc: "Simulasi cicilan anuitas atau flat, bandingkan dua penawaran, dan lihat bunga efektif sebenarnya.",
+    arch: ["Bunga flat dikonversi ke efektif (bisection)", "Simulasi pelunasan dipercepat", "Ekspor jadwal angsuran ke CSV"],
+    links: [
+      { label: "Buka tool", href: "/tools/loan-calculator/" },
+      { label: "Lihat kode", href: `${REPO}/tree/master/__apps/app/tools/loan-calculator` },
+    ],
   },
   {
     name: "Typing Speed Test",
     category: "Skill Game / Real-time Input",
     year: 2026,
-    desc: "Tes kecepatan mengetik dengan WPM, akurasi, dan grade - Bahasa Indonesia, Inggris, atau campur.",
-    arch: [
-      "Status per karakter, highlight live",
-      "Daftar kata di-top-up otomatis, tidak pernah habis",
-      "Countdown, timer, dan grade S-D",
+    desc: "Tes WPM dan akurasi bahasa Indonesia atau Inggris, dengan rekor dan grafik per detik.",
+    arch: ["Status per karakter, highlight live", "Rekor per bahasa & durasi", "Hasil bisa dibagikan sebagai gambar"],
+    links: [
+      { label: "Buka tool", href: "/tools/typing-speed/" },
+      { label: "Lihat kode", href: `${REPO}/tree/master/__apps/app/tools/typing-speed` },
     ],
-    links: [{ label: "Live", href: "/tools/typing-speed/" }],
-  },
-  {
-    name: "Internet Speed Test",
-    category: "Utility / Network",
-    year: 2026,
-    desc: "Ukur latency, jitter, download, dan upload langsung dari browser lewat edge Cloudflare.",
-    arch: [
-      "Trimmed mean untuk latency & jitter",
-      "Payload bertahap 100KB - 10MB",
-      "AbortController untuk membatalkan tes",
-    ],
-    links: [{ label: "Live", href: "/tools/internet-speed/" }],
   },
 ];
 
