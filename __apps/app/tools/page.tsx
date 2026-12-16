@@ -116,7 +116,7 @@ export default function ToolsPage() {
         ) : (
           [
             ...(now !== null && filter === "all" && !q && READY_TOOLS.some((t) => isNewTool(t, now))
-              ? [{ key: "new" as const, label: "Baru ditambahkan", desc: "Tool dan game terbaru", items: READY_TOOLS.filter((t) => isNewTool(t, now)) }]
+              ? [{ key: "new" as const, label: "Baru ditambahkan", desc: "Tool dan game terbaru", items: READY_TOOLS.filter((t) => isNewTool(t, now)).sort((a, b) => b.addedAt!.localeCompare(a.addedAt!)) }]
               : []),
             ...sections,
           ].map((g) => (
