@@ -36,6 +36,8 @@ import {
   Sheet,
   Images,
   FileStack,
+  Store,
+  Megaphone,
   type LucideIcon,
 } from "lucide-react";
 
@@ -367,6 +369,28 @@ export const TOOLS: ToolItem[] = [
       status: "ready",
       category: "tool",
       tags: ["converter", "utility"],
+    },
+    {
+      label: "Kalkulator Jualan",
+      desc: "Harga jual dari modal plus potongan marketplace, diskon bertingkat, markup vs margin, titik impas, untung rugi, dan ROI.",
+      icon: Store,
+      href: "/tools/kalkulator-jualan",
+      group: "finance",
+      addedAt: "2026-12-16",
+      status: "ready",
+      category: "tool",
+      tags: ["finance", "math"],
+    },
+    {
+      label: "Kalkulator Iklan Meta",
+      desc: "Baca CPM, CTR, CPC, CPA, dan ROAS, hitung budget untuk target penjualan, dan cek batas ROAS supaya tidak rugi.",
+      icon: Megaphone,
+      href: "/tools/kalkulator-iklan",
+      group: "finance",
+      addedAt: "2026-12-16",
+      status: "ready",
+      category: "tool",
+      tags: ["finance", "math"],
     },
     // ── Minigames (ready) ──────────────────────────────────────────────────
 

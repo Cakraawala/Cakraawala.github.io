@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { annuityPayment, computeLoan, effectiveRate } from "@/lib/loan";
 import { computeSalary, DEFAULT_INPUT, pasal17 } from "@/lib/pph21";
+import { breakEven, compareMarkupMargin, discountPct, marginFromMarkup, markupFromMargin, num, profitAt, profitLoss, roi, roundUp, sellingPrice, stackedDiscount } from "@/lib/jualan";
+import { adMetrics, breakEvenRoas, budgetPlan, maxCpa, profitAfterAds, scaleTable } from "@/lib/ads";
 import { computeBill, DEFAULT as BILL_DEFAULT, type BillState } from "@/lib/splitBill";
 
 describe("loan", () => {
@@ -110,5 +112,126 @@ describe("split bill", () => {
     const r = computeBill({ ...BILL_DEFAULT, mode: "items", delivery: "30000", tax: "0", service: "0", tip: "0", discount: "" });
     const extra = r.perPerson.map((p) => p.total - p.base);
     extra.forEach((e) => expect(e).toBeCloseTo(10_000, 6));
+  });
+});
+
+describe("jualan (UMKM)", () => {
+  it("parses Indonesian number input", () => {
+    expect(num("1.500.000")).toBe(1_500_000);
+    expect(num("2,5")).toBe(2.5);
+    expect(num("Rp 25.000")).toBe(25_000);
+    expect(num("")).toBe(0);
+    expect(num("abc")).toBe(0);
+  });
+
+  it("markup and margin convert both ways", () => {
+    expect(marginFromMarkup(25)).toBeCloseTo(20, 10);
+    expect(markupFromMargin(20)).toBeCloseTo(25, 10);
+    expect(markupFromMargin(100)).toBe(Infinity);
+    const c = compareMarkupMargin(80_000, 100_000);
+    expect(c.markup).toBeCloseTo(25, 10);
+    expect(c.margin).toBeCloseTo(20, 10);
+  });
+
+  it("selling price for a target margin after marketplace fees", () => {
+    // modal 50rb, margin 20%, potongan 10% + 1.000 -> (51.000) / 0,7 = 72.857
+    const r = sellingPrice({ cost: 50_000, target: 20, basis: "margin", feePct: 10, feeFixed: 1_000, step: 0 });
+    if ("error" in r) throw new Error();
+    expect(r.price).toBeCloseTo(72_857.14, 1);
+    expect(r.margin).toBeCloseTo(20, 6);
+    // rounding up only adds profit
+    const up = sellingPrice({ cost: 50_000, target: 20, basis: "margin", feePct: 10, feeFixed: 1_000, step: 500 });
+    if ("error" in up) throw new Error();
+    expect(up.price).toBe(73_000);
+    expect(up.profit).toBeGreaterThan(r.profit);
+  });
+
+  it("selling price for a markup without fees is cost x (1 + markup)", () => {
+    const r = sellingPrice({ cost: 40_000, target: 50, basis: "markup", feePct: 0, feeFixed: 0, step: 0 });
+    if ("error" in r) throw new Error();
+    expect(r.price).toBe(60_000);
+    expect(r.profit).toBe(20_000);
+    expect("error" in sellingPrice({ cost: 1, target: 60, basis: "margin", feePct: 40, feeFixed: 0, step: 0 })).toBe(true);
+  });
+
+  it("stacked discounts multiply, they don't add", () => {
+    const d = stackedDiscount(100_000, [50, 20]);
+    expect(d.final).toBe(40_000);
+    expect(d.totalPct).toBeCloseTo(60, 10);
+    expect(d.steps.map((s) => s.after)).toEqual([50_000, 40_000]);
+    expect(discountPct(150_000, 99_000)).toBeCloseTo(34, 10);
+    expect(roundUp(72_857, 1000)).toBe(73_000);
+  });
+
+  it("break-even point", () => {
+    // sewa+gaji 6 jt, jual 25rb, modal 15rb -> 600 porsi
+    const b = breakEven(6_000_000, 25_000, 15_000);
+    if ("error" in b) throw new Error();
+    expect(b.units).toBe(600);
+    expect(b.revenue).toBe(15_000_000);
+    expect(profitAt(600, 6_000_000, 25_000, 15_000)).toBe(0);
+    expect(profitAt(800, 6_000_000, 25_000, 15_000)).toBe(2_000_000);
+    expect("error" in breakEven(1, 10, 10)).toBe(true);
+  });
+
+  it("profit and loss with PPh final 0,5%", () => {
+    const p = profitLoss(20_000_000, 12_000_000, 3_000_000, 0.5);
+    expect(p.gross).toBe(8_000_000);
+    expect(p.tax).toBe(100_000);
+    expect(p.net).toBe(4_900_000);
+    expect(p.netMargin).toBeCloseTo(24.5, 10);
+  });
+
+  it("ROI and annualised return", () => {
+    const r = roi(10_000_000, 12_100_000, 24);
+    if ("error" in r) throw new Error();
+    expect(r.pct).toBeCloseTo(21, 10);
+    expect(r.annual).toBeCloseTo(10, 6); // 1.21 over 2 years = 10%/yr
+    expect("error" in roi(0, 5, 1)).toBe(true);
+  });
+});
+
+describe("iklan Meta", () => {
+  it("computes Ads Manager metrics", () => {
+    const m = adMetrics({ spend: 1_000_000, impressions: 50_000, reach: 20_000, clicks: 1_000, results: 20, revenue: 4_000_000 });
+    expect(m.cpm).toBe(20_000);
+    expect(m.cpc).toBe(1_000);
+    expect(m.ctr).toBe(2);
+    expect(m.cpa).toBe(50_000);
+    expect(m.cvr).toBe(2);
+    expect(m.roas).toBe(4);
+    expect(m.aov).toBe(200_000);
+    expect(m.frequency).toBe(2.5);
+    expect(adMetrics({ spend: 0, impressions: 0, reach: 0, clicks: 0, results: 0, revenue: 0 }).cpc).toBeNaN();
+  });
+
+  it("break-even ROAS and max CPA from margin", () => {
+    expect(breakEvenRoas(40)).toBe(2.5);
+    expect(breakEvenRoas(0)).toBe(Infinity);
+    expect(maxCpa(150_000, 40)).toBe(60_000);
+    expect(profitAfterAds(1_000_000, 40, 300_000)).toBe(100_000);
+  });
+
+  it("plans the budget for a sales target", () => {
+    // 100 sales, CVR 2% -> 5.000 clicks, CTR 1% -> 500.000 impressions, CPM 20rb -> 10 jt
+    const p = budgetPlan({ targetSales: 100, price: 250_000, cvr: 2, ctr: 1, cpm: 20_000, days: 30, taxPct: 11, marginPct: 50 });
+    if ("error" in p) throw new Error();
+    expect(p.clicks).toBe(5_000);
+    expect(p.impressions).toBe(500_000);
+    expect(p.spend).toBeCloseTo(10_000_000, 6);
+    expect(p.total).toBeCloseTo(11_100_000, 6);
+    expect(p.cpc).toBeCloseTo(2_000, 6);
+    expect(p.cpa).toBeCloseTo(111_000, 6);
+    expect(p.roas).toBeCloseTo(25_000_000 / 11_100_000, 9);
+    expect(p.profit).toBeCloseTo(12_500_000 - 11_100_000, 6);
+    expect("error" in budgetPlan({ targetSales: 1, price: 1, cvr: 0, ctr: 1, cpm: 1, days: 1, taxPct: 0, marginPct: 1 })).toBe(true);
+  });
+
+  it("scaling raises CPA by the given % per doubling", () => {
+    const t = scaleTable(1_000_000, 50_000, 200_000, 50, 20, [1, 2, 4]);
+    expect(t[0].sales).toBeCloseTo(20, 9);
+    expect(t[1].cpa).toBeCloseTo(60_000, 6);
+    expect(t[2].cpa).toBeCloseTo(72_000, 6);
+    expect(t[2].roas).toBeLessThan(t[0].roas);
   });
 });
