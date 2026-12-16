@@ -34,6 +34,7 @@ import {
   MessageCircle,
   UserSearch,
   Sheet,
+  Images,
   type LucideIcon,
 } from "lucide-react";
 
@@ -43,12 +44,13 @@ export type Status = "ready" | "soon";
 export const ALL_TAGS = ["converter", "generator", "formatter", "decoder", "encoder", "crypto", "text", "math", "network", "utility", "team", "fun", "game", "finance"] as const;
 export type Tag = typeof ALL_TAGS[number];
 
-export type Group = "everyday" | "finance" | "convert" | "dev" | "games" | "edu";
+export type Group = "everyday" | "files" | "finance" | "convert" | "dev" | "games" | "edu";
 
 /** Display order + labels of the hub sections. */
 export const GROUPS: { key: Group; label: string; desc: string }[] = [
   { key: "everyday", label: "Sehari-hari", desc: "Hitung, acak, cek koneksi" },
-  { key: "finance", label: "Keuangan", desc: "Cicilan dan patungan" },
+  { key: "files", label: "Gambar & dokumen", desc: "Kompres, potong, gabung. File tidak di-upload" },
+  { key: "finance", label: "Keuangan", desc: "Cicilan, gaji, jualan, dan patungan" },
   { key: "games", label: "Game", desc: "Main bareng teman atau sendiri" },
   { key: "edu", label: "Edukasi anti-judi", desc: "Bongkar cara kerja judi online" },
   { key: "convert", label: "Konverter", desc: "Satuan, waktu, warna, ukuran file" },
@@ -342,6 +344,17 @@ export const TOOLS: ToolItem[] = [
       status: "ready",
       category: "tool",
       tags: ["utility", "math", "formatter"],
+    },
+    {
+      label: "Alat Gambar",
+      desc: "Kompres, ubah format, potong, hapus EXIF, Base64, SVG ke PNG, dan favicon. Foto tidak di-upload.",
+      icon: Images,
+      href: "/tools/alat-gambar",
+      group: "files",
+      addedAt: "2026-12-16",
+      status: "ready",
+      category: "tool",
+      tags: ["converter", "utility"],
     },
     // ── Minigames (ready) ──────────────────────────────────────────────────
 
