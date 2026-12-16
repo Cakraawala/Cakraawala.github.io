@@ -37,3 +37,7 @@ next-env.d.ts
 
 # Office lock files
 ~$*
+
+# Local only: notes, idea spreadsheet, helper scripts, unused old assets
+/brain/
+/files/

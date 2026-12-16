@@ -116,7 +116,6 @@ No backend, no database, no tracking.
 │   ├── public/             images, icons, share images, JSON datasets, service worker
 │   ├── scripts/            gen-assets.py (share images + app icons)
 │   └── tests/              Vitest suites
-├── brain/                  internal documentation (one file per tool)
 ├── docs/screenshots/       images used in this README
 └── .github/workflows/      deploy to GitHub Pages
 ```
