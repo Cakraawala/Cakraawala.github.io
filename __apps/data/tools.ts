@@ -35,6 +35,7 @@ import {
   UserSearch,
   Sheet,
   Images,
+  FileStack,
   type LucideIcon,
 } from "lucide-react";
 
@@ -49,7 +50,7 @@ export type Group = "everyday" | "files" | "finance" | "convert" | "dev" | "game
 /** Display order + labels of the hub sections. */
 export const GROUPS: { key: Group; label: string; desc: string }[] = [
   { key: "everyday", label: "Sehari-hari", desc: "Hitung, acak, cek koneksi" },
-  { key: "files", label: "Gambar & dokumen", desc: "Kompres, potong, gabung. File tidak di-upload" },
+  { key: "files", label: "Gambar & dokumen", desc: "Kompres, potong, gabung. File tidak diunggah" },
   { key: "finance", label: "Keuangan", desc: "Cicilan, gaji, jualan, dan patungan" },
   { key: "games", label: "Game", desc: "Main bareng teman atau sendiri" },
   { key: "edu", label: "Edukasi anti-judi", desc: "Bongkar cara kerja judi online" },
@@ -347,9 +348,20 @@ export const TOOLS: ToolItem[] = [
     },
     {
       label: "Alat Gambar",
-      desc: "Kompres, ubah format, potong, hapus EXIF, Base64, SVG ke PNG, dan favicon. Foto tidak di-upload.",
+      desc: "Kompres, ubah format, potong, hapus EXIF, Base64, SVG ke PNG, dan favicon. Foto tidak diunggah.",
       icon: Images,
       href: "/tools/alat-gambar",
+      group: "files",
+      addedAt: "2026-12-16",
+      status: "ready",
+      category: "tool",
+      tags: ["converter", "utility"],
+    },
+    {
+      label: "Alat PDF",
+      desc: "Foto ke PDF, gabung, pisah atau ambil halaman, dan PDF ke gambar. Dokumen tidak diunggah.",
+      icon: FileStack,
+      href: "/tools/alat-pdf",
       group: "files",
       addedAt: "2026-12-16",
       status: "ready",

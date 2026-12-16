@@ -16,6 +16,7 @@ import {
   withSvgSize,
 } from "@/lib/image";
 import { fmtBytes } from "@/lib/format";
+import { chunkPages, formatRanges, invertPages, layoutImage, MM, parseRanges, pdfName } from "@/lib/pdf";
 
 // ── A tiny JPEG with an EXIF block (big-endian TIFF): Make, Orientation, GPS ──
 function u16(n: number) {
@@ -178,5 +179,66 @@ describe("image: quality search and ICO", () => {
     expect(ico[22]).toBe(0); // 256 is written as 0
     expect(dv.getUint32(6 + 12, true)).toBe(38);
     expect(Array.from(ico.subarray(38))).toEqual([1, 2, 3, 4, 5]);
+  });
+});
+
+describe("pdf: page ranges", () => {
+  it("parses lists, ranges and open ends", () => {
+    expect(parseRanges("1-3, 5, 8-", 10).pages).toEqual([0, 1, 2, 4, 7, 8, 9]);
+    expect(parseRanges("-2", 5).pages).toEqual([0, 1]);
+    expect(parseRanges("", 3).pages).toEqual([0, 1, 2]);
+    expect(parseRanges("semua", 2).pages).toEqual([0, 1]);
+  });
+
+  it("keeps written order, drops duplicates, supports descending", () => {
+    expect(parseRanges("3, 1, 3", 5).pages).toEqual([2, 0]);
+    expect(parseRanges("5-3", 5).pages).toEqual([4, 3, 2]);
+  });
+
+  it("understands ganjil / genap", () => {
+    expect(parseRanges("ganjil", 5).pages).toEqual([0, 2, 4]);
+    expect(parseRanges("genap", 5).pages).toEqual([1, 3]);
+  });
+
+  it("reports pages out of range and junk", () => {
+    expect(parseRanges("2-12", 10).error).toMatch(/12 tidak ada/);
+    expect(parseRanges("0", 10).error).toBeTruthy();
+    expect(parseRanges("abc", 10).error).toMatch(/bukan nomor/);
+  });
+
+  it("formats a selection back to text", () => {
+    expect(formatRanges([9, 0, 1, 2, 4, 7, 8])).toBe("1-3, 5, 8-10");
+    expect(formatRanges([])).toBe("");
+  });
+
+  it("chunks and inverts", () => {
+    expect(chunkPages(7, 3)).toEqual([[0, 1, 2], [3, 4, 5], [6]]);
+    expect(chunkPages(2, 0)).toEqual([[0], [1]]);
+    expect(invertPages([0, 2], 4)).toEqual([1, 3]);
+  });
+
+  it("names output files", () => {
+    expect(pdfName("Lamaran.PDF", "-hal-1-3")).toBe("Lamaran-hal-1-3.pdf");
+  });
+});
+
+describe("pdf: image layout", () => {
+  it("fits a portrait photo on A4 with margins, centred", () => {
+    const l = layoutImage(3000, 4000, "a4", "auto", 10);
+    expect(l.pageW).toBeCloseTo(595.28, 1);
+    expect(l.pageH).toBeCloseTo(841.89, 1);
+    expect(l.w / l.h).toBeCloseTo(0.75, 5);
+    expect(l.w).toBeLessThanOrEqual(l.pageW - 20 * MM + 1e-6);
+    expect(l.x).toBeCloseTo((l.pageW - l.w) / 2, 6);
+  });
+
+  it("turns the page for landscape images in auto mode", () => {
+    const l = layoutImage(4000, 3000, "a4", "auto", 0);
+    expect(l.pageW).toBeGreaterThan(l.pageH);
+    expect(layoutImage(4000, 3000, "a4", "portrait", 0).pageW).toBeLessThan(layoutImage(4000, 3000, "a4", "portrait", 0).pageH);
+  });
+
+  it("fit paper uses the image size at 96 dpi", () => {
+    expect(layoutImage(800, 600, "fit", "auto", 0)).toEqual({ pageW: 600, pageH: 450, x: 0, y: 0, w: 600, h: 450 });
   });
 });
