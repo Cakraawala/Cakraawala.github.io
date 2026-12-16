@@ -418,24 +418,26 @@ export const TOOLS: ToolItem[] = [
       tags: ["game", "math", "finance"],
     },
 
-    // ── Soon (all at bottom) ──────────────────────────────────────────────
+    // ── Games (were "soon", ready since 2026-12-16) ─────────────────────────
     {
       label: "Memory Card Game",
-      desc: "Cari pasangan kartu secepat mungkin.",
+      desc: "Buka dua kartu, cari pasangannya. Empat level, rekor langkah dan waktu tersimpan.",
       icon: Brain,
       href: "/tools/memory-card",
       group: "games",
-      status: "soon",
+      addedAt: "2026-12-16",
+      status: "ready",
       category: "minigame",
       tags: ["game"],
     },
     {
       label: "Mini Puzzle",
-      desc: "Geser potongan gambar sampai tersusun.",
+      desc: "Puzzle geser 3x3 sampai 5x5 pakai angka atau foto sendiri. Selalu bisa diselesaikan.",
       icon: Grid3X3,
       href: "/tools/mini-puzzle",
       group: "games",
-      status: "soon",
+      addedAt: "2026-12-16",
+      status: "ready",
       category: "minigame",
       tags: ["game"],
     },

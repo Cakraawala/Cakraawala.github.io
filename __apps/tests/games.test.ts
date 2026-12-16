@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
+import { closeOpen, flip, isWon, makeDeck, stars, fmtTime } from "@/lib/memory";
+import { isSolvable, isSolved, shuffled, slide, slideDir, solved } from "@/lib/slidePuzzle";
 import { DEFAULT_BEHAVIOUR, DEFAULT_CONFIG, deposit, newPlayer, ruinReachProbability, simulatePlayer, spin, withdrawBlock } from "@/lib/gambling";
-import { seeded } from "@/lib/random";
 import { distributeTeams, type Person } from "@/lib/teams";
 import { evaluateWin, groupOf } from "@/lib/undercover";
 
@@ -84,5 +85,83 @@ describe("undercover rules", () => {
   it("maps known categories", () => {
     expect(groupOf("Minuman/Makanan")).toBe("Makanan & Minuman");
     expect(groupOf("Kuliner Nusantara")).toBe("Kuliner Nusantara");
+  });
+});
+
+import { seeded } from "@/lib/random";
+
+describe("memory card", () => {
+  it("deals every face exactly twice", () => {
+    const s = makeDeck(8, 18, seeded(1));
+    expect(s.cards).toHaveLength(16);
+    const counts = new Map<number, number>();
+    s.cards.forEach((c) => counts.set(c.face, (counts.get(c.face) ?? 0) + 1));
+    expect([...counts.values()].every((n) => n === 2)).toBe(true);
+    expect(counts.size).toBe(8);
+  });
+
+  it("matches pairs, counts moves, closes mismatches", () => {
+    const s0 = { cards: [0, 1, 0, 1].map((face, id) => ({ id, face })), open: [], matched: [], moves: 0 };
+    let s = flip(s0, 0);
+    expect(flip(s, 0)).toBe(s); // same card again: ignored
+    s = flip(s, 1); // mismatch
+    expect(s.open).toEqual([0, 1]);
+    expect(s.moves).toBe(1);
+    s = flip(s, 2); // third flip closes the pair first
+    expect(s.open).toEqual([2]);
+    s = flip(s, 0); // match
+    expect(s.matched).toEqual([2, 0]);
+    expect(closeOpen(s)).toEqual(s);
+    s = flip(flip(s, 1), 3);
+    expect(isWon(s)).toBe(true);
+    expect(s.moves).toBe(3);
+  });
+
+  it("rates moves with stars and formats time", () => {
+    expect(stars(8, 8)).toBe(3);
+    expect(stars(12, 8)).toBe(3);
+    expect(stars(17, 8)).toBe(2);
+    expect(stars(30, 8)).toBe(1);
+    expect(fmtTime(75)).toBe("1:15");
+  });
+});
+
+describe("sliding puzzle", () => {
+  it("knows solvable boards", () => {
+    expect(isSolvable(solved(3), 3)).toBe(true);
+    expect(isSolvable(solved(4), 4)).toBe(true);
+    // swapping 14 and 15 is the famous unsolvable 15-puzzle
+    expect(isSolvable([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 14, 0], 4)).toBe(false);
+    expect(isSolvable([1, 2, 3, 4, 5, 6, 8, 7, 0], 3)).toBe(false);
+  });
+
+  it("shuffles into solvable, unsolved boards", () => {
+    const rand = seeded(7);
+    for (const n of [3, 4, 5]) {
+      for (let k = 0; k < 50; k++) {
+        const t = shuffled(n, rand);
+        expect(isSolvable(t, n)).toBe(true);
+        expect(isSolved(t)).toBe(false);
+        expect([...t].sort((a, b) => a - b)).toEqual([...solved(n)].sort((a, b) => a - b));
+      }
+    }
+  });
+
+  it("slides single tiles and whole rows", () => {
+    const t = solved(3); // gap at 8
+    expect(slide(t, 3, 7)).toEqual({ tiles: [1, 2, 3, 4, 5, 6, 7, 0, 8], moved: 1 });
+    expect(slide(t, 3, 6)).toEqual({ tiles: [1, 2, 3, 4, 5, 6, 0, 7, 8], moved: 2 });
+    expect(slide(t, 3, 2)).toEqual({ tiles: [1, 2, 0, 4, 5, 3, 7, 8, 6], moved: 2 });
+    expect(slide(t, 3, 0)).toBeNull();
+    expect(slideDir(t, 3, "left")).toBeNull();
+    expect(slideDir(t, 3, "right")!.tiles).toEqual([1, 2, 3, 4, 5, 6, 7, 0, 8]);
+  });
+
+  it("a random walk back from solved stays solvable", () => {
+    let t = solved(4);
+    const rand = seeded(3);
+    const dirs = ["up", "down", "left", "right"] as const;
+    for (let k = 0; k < 200; k++) t = slideDir(t, 4, dirs[Math.floor(rand() * 4)])?.tiles ?? t;
+    expect(isSolvable(t, 4)).toBe(true);
   });
 });
