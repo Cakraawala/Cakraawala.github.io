@@ -189,9 +189,14 @@ export default function TypingSpeedPage() {
     }, 1000);
   };
 
+  // The input only mounts once the countdown ends, so focus it after that render
+  // (focusing inside startGame ran while the ref was still null).
+  useEffect(() => {
+    if (gameState === "running") inputRef.current?.focus();
+  }, [gameState]);
+
   const startGame = () => {
     setGameState("running");
-    inputRef.current?.focus();
     timerRef.current = setInterval(() => {
       setTimeLeft((t) => {
         if (t <= 1) {
