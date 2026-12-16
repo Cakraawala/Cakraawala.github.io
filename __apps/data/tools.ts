@@ -329,7 +329,7 @@ export const TOOLS: ToolItem[] = [
     },
     {
       label: "Siapa Mata-mata",
-      desc: "Satu orang tidak tahu lokasinya. Tanya jawab sampai mata-mata ketahuan.",
+      desc: "70 lokasi. Satu orang tidak tahu lokasinya, tanya jawab sampai mata-mata ketahuan.",
       icon: UserSearch,
       href: "/tools/siapa-mata-mata",
       group: "games",
@@ -443,7 +443,7 @@ export const TOOLS: ToolItem[] = [
     },
     {
       label: "Would You Rather",
-      desc: "90 dilema dalam 5 kategori. Tiap orang vote, lalu lihat siapa pilih apa.",
+      desc: "325 dilema dalam 11 kategori. Tiap orang vote, lalu lihat siapa pilih apa.",
       icon: ArrowLeftRight,
       href: "/tools/would-you-rather",
       group: "games",
@@ -454,7 +454,7 @@ export const TOOLS: ToolItem[] = [
     },
     {
       label: "Random Question",
-      desc: "120 pertanyaan buat kenalan, deep talk, sampai nostalgia.",
+      desc: "420 pertanyaan dalam 14 kategori, dari kenalan sampai deep talk.",
       icon: HelpCircle,
       href: "/tools/random-question",
       group: "games",

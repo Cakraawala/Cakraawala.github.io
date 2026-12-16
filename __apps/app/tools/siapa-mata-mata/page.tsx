@@ -1,14 +1,25 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import ToolLayout from "@/components/ToolLayout";
 import ShareResultButton from "@/components/ShareResultButton";
-import { Eye, EyeOff, Minus, Plus, RotateCcw, Shuffle, Timer, UserSearch, MapPin, Trophy } from "lucide-react";
+import { BookOpen, Eye, EyeOff, Minus, Plus, RotateCcw, Shuffle, Timer, UserSearch, MapPin, Trophy } from "lucide-react";
+import InfoModal from "@/components/InfoModal";
+import Tutorial from "./_parts/Tutorial";
 import { LOCATIONS } from "@/data/games/spy-locations";
 import { shuffle } from "@/lib/random";
 import { useLocalStorage } from "@/lib/useLocalStorage";
 
 type Phase = "setup" | "reveal" | "play" | "result";
+type Location = (typeof LOCATIONS)[number];
+
+/** Locations shown per round. The full list is long, so each round picks a subset that always includes the real one. */
+const ROUND_SIZE = 30;
+
+function roundPool(loc: Location): Location[] {
+  const others = shuffle(LOCATIONS.filter((l) => l.id !== loc.id)).slice(0, ROUND_SIZE - 1);
+  return [loc, ...others].sort((a, b) => a.name.localeCompare(b.name, "id"));
+}
 
 interface Player {
   name: string;
@@ -27,7 +38,10 @@ export default function SiapaMataMataPage() {
   const [minutes, setMinutes] = useState(8);
   const [phase, setPhase] = useState<Phase>("setup");
   const [players, setPlayers] = useState<Player[]>([]);
-  const [location, setLocation] = useState<(typeof LOCATIONS)[number] | null>(null);
+  const [location, setLocation] = useState<Location | null>(null);
+  const [pool, setPool] = useState<Location[]>([]);
+  const [help, setHelp] = useState(false);
+  const closeHelp = useCallback(() => setHelp(false), []);
   const [revealIdx, setRevealIdx] = useState(0);
   const [showing, setShowing] = useState(false);
   const [timeLeft, setTimeLeft] = useState(0);
@@ -53,6 +67,7 @@ export default function SiapaMataMataPage() {
     let r = 0;
     const ps = filled.map((name, i) => (spyIdx.has(i) ? { name, spy: true, role: "Mata-mata" } : { name, spy: false, role: roles[r++ % roles.length] }));
     setLocation(loc);
+    setPool(roundPool(loc));
     setPlayers(ps);
     setRevealIdx(0);
     setShowing(false);
@@ -79,6 +94,11 @@ export default function SiapaMataMataPage() {
   };
 
   const spies = useMemo(() => players.filter((p) => p.spy).map((p) => p.name), [players]);
+  const helpModal = (
+    <InfoModal open={help} onClose={closeHelp} title="Cara main Siapa Mata-mata">
+      <Tutorial rounds={Math.min(ROUND_SIZE, LOCATIONS.length)} />
+    </InfoModal>
+  );
   const mmss = `${Math.floor(timeLeft / 60)}:${String(timeLeft % 60).padStart(2, "0")}`;
 
   /* ── SETUP ── */
@@ -94,7 +114,11 @@ export default function SiapaMataMataPage() {
             <p className="text-muted">
               Gantian saling tanya soal lokasi tanpa menyebut namanya. Warga mencari siapa mata-matanya, mata-mata berusaha menebak lokasi dari jawaban orang lain.
             </p>
+            <button onClick={() => setHelp(true)} className="btn-tool mt-1">
+              <BookOpen size={15} /> Cara main lengkap + contoh
+            </button>
           </div>
+          {helpModal}
 
           <div className="space-y-4 rounded-lg border border-line bg-surface p-5">
             <div className="flex items-center justify-between">
@@ -244,6 +268,9 @@ export default function SiapaMataMataPage() {
                 <p className="text-sm text-muted">Yang bertanya pertama</p>
                 <p className="text-xl font-bold">{firstAsker}</p>
               </div>
+              <button onClick={() => setHelp(true)} className="btn-tool order-last px-3 py-1.5 text-sm sm:order-none">
+                <BookOpen size={14} /> Cara main
+              </button>
               <div className={`flex items-center gap-2 text-3xl font-bold tabular-nums ${timeLeft <= 30 ? "text-maroon" : ""}`}>
                 <Timer size={24} /> {timeLeft > 0 ? mmss : "Habis"}
               </div>
@@ -286,7 +313,7 @@ export default function SiapaMataMataPage() {
               <div className="rounded-xl border border-ink bg-surface p-4">
                 <p className="mb-2 text-sm text-muted">Mata-mata memilih lokasi. Sekali tebak, langsung selesai.</p>
                 <div className="flex flex-wrap gap-2">
-                  {LOCATIONS.map((l) => (
+                  {pool.map((l) => (
                     <button
                       key={l.id}
                       onClick={() =>
@@ -306,9 +333,9 @@ export default function SiapaMataMataPage() {
             )}
 
             <div className="rounded-xl border border-line bg-surface p-4">
-              <p className="mb-2 text-sm text-muted">Daftar lokasi. Tap untuk mencoret yang menurutmu bukan (catatan pribadi).</p>
+              <p className="mb-2 text-sm text-muted">Daftar lokasi ronde ini ({pool.length} dari {LOCATIONS.length}). Tap untuk mencoret yang menurutmu bukan.</p>
               <div className="flex flex-wrap gap-1.5">
-                {LOCATIONS.map((l) => {
+                {pool.map((l) => {
                   const off = crossed.has(l.id);
                   return (
                     <button
@@ -332,6 +359,7 @@ export default function SiapaMataMataPage() {
           </>
         )}
       </div>
+      {helpModal}
     </ToolLayout>
   );
 }

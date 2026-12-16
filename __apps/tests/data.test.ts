@@ -49,7 +49,30 @@ describe("datasets", () => {
     expect(new Set(QUESTIONS.map((x) => x.id)).size).toBe(QUESTIONS.length);
   });
 
-  it("spy locations have at least 7 roles each", () => {
-    for (const l of LOCATIONS) expect(l.roles.length).toBeGreaterThanOrEqual(7);
+  const norm = (t: string) => t.toLowerCase().replace(/[^a-z0-9]/g, "");
+  const perCategory = (xs: readonly { category: string }[]) =>
+    Object.values(xs.reduce<Record<string, number>>((m, x) => ({ ...m, [x.category]: (m[x.category] ?? 0) + 1 }), {}));
+
+  it("card games: no duplicate text, every category has at least 20 cards", () => {
+    expect(new Set(QUESTIONS.map((x) => norm(x.q))).size).toBe(QUESTIONS.length);
+    expect(new Set(WYR.map((x) => norm(x.a + "|" + x.b))).size).toBe(WYR.length);
+    for (const n of [...perCategory(QUESTIONS), ...perCategory(WYR)]) expect(n).toBeGreaterThanOrEqual(20);
+  });
+
+  it("counts in tool descriptions match the datasets", () => {
+    const desc = (slug: string) => TOOLS.find((t) => t.href === `/tools/${slug}`)!.desc;
+    const cats = (xs: readonly { category: string }[]) => new Set(xs.map((x) => x.category)).size;
+    expect(desc("random-question")).toContain(`${QUESTIONS.length} pertanyaan dalam ${cats(QUESTIONS)} kategori`);
+    expect(desc("would-you-rather")).toContain(`${WYR.length} dilema dalam ${cats(WYR)} kategori`);
+    expect(desc("siapa-mata-mata")).toContain(`${LOCATIONS.length} lokasi`);
+  });
+
+  it("spy locations: unique ids and names, at least 7 distinct roles each", () => {
+    expect(new Set(LOCATIONS.map((l) => l.id)).size).toBe(LOCATIONS.length);
+    expect(new Set(LOCATIONS.map((l) => norm(l.name))).size).toBe(LOCATIONS.length);
+    for (const l of LOCATIONS) {
+      expect(l.roles.length).toBeGreaterThanOrEqual(7);
+      expect(new Set(l.roles).size).toBe(l.roles.length);
+    }
   });
 });
