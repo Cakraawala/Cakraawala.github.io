@@ -38,6 +38,7 @@ import {
   FileStack,
   Store,
   Megaphone,
+  QrCode,
   type LucideIcon,
 } from "lucide-react";
 
@@ -391,6 +392,17 @@ export const TOOLS: ToolItem[] = [
       status: "ready",
       category: "tool",
       tags: ["finance", "math"],
+    },
+    {
+      label: "QR Code & Barcode",
+      desc: "QR untuk link, WiFi, kontak, dan WhatsApp, barcode produk, plus scan QR pakai kamera.",
+      icon: QrCode,
+      href: "/tools/qr-code",
+      group: "everyday",
+      addedAt: "2026-12-16",
+      status: "ready",
+      category: "tool",
+      tags: ["generator", "utility"],
     },
     // ── Minigames (ready) ──────────────────────────────────────────────────
 

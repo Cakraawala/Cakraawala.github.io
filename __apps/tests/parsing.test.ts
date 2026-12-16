@@ -1,3 +1,4 @@
+import { checkBarcode, contrast, darkOnLight, escapeWifi, gs1Check, normalizeUrl, parseScan, vcardPayload, waPayload, wifiPayload } from "@/lib/qr";
 import { describe, expect, it } from "vitest";
 import { detectDelimiter, inferType, numStats, parseCSV, toNumber } from "@/lib/csv";
 import { grouped, parseBig } from "@/lib/baseConvert";
@@ -86,5 +87,69 @@ describe("units", () => {
   });
   it("round-trips every unit", () => {
     for (const list of Object.values(UNITS)) for (const u of list) expect(u.fromBase(u.toBase(123.456))).toBeCloseTo(123.456, 9);
+  });
+});
+
+describe("qr payloads", () => {
+  it("builds and escapes WiFi payloads", () => {
+    expect(escapeWifi('a;b,c:d"e\\f')).toBe('a\\;b\\,c\\:d\\"e\\\\f');
+    expect(wifiPayload({ ssid: "Warung;Kopi", password: "rahasia123", auth: "WPA", hidden: false })).toBe("WIFI:T:WPA;S:Warung\\;Kopi;P:rahasia123;;");
+    expect(wifiPayload({ ssid: "Tamu", password: "x", auth: "nopass", hidden: true })).toBe("WIFI:T:nopass;S:Tamu;H:true;;");
+  });
+
+  it("WiFi payload survives a round trip through the scanner parser", () => {
+    const w = { ssid: 'Kos "Melati"; Lt 2', password: "a:b;c\\d", auth: "WPA" as const, hidden: true };
+    expect(parseScan(wifiPayload(w))).toEqual({ kind: "wifi", ssid: w.ssid, password: w.password, auth: "WPA", hidden: true });
+  });
+
+  it("builds vCard with CRLF and international phone", () => {
+    const v = vcardPayload({ name: "Budi, S.Kom", phone: "0812-3456-7890", email: "budi@contoh.id", org: "", title: "", url: "" });
+    expect(v.split("\r\n")).toContain("TEL;TYPE=CELL:+6281234567890");
+    expect(v).toContain("FN:Budi\\, S.Kom");
+    expect(v).not.toContain("ORG:");
+    expect(parseScan(v)).toEqual({ kind: "vcard", name: "Budi, S.Kom", phone: "+6281234567890", email: "budi@contoh.id" });
+  });
+
+  it("builds WhatsApp links and URLs", () => {
+    expect(waPayload("0812 3456 7890", "Halo, mau pesan")).toBe("https://wa.me/6281234567890?text=Halo%2C%20mau%20pesan");
+    expect(waPayload("+62 812", "")).toBe("https://wa.me/62812");
+    expect(normalizeUrl("tokoku.com/menu")).toBe("https://tokoku.com/menu");
+    expect(normalizeUrl("mailto:a@b.c")).toBe("mailto:a@b.c");
+  });
+
+  it("recognises scanned content", () => {
+    expect(parseScan("https://wa.me/628123?text=Halo%20kak")).toMatchObject({ kind: "wa", phone: "628123", text: "Halo kak" });
+    expect(parseScan("https://cakraawala.github.io").kind).toBe("url");
+    expect(parseScan("tel:+62812").kind).toBe("tel");
+    expect(parseScan("halo dunia")).toEqual({ kind: "text", text: "halo dunia" });
+  });
+});
+
+describe("barcodes", () => {
+  it("computes GS1 check digits", () => {
+    expect(gs1Check("899999910001")).toBe(8); // 8999999100018 (sum 122)
+    expect(gs1Check("400638133393")).toBe(1); // 4006381333931 (known valid EAN)
+    expect(gs1Check("9638507")).toBe(4); // EAN-8 96385074
+  });
+
+  it("adds a missing check digit and rejects a wrong one", () => {
+    expect(checkBarcode("EAN13", "400638133393")).toEqual({ value: "4006381333931", added: true });
+    expect(checkBarcode("EAN13", "4006381333931")).toEqual({ value: "4006381333931" });
+    expect(checkBarcode("EAN13", "4006381333932")).toEqual({ error: "Digit terakhir (cek) seharusnya 1, bukan 2." });
+    expect(checkBarcode("EAN8", "96385074")).toEqual({ value: "96385074" });
+    expect("error" in checkBarcode("UPC", "12345")).toBe(true);
+    expect("error" in checkBarcode("EAN13", "12ab")).toBe(true);
+  });
+
+  it("CODE128 takes printable ASCII only", () => {
+    expect(checkBarcode("CODE128", "INV-2026/001")).toEqual({ value: "INV-2026/001" });
+    expect("error" in checkBarcode("CODE128", "café")).toBe(true);
+  });
+
+  it("checks QR colour contrast", () => {
+    expect(contrast("#000000", "#ffffff")).toBeCloseTo(21, 5);
+    expect(contrast("#777777", "#888888")).toBeLessThan(1.5);
+    expect(darkOnLight("#111111", "#ffffff")).toBe(true);
+    expect(darkOnLight("#ffffff", "#111111")).toBe(false);
   });
 });
