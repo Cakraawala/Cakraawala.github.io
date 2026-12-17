@@ -1,8 +1,9 @@
 "use client";
 import { useMemo, useState } from "react";
-import { Minimize2, Maximize2, Trash2, ChevronRight, ArrowDownAZ } from "lucide-react";
+import { Minimize2, Maximize2, Trash2, ArrowDownAZ } from "lucide-react";
 import ToolLayout from "@/components/ToolLayout";
 import CopyButton from "@/components/CopyButton";
+import JsonTree from "@/components/JsonTree";
 
 type Json = null | boolean | number | string | Json[] | { [k: string]: Json };
 type View = "code" | "tree" | "types";
@@ -58,50 +59,6 @@ function Highlighted({ code }: { code: string }) {
   }
   parts.push(code.slice(last));
   return <>{parts}</>;
-}
-
-/* ── Tree view ──────────────────────────────────────────────────────────── */
-
-function TreeNode({ k, v, depth, path }: { k: string | null; v: Json; depth: number; path: string }) {
-  const [open, setOpen] = useState(depth < 2);
-  const isObj = v !== null && typeof v === "object";
-  const entries = isObj ? (Array.isArray(v) ? v.map((x, i) => [String(i), x] as const) : Object.entries(v)) : [];
-  const label = k === null ? "root" : k;
-
-  if (!isObj) {
-    const cls = typeof v === "string" ? "text-term" : typeof v === "number" ? "text-amber-700" : typeof v === "boolean" ? "text-blue-700" : "text-muted italic";
-    return (
-      <div className="flex gap-2 py-0.5 pl-5 group" title={path}>
-        <span className="text-maroon">{label}:</span>
-        <span className={`${cls} break-all`}>{JSON.stringify(v)}</span>
-        <CopyButton text={path} className="opacity-0 group-hover:opacity-100" size={11} />
-      </div>
-    );
-  }
-  return (
-    <div>
-      <button onClick={() => setOpen((o) => !o)} className="flex items-center gap-1 py-0.5 hover:text-maroon transition-colors">
-        <ChevronRight size={13} className={`transition-transform ${open ? "rotate-90" : ""}`} />
-        <span className="text-maroon">{label}</span>
-        <span className="text-muted text-[11px]">
-          {Array.isArray(v) ? `[${entries.length}]` : `{${entries.length}}`}
-        </span>
-      </button>
-      {open && (
-        <div className="ml-2 border-l border-line pl-2">
-          {entries.map(([ck, cv]) => (
-            <TreeNode
-              key={ck}
-              k={ck}
-              v={cv}
-              depth={depth + 1}
-              path={Array.isArray(v) ? `${path}[${ck}]` : /^[A-Za-z_$][\w$]*$/.test(ck) ? `${path}.${ck}` : `${path}["${ck}"]`}
-            />
-          ))}
-        </div>
-      )}
-    </div>
-  );
 }
 
 /* ── JSON → TypeScript ──────────────────────────────────────────────────── */
@@ -291,7 +248,7 @@ export default function JsonFormatterPage() {
               {!result?.ok ? (
                 <span className="text-muted">Output akan muncul di sini...</span>
               ) : view === "tree" ? (
-                <TreeNode k={null} v={result.value} depth={0} path="$" />
+                <JsonTree value={result.value} />
               ) : (
                 <pre className={minified && view === "code" ? "whitespace-pre-wrap break-all" : "whitespace-pre"}>
                   <Highlighted code={shown} />

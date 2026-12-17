@@ -4,6 +4,8 @@ import { detectDelimiter, inferType, numStats, parseCSV, toNumber } from "@/lib/
 import { grouped, parseBig } from "@/lib/baseConvert";
 import { normalizePhone } from "@/lib/phone";
 import { UNITS } from "@/lib/units";
+import { asTimestamp, detect, flatten, formatPath, get, parsePayload } from "@/lib/webhook";
+import { WEBHOOK_SAMPLES } from "@/data/webhook-samples";
 
 describe("csv", () => {
   it("handles quotes, escaped quotes and newlines inside quotes", () => {
@@ -151,5 +153,39 @@ describe("barcodes", () => {
     expect(contrast("#777777", "#888888")).toBeLessThan(1.5);
     expect(darkOnLight("#111111", "#ffffff")).toBe(true);
     expect(darkOnLight("#ffffff", "#111111")).toBe(false);
+  });
+});
+
+describe("webhook", () => {
+  const segs = ["entry", 0, "changes", 0, "value", "messages", 0, "text", "body"];
+  it("paths in each style", () => {
+    expect(formatPath(segs, "js")).toBe("data.entry[0].changes[0].value.messages[0].text.body");
+    expect(formatPath(segs, "php")).toBe("$data['entry'][0]['changes'][0]['value']['messages'][0]['text']['body']");
+    expect(formatPath(segs, "laravel")).toBe("$request->input('entry.0.changes.0.value.messages.0.text.body')");
+    expect(formatPath(["d-e", 1], "python")).toBe('data["d-e"][1]');
+    expect(formatPath(["d-e"], "js")).toBe('data["d-e"]');
+    expect(formatPath(["a"], "jsonpath")).toBe("$.a");
+  });
+  it("parses json and form-urlencoded", () => {
+    expect(parsePayload('{"a":1}')).toEqual({ value: { a: 1 }, format: "json" });
+    expect(parsePayload("a=1&b=2&a=3")).toEqual({ value: { a: ["1", "3"], b: "2" }, format: "form" });
+    expect("error" in parsePayload("{oops")).toBe(true);
+  });
+  it("recognises every sample and finds real values", () => {
+    const names = WEBHOOK_SAMPLES.map((s) => detect(s.body as never)?.name);
+    expect(names.every(Boolean)).toBe(true);
+    const wa = WEBHOOK_SAMPLES[0].body as never;
+    const d = detect(wa)!;
+    expect(get(wa, d.fields.find((f) => f.label === "Isi pesan")!.segs)).toBe("Halo, kopi susu masih ada?");
+    const btn = WEBHOOK_SAMPLES[1].body as never;
+    expect(get(btn, detect(btn)!.fields.find((f) => f.label.startsWith("ID tombol"))!.segs)).toBe("konfirmasi_ya");
+    expect(detect({ hello: 1 })).toBeNull();
+  });
+  it("flatten and timestamps", () => {
+    expect(flatten({ a: [1, { b: null }], c: {} }).map((l) => l.segs.join("."))).toEqual(["a.0", "a.1.b", "c"]);
+    expect(asTimestamp("1765861200")?.toISOString()).toBe("2025-12-16T05:00:00.000Z");
+    expect(asTimestamp(1765861200000)).not.toBeNull();
+    expect(asTimestamp(12345)).toBeNull();
+    expect(asTimestamp("0812345678")).toBeNull();
   });
 });

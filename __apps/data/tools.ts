@@ -43,6 +43,8 @@ import {
   Diff,
   PiggyBank,
   Gift,
+  ReceiptText,
+  Webhook,
   type LucideIcon,
 } from "lucide-react";
 
@@ -62,7 +64,7 @@ export const GROUPS: { key: Group; label: string; desc: string }[] = [
   { key: "games", label: "Game", desc: "Main bareng teman atau sendiri" },
   { key: "edu", label: "Edukasi anti-judi", desc: "Bongkar cara kerja judi online" },
   { key: "convert", label: "Konverter", desc: "Satuan, waktu, warna, ukuran file" },
-  { key: "dev", label: "Developer", desc: "JSON, diff, hash, encode, token, data dummy" },
+  { key: "dev", label: "Developer", desc: "JSON, diff, webhook, hash, encode, token" },
 ];
 
 export interface ToolItem {
@@ -365,6 +367,17 @@ export const TOOLS: ToolItem[] = [
       tags: ["text", "formatter", "utility"],
     },
     {
+      label: "Webhook Inspector",
+      desc: "Tempel payload webhook WhatsApp, Meta, atau payment gateway, lalu salin path field-nya.",
+      icon: Webhook,
+      href: "/tools/webhook-inspector",
+      group: "dev",
+      addedAt: "2026-12-17",
+      status: "ready",
+      category: "tool",
+      tags: ["decoder", "formatter", "network"],
+    },
+    {
       label: "Alat Gambar",
       desc: "Kompres, ubah format, potong, hapus EXIF, Base64, SVG ke PNG, dan favicon. Foto tidak diunggah.",
       icon: Images,
@@ -429,6 +442,17 @@ export const TOOLS: ToolItem[] = [
       status: "ready",
       category: "tool",
       tags: ["finance", "math"],
+    },
+    {
+      label: "Terbilang & Kuitansi",
+      desc: "Ubah angka jadi kata, lalu buat kuitansi PDF lengkap dengan tanda meterai.",
+      icon: ReceiptText,
+      href: "/tools/terbilang",
+      group: "finance",
+      addedAt: "2026-12-17",
+      status: "ready",
+      category: "tool",
+      tags: ["finance", "text", "generator"],
     },
     {
       label: "QR Code & Barcode",
