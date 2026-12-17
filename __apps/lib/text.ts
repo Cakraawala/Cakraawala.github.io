@@ -203,7 +203,7 @@ export function tidy(s: string, op: TidyOp): string {
     case "spaces":
       return s
         .split("\n")
-        .map((l) => l.replace(/[ \t ]+/g, " ").trim())
+        .map((l) => l.replace(/[ \t\u00a0]+/g, " ").trim())
         .join("\n")
         .replace(/\n{3,}/g, "\n\n")
         .trim();
@@ -319,7 +319,7 @@ export function extractEmails(s: string): string[] {
 
 // ── Character inspector ──────────────────────────────────────────────────
 
-export const INVISIBLE_RE = /[​-‍⁠﻿­᠎‪-‮⁦-⁩]/g;
+export const INVISIBLE_RE = /[\u200b-\u200d\u2060\ufeff\u00ad\u180e\u202a-\u202e\u2066-\u2069]/g;
 
 const NAMED: Record<number, string> = {
   0x09: "Tab",

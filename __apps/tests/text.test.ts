@@ -54,8 +54,8 @@ describe("slug, lines, tidy", () => {
     expect(tidy("a   b \n\n\n\nc", "spaces")).toBe("a b\n\nc");
     expect(tidy("baris satu yang ter-\npotong di sini\n\nparagraf dua", "joinLines")).toBe("baris satu yang terpotong di sini\n\nparagraf dua");
     expect(tidy("<p>Halo &amp; <b>dunia</b></p>", "stripHtml")).toBe("Halo & dunia");
-    expect(tidy("“kutip” — ok…", "quotes")).toBe('"kutip" - ok...');
-    expect(tidy("a​b﻿", "invisible")).toBe("ab");
+    expect(tidy("“kutip” \u2014 ok…", "quotes")).toBe('"kutip" - ok...');
+    expect(tidy("a\u200bb\ufeff", "invisible")).toBe("ab");
   });
   it("reverse keeps emoji intact", () => {
     expect(reverseText("ab👍🏽")).toBe("👍🏽ba");
@@ -81,8 +81,8 @@ describe("email and characters", () => {
     expect(extractEmails("a@x.com, A@X.com; b@y.co.id")).toEqual(["a@x.com", "b@y.co.id"]);
   });
   it("finds invisible characters", () => {
-    expect(invisibleCount("a​b")).toBe(1);
-    const info = inspectChars("é​");
+    expect(invisibleCount("a\u200bb")).toBe(1);
+    const info = inspectChars("é\u200b");
     expect(info[0]).toMatchObject({ code: "U+00E9", utf8: "C3 A9", flag: "other" });
     expect(info[1].flag).toBe("invisible");
   });
