@@ -39,6 +39,8 @@ import {
   Store,
   Megaphone,
   QrCode,
+  Type,
+  Diff,
   type LucideIcon,
 } from "lucide-react";
 
@@ -58,7 +60,7 @@ export const GROUPS: { key: Group; label: string; desc: string }[] = [
   { key: "games", label: "Game", desc: "Main bareng teman atau sendiri" },
   { key: "edu", label: "Edukasi anti-judi", desc: "Bongkar cara kerja judi online" },
   { key: "convert", label: "Konverter", desc: "Satuan, waktu, warna, ukuran file" },
-  { key: "dev", label: "Developer", desc: "JSON, hash, encode, token, data dummy" },
+  { key: "dev", label: "Developer", desc: "JSON, diff, hash, encode, token, data dummy" },
 ];
 
 export interface ToolItem {
@@ -350,6 +352,17 @@ export const TOOLS: ToolItem[] = [
       tags: ["utility", "math", "formatter"],
     },
     {
+      label: "Diff Checker",
+      desc: "Bandingkan dua teks atau JSON. Baris dan kata yang berubah ditandai warna.",
+      icon: Diff,
+      href: "/tools/diff-checker",
+      group: "dev",
+      addedAt: "2026-12-17",
+      status: "ready",
+      category: "tool",
+      tags: ["text", "formatter", "utility"],
+    },
+    {
       label: "Alat Gambar",
       desc: "Kompres, ubah format, potong, hapus EXIF, Base64, SVG ke PNG, dan favicon. Foto tidak diunggah.",
       icon: Images,
@@ -403,6 +416,17 @@ export const TOOLS: ToolItem[] = [
       status: "ready",
       category: "tool",
       tags: ["generator", "utility"],
+    },
+    {
+      label: "Text Toolkit",
+      desc: "Hitung kata, ubah huruf, urutkan baris, buat slug, dan cek email dalam satu halaman.",
+      icon: Type,
+      href: "/tools/text-toolkit",
+      group: "everyday",
+      addedAt: "2026-12-17",
+      status: "ready",
+      category: "tool",
+      tags: ["text", "utility", "formatter"],
     },
     // ── Minigames (ready) ──────────────────────────────────────────────────
 
