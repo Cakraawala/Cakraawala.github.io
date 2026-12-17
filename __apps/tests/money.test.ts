@@ -4,6 +4,9 @@ import { computeSalary, DEFAULT_INPUT, pasal17 } from "@/lib/pph21";
 import { breakEven, compareMarkupMargin, discountPct, marginFromMarkup, markupFromMargin, num, profitAt, profitLoss, roi, roundUp, sellingPrice, stackedDiscount } from "@/lib/jualan";
 import { adMetrics, breakEvenRoas, budgetPlan, maxCpa, profitAfterAds, scaleTable } from "@/lib/ads";
 import { computeBill, DEFAULT as BILL_DEFAULT, type BillState } from "@/lib/splitBill";
+import { cagr, compound, dca, doublingYears, emergencyFund, inflation, monthlyForTarget, monthsToTarget, parsePrices, realReturn } from "@/lib/tabungan";
+import { averageWage, parseDate, payBy, serviceLength, thr, isoDate } from "@/lib/thr";
+import { integerWords, needsMeterai, parseNumber, terbilang } from "@/lib/terbilang";
 
 describe("loan", () => {
   it("annuity payment matches the standard formula", () => {
@@ -233,5 +236,105 @@ describe("iklan Meta", () => {
     expect(t[1].cpa).toBeCloseTo(60_000, 6);
     expect(t[2].cpa).toBeCloseTo(72_000, 6);
     expect(t[2].roas).toBeLessThan(t[0].roas);
+  });
+});
+
+describe("tabungan", () => {
+  it("compound interest, monthly compounding", () => {
+    expect(compound({ initial: 0, monthly: 1_000_000, ratePct: 0, years: 1 }).final).toBe(12_000_000);
+    expect(compound({ initial: 10_000_000, monthly: 0, ratePct: 12, years: 1 }).final).toBeCloseTo(11_268_250.3, 1);
+    const end = compound({ initial: 0, monthly: 1_000_000, ratePct: 12, years: 1 });
+    expect(end.final).toBeCloseTo(12_682_503.01, 1);
+    expect(end.interest).toBeCloseTo(682_503.01, 1);
+    expect(compound({ initial: 0, monthly: 1_000_000, ratePct: 12, years: 1, timing: "start" }).final).toBeCloseTo(12_809_328.04, 1);
+    expect(compound({ initial: 0, monthly: 100, ratePct: 5, years: 2.5 }).rows.map((r) => r.year)).toEqual([1, 2, 3]);
+  });
+  it("target and time to target", () => {
+    expect(monthlyForTarget(12_682_503.01, 0, 12, 1)).toBeCloseTo(1_000_000, 0);
+    expect(monthlyForTarget(12_000_000, 0, 0, 1)).toBe(1_000_000);
+    expect(monthlyForTarget(1_000, 5_000, 5, 1)).toBe(0);
+    expect(monthsToTarget(12_000_000, 0, 1_000_000, 0)).toBe(12);
+    expect(monthsToTarget(1e12, 0, 0, 0)).toBeNull();
+  });
+  it("emergency fund", () => {
+    expect(emergencyFund(5_000_000, 6, 10_000_000, 2_000_000)).toMatchObject({ need: 30_000_000, gap: 20_000_000, monthsToGo: 10 });
+    expect(emergencyFund(5_000_000, 6, 40_000_000, 0)).toMatchObject({ gap: 0, monthsToGo: 0, progress: 1 });
+    expect(emergencyFund(5_000_000, 6, 0, 0).monthsToGo).toBeNull();
+  });
+  it("inflation and real return", () => {
+    const i = inflation(1_000_000, 5, 10);
+    expect(i.futureCost).toBeCloseTo(1_628_894.63, 1);
+    expect(i.buyingPower).toBeCloseTo(613_913.25, 1);
+    expect(realReturn(6, 3)).toBeCloseTo(2.9126, 3);
+  });
+  it("dca vs lump sum, prices parsed in Indonesian format", () => {
+    expect(parsePrices("10.000\n5.000; 10000 Rp")).toEqual([10_000, 5_000, 10_000]);
+    const d = dca([10_000, 5_000, 10_000], 100_000);
+    expect(d).toMatchObject({ invested: 300_000, units: 40, avgPrice: 7_500, value: 400_000, profit: 100_000, lumpValue: 300_000 });
+  });
+  it("cagr and doubling", () => {
+    const c = cagr(100, 121, 2);
+    expect(c.yearly).toBeCloseTo(10, 6);
+    expect(c.total).toBeCloseTo(21, 6);
+    expect(doublingYears(8).rule72).toBe(9);
+    expect(doublingYears(8).exact).toBeCloseTo(9.006, 3);
+  });
+});
+
+describe("thr", () => {
+  const d = (s: string) => parseDate(s)!;
+  it("service length in completed months", () => {
+    expect(serviceLength(d("2026-01-15"), d("2026-12-20"))).toEqual({ months: 11, days: 5, before: false });
+    expect(serviceLength(d("2025-03-10"), d("2026-03-20")).months).toBe(12);
+    expect(serviceLength(d("2026-03-01"), d("2026-03-20")).months).toBe(0);
+    expect(serviceLength(d("2026-04-01"), d("2026-03-20")).before).toBe(true);
+    expect(parseDate("2026-02-30")).toBeNull();
+  });
+  it("prorata under 12 months, full above", () => {
+    expect(thr(6_000_000, 11).amount).toBe(5_500_000);
+    expect(thr(6_000_000, 12).amount).toBe(6_000_000);
+    expect(thr(6_000_000, 40).amount).toBe(6_000_000);
+    expect(thr(6_000_000, 0)).toMatchObject({ eligible: false, amount: 0 });
+  });
+  it("pay date and average wage", () => {
+    expect(isoDate(payBy(d("2026-03-20")))).toBe("2026-03-13");
+    expect(isoDate(payBy(d("2026-03-05")))).toBe("2026-02-26");
+    expect(averageWage([3_000_000, 0, 3_600_000])).toBe(3_300_000);
+  });
+});
+
+describe("terbilang", () => {
+  const t = (s: string, o = {}) => {
+    const r = terbilang(s, { casing: "lower", ...o });
+    return "text" in r ? r.text : r.error;
+  };
+  it("integers", () => {
+    expect(integerWords("0")).toBe("nol");
+    expect(integerWords("11")).toBe("sebelas");
+    expect(integerWords("115")).toBe("seratus lima belas");
+    expect(integerWords("210")).toBe("dua ratus sepuluh");
+    expect(integerWords("1000")).toBe("seribu");
+    expect(integerWords("1001000")).toBe("satu juta seribu");
+    expect(integerWords("100000")).toBe("seratus ribu");
+    expect(integerWords("1000000000")).toBe("satu miliar");
+    expect(integerWords("21000000000000")).toBe("dua puluh satu triliun");
+  });
+  it("rupiah, decimals, sign, casing", () => {
+    expect(terbilang("1.500.000", { currency: true })).toEqual({ text: "Satu juta lima ratus ribu rupiah" });
+    expect(t("2500,75")).toBe("dua ribu lima ratus koma tujuh lima");
+    expect(t("2500,75", { currency: true, decimals: "sen" })).toBe("dua ribu lima ratus rupiah tujuh puluh lima sen");
+    expect(t("-5")).toBe("minus lima");
+    expect(t("Rp 12.000", { casing: "title", currency: true })).toBe("Dua Belas Ribu Rupiah");
+    expect(t("abc")).toMatch(/Bukan angka/);
+  });
+  it("parses Indonesian and plain formats", () => {
+    expect(parseNumber("1.500")).toEqual({ negative: false, int: "1500", frac: "" });
+    expect(parseNumber("1.5")).toEqual({ negative: false, int: "1", frac: "5" });
+    expect(parseNumber("1.500.000,25")).toEqual({ negative: false, int: "1500000", frac: "25" });
+    expect(parseNumber("1.2.3")).toBeNull();
+  });
+  it("meterai above 5 juta", () => {
+    expect(needsMeterai(5_000_000)).toBe(false);
+    expect(needsMeterai(5_000_001)).toBe(true);
   });
 });
