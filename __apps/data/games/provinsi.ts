@@ -1,0 +1,46 @@
+/* 38 provinces for Tebak Provinsi.
+ * capital: null where there is no provincial capital city (Jakarta).
+ * food: one well-known dish strongly tied to that province; null where no single dish is clearly its own
+ * (those provinces are skipped in the food quiz, so a shared dish never has two right answers). */
+import type { Province } from "@/lib/minigames";
+
+export const PROVINCES: Province[] = [
+  { name: "Aceh", capital: "Banda Aceh", island: "Sumatera", food: "Mie Aceh" },
+  { name: "Sumatera Utara", capital: "Medan", island: "Sumatera", food: "Bika Ambon" },
+  { name: "Sumatera Barat", capital: "Padang", island: "Sumatera", food: "Rendang" },
+  { name: "Riau", capital: "Pekanbaru", island: "Sumatera", food: "Gulai Ikan Patin" },
+  { name: "Kepulauan Riau", capital: "Tanjungpinang", island: "Sumatera", food: "Gonggong" },
+  { name: "Jambi", capital: "Jambi", island: "Sumatera", food: null },
+  { name: "Bengkulu", capital: "Bengkulu", island: "Sumatera", food: "Pendap" },
+  { name: "Sumatera Selatan", capital: "Palembang", island: "Sumatera", food: "Pempek" },
+  { name: "Kepulauan Bangka Belitung", capital: "Pangkalpinang", island: "Sumatera", food: "Lempah Kuning" },
+  { name: "Lampung", capital: "Bandar Lampung", island: "Sumatera", food: "Seruit" },
+  { name: "Banten", capital: "Serang", island: "Jawa", food: "Sate Bandeng" },
+  { name: "DKI Jakarta", capital: null, island: "Jawa", food: "Kerak Telor" },
+  { name: "Jawa Barat", capital: "Bandung", island: "Jawa", food: "Batagor" },
+  { name: "Jawa Tengah", capital: "Semarang", island: "Jawa", food: "Garang Asem" },
+  { name: "DI Yogyakarta", capital: "Yogyakarta", island: "Jawa", food: "Gudeg" },
+  { name: "Jawa Timur", capital: "Surabaya", island: "Jawa", food: "Rawon" },
+  { name: "Bali", capital: "Denpasar", island: "Bali & Nusa Tenggara", food: "Ayam Betutu" },
+  { name: "Nusa Tenggara Barat", capital: "Mataram", island: "Bali & Nusa Tenggara", food: "Ayam Taliwang" },
+  { name: "Nusa Tenggara Timur", capital: "Kupang", island: "Bali & Nusa Tenggara", food: "Se'i" },
+  { name: "Kalimantan Barat", capital: "Pontianak", island: "Kalimantan", food: "Choi Pan" },
+  { name: "Kalimantan Tengah", capital: "Palangka Raya", island: "Kalimantan", food: null },
+  { name: "Kalimantan Selatan", capital: "Banjarbaru", island: "Kalimantan", food: "Soto Banjar" },
+  { name: "Kalimantan Timur", capital: "Samarinda", island: "Kalimantan", food: "Amplang" },
+  { name: "Kalimantan Utara", capital: "Tanjung Selor", island: "Kalimantan", food: null },
+  { name: "Sulawesi Utara", capital: "Manado", island: "Sulawesi", food: "Tinutuan" },
+  { name: "Gorontalo", capital: "Gorontalo", island: "Sulawesi", food: "Binte Biluhuta" },
+  { name: "Sulawesi Tengah", capital: "Palu", island: "Sulawesi", food: "Kaledo" },
+  { name: "Sulawesi Barat", capital: "Mamuju", island: "Sulawesi", food: "Jepa" },
+  { name: "Sulawesi Selatan", capital: "Makassar", island: "Sulawesi", food: "Sop Konro" },
+  { name: "Sulawesi Tenggara", capital: "Kendari", island: "Sulawesi", food: "Sinonggi" },
+  { name: "Maluku", capital: "Ambon", island: "Maluku", food: null },
+  { name: "Maluku Utara", capital: "Sofifi", island: "Maluku", food: "Gohu Ikan" },
+  { name: "Papua", capital: "Jayapura", island: "Papua", food: "Papeda" },
+  { name: "Papua Barat", capital: "Manokwari", island: "Papua", food: null },
+  { name: "Papua Selatan", capital: "Merauke", island: "Papua", food: null },
+  { name: "Papua Tengah", capital: "Nabire", island: "Papua", food: null },
+  { name: "Papua Pegunungan", capital: "Wamena", island: "Papua", food: null },
+  { name: "Papua Barat Daya", capital: "Sorong", island: "Papua", food: null },
+];
