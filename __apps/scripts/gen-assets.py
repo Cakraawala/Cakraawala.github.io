@@ -41,7 +41,7 @@ MONO = lambda s: font(["consolab.ttf", "consola.ttf", "DejaVuSansMono.ttf"], s)
 
 def read_tools():
     src = open(os.path.join(ROOT, "data", "tools.ts"), encoding="utf-8").read()
-    pat = re.compile(r'label: "([^"]+)",\s*desc: "([^"]+)",\s*icon: \w+,\s*href: "/tools/([a-z0-9-]+)",\s*group: "\w+",\s*(?:addedAt: "[\d-]+",\s*)?status: "(\w+)"')
+    pat = re.compile(r'label: "([^"]+)",\s*desc: "([^"]+)",\s*icon: \w+,\s*href: "/tools/([a-z0-9-]+)",\s*group: "\w+",\s*(?:addedAt: "[\d-]+",\s*)?(?:audience: \d,\s*)?status: "(\w+)"')
     return [(slug, label, desc) for label, desc, slug, status in pat.findall(src) if status == "ready"]
 
 
