@@ -192,3 +192,18 @@ body {
 .md-preview table { @apply w-full border-collapse text-sm; }
 .md-preview th, .md-preview td { @apply border border-line px-3 py-1.5; }
 .md-preview th { @apply bg-bg font-semibold; }
+
+/* Empat Berderet: newest disc falls into place. --from is set per disc (distance to the top of the board). */
+@keyframes disc-drop {
+  from {
+    transform: translateY(var(--from, -300%));
+  }
+}
+.disc-drop {
+  animation: disc-drop 0.32s cubic-bezier(0.5, 0, 0.75, 0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .disc-drop {
+    animation: none;
+  }
+}
