@@ -1,6 +1,8 @@
 "use client";
-import { useState, useRef } from "react";
-import { Plus, X, Shuffle, Users, RefreshCw } from "lucide-react";
+import { useEffect, useState, useRef } from "react";
+import { Plus, X, Shuffle, Users, RefreshCw, Disc3, Hash, Coins, Dices } from "lucide-react";
+import ToolTabs from "@/components/ToolTabs";
+import { Coin, Dice, Numbers, Wheel } from "./_parts/Extras";
 import ToolLayout from "@/components/ToolLayout";
 import CopyButton from "@/components/CopyButton";
 import { useLocalStorage } from "@/lib/useLocalStorage";
@@ -20,7 +22,7 @@ function uid() {
   return Math.random().toString(36).slice(2, 9);
 }
 
-export default function RandomPickerPage() {
+function NamesPicker() {
   const [people, setPeople] = useLocalStorage<Person[]>("picker-people", [{ id: "p0", name: "", gender: "M" }]);
   const [bulkOpen, setBulkOpen] = useState(false);
   const [bulkText, setBulkText] = useState("");
@@ -133,10 +135,6 @@ export default function RandomPickerPage() {
   };
 
   return (
-    <ToolLayout
-      title="Random Picker"
-      description="Pilih item acak atau bagi ke dalam tim dengan balancing gender otomatis."
-    >
       <div className="max-w-3xl mx-auto space-y-6">
         <div className="grid md:grid-cols-2 gap-6">
           {/* Left - input */}
@@ -400,6 +398,38 @@ export default function RandomPickerPage() {
             <CopyButton text={shareText} label="Salin hasil" />
           </div>
         )}
+      </div>
+  );
+}
+
+const TABS = [
+  { key: "nama", label: "Nama & tim", icon: Users },
+  { key: "roda", label: "Roda putar", icon: Disc3 },
+  { key: "angka", label: "Angka", icon: Hash },
+  { key: "koin", label: "Koin", icon: Coins },
+  { key: "dadu", label: "Dadu", icon: Dices },
+] as const;
+type Tab = (typeof TABS)[number]["key"];
+
+export default function RandomPickerPage() {
+  const [tab, setTab] = useState<Tab>("nama");
+  useEffect(() => {
+    const h = window.location.hash.slice(1);
+    if (TABS.some((t) => t.key === h)) setTab(h as Tab);
+  }, []);
+  const pick = (k: Tab) => {
+    setTab(k);
+    history.replaceState(null, "", `#${k}`);
+  };
+  return (
+    <ToolLayout title="Random Picker">
+      <div className="space-y-6">
+        <ToolTabs tabs={[...TABS]} value={tab} onChange={pick} label="Pilih cara acak" />
+        {tab === "nama" && <NamesPicker />}
+        {tab === "roda" && <Wheel />}
+        {tab === "angka" && <Numbers />}
+        {tab === "koin" && <Coin />}
+        {tab === "dadu" && <Dice />}
       </div>
     </ToolLayout>
   );

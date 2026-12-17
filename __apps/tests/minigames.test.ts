@@ -158,3 +158,18 @@ describe("party datasets", () => {
     expect(desc("susun-kata")).toContain(`${WORDS.length} kata`);
   });
 });
+
+describe("tes waktu reaksi", () => {
+  it("faster times beat more people, clamped to 1-99", async () => {
+    const { fasterThan, reactionDelay, REACTION_MEAN } = await import("@/lib/minigames");
+    expect(fasterThan(REACTION_MEAN)).toBe(50);
+    expect(fasterThan(200)).toBeGreaterThan(fasterThan(300));
+    expect(fasterThan(50)).toBe(99);
+    expect(fasterThan(900)).toBe(1);
+    for (let i = 0; i < 100; i++) {
+      const d = reactionDelay();
+      expect(d).toBeGreaterThanOrEqual(1500);
+      expect(d).toBeLessThanOrEqual(5000);
+    }
+  });
+});

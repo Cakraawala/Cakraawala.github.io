@@ -134,3 +134,23 @@ export function tally(players: readonly string[], votes: readonly string[]) {
   const top = Math.max(0, ...counts.map((c) => c.votes));
   return { counts: [...counts].sort((a, b) => b.votes - a.votes), winners: top ? counts.filter((c) => c.votes === top).map((c) => c.name) : [] };
 }
+
+/* ---------- Tes Waktu Reaksi ---------- */
+
+/** Assumed spread of simple visual reaction times on a screen (rough, for a friendly comparison only). */
+export const REACTION_MEAN = 270;
+export const REACTION_SD = 55;
+
+/** Normal CDF (Abramowitz-Stegun approximation). */
+function normCdf(z: number) {
+  const t = 1 / (1 + 0.2316419 * Math.abs(z));
+  const d = 0.3989423 * Math.exp((-z * z) / 2);
+  const p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274))));
+  return z > 0 ? 1 - p : p;
+}
+
+/** Rough share of people (0-99) slower than this average reaction time. */
+export const fasterThan = (ms: number) => Math.max(1, Math.min(99, Math.round((1 - normCdf((ms - REACTION_MEAN) / REACTION_SD)) * 100)));
+
+/** Random wait before the screen turns green, in ms. */
+export const reactionDelay = (rand: () => number = Math.random) => Math.round(1500 + rand() * 3500);

@@ -52,6 +52,7 @@ import {
   MapPinned,
   WholeWord,
   Grid2X2,
+  MousePointerClick,
   type LucideIcon,
 } from "lucide-react";
 
@@ -105,7 +106,7 @@ export const TOOLS: ToolItem[] = [
     },
     {
       label: "Random Picker",
-      desc: "Acak nama atau bagi tim. Bisa diseimbangkan per gender.",
+      desc: "Acak nama, bagi tim seimbang gender, roda putar, angka acak, koin, dan dadu.",
       icon: Shuffle,
       href: "/tools/random-picker",
       group: "everyday",
@@ -641,6 +642,29 @@ export const TOOLS: ToolItem[] = [
       category: "minigame",
       tags: ["game"],
       players: [1, 1],
+    },
+    {
+      label: "Tes Waktu Reaksi",
+      desc: "Tap begitu layar berubah hijau. Rata-rata 5 percobaan, rekor tersimpan.",
+      icon: MousePointerClick,
+      href: "/tools/tes-reaksi",
+      group: "games",
+      addedAt: "2026-12-17",
+      status: "ready",
+      category: "minigame",
+      tags: ["game"],
+      players: [1, 1],
+    },
+    {
+      label: "Timer & Pomodoro",
+      desc: "Pomodoro, hitung mundur, dan stopwatch dengan lap. Bisa kirim notifikasi browser.",
+      icon: Timer,
+      href: "/tools/timer",
+      group: "everyday",
+      addedAt: "2026-12-17",
+      status: "ready",
+      category: "tool",
+      tags: ["utility"],
     },
 ];
 
