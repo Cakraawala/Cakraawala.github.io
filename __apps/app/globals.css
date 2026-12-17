@@ -173,3 +173,22 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .tool-enter { animation: none; }
 }
+
+/* Konverter Data: rendered Markdown preview */
+.md-preview > * + * { margin-top: 0.75rem; }
+.md-preview h1 { @apply text-2xl font-bold; }
+.md-preview h2 { @apply text-xl font-bold; }
+.md-preview h3, .md-preview h4, .md-preview h5, .md-preview h6 { @apply text-lg font-semibold; }
+.md-preview a { @apply text-maroon underline underline-offset-2; }
+.md-preview ul { @apply list-disc pl-6; }
+.md-preview ol { @apply list-decimal pl-6; }
+.md-preview li > ul, .md-preview li > ol { @apply mt-1; }
+.md-preview code { @apply rounded bg-bg px-1 py-0.5 font-mono text-sm; }
+.md-preview pre { @apply overflow-x-auto rounded-md border border-line bg-bg p-3; }
+.md-preview pre code { @apply bg-transparent p-0; }
+.md-preview blockquote { @apply border-l-4 border-line pl-4 text-muted; }
+.md-preview hr { @apply border-line; }
+.md-preview img { @apply max-w-full rounded; }
+.md-preview table { @apply w-full border-collapse text-sm; }
+.md-preview th, .md-preview td { @apply border border-line px-3 py-1.5; }
+.md-preview th { @apply bg-bg font-semibold; }
