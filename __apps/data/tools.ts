@@ -58,6 +58,7 @@ import {
   Regex,
   Share2,
   FileJson,
+  ListChecks,
   type LucideIcon,
 } from "lucide-react";
 
@@ -725,6 +726,30 @@ export const TOOLS: ToolItem[] = [
       status: "ready",
       category: "tool",
       tags: ["converter", "formatter"],
+    },
+    {
+      label: "Kuis Harian",
+      desc: "10 soal pengetahuan umum seputar Indonesia tiap hari, sama untuk semua orang. Skor dan hari beruntun tersimpan di browser.",
+      icon: ListChecks,
+      href: "/tools/kuis-harian",
+      group: "games",
+      addedAt: "2026-12-17",
+      status: "ready",
+      category: "minigame",
+      tags: ["game", "fun"],
+      players: [1, 1],
+    },
+    {
+      label: "Tebak Kata Harian",
+      desc: "Tebak satu kata 5 huruf tiap hari. Petunjuknya cuma dua angka: huruf tepat posisi dan huruf yang ada.",
+      icon: WholeWord,
+      href: "/tools/tebak-kata",
+      group: "games",
+      addedAt: "2026-12-17",
+      status: "ready",
+      category: "minigame",
+      tags: ["game", "text"],
+      players: [1, 1],
     },
 ];
 

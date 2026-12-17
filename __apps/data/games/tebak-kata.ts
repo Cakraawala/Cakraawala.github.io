@@ -1,0 +1,58 @@
+/*
+ * Word list for Tebak Kata Harian: common Indonesian words of exactly 5 letters, upper case, A-Z only.
+ * Every word here is accepted as a guess. NOT_ANSWER words can be guessed but are never the word of the day.
+ * Adding words is safe; removing or reordering changes which day gets which word.
+ */
+
+export const WORDS5: readonly string[] = [
+  "AKTIF", "ALBUM", "AMBIL", "ANGIN", "ANGKA", "ANGSA", "ANTAR", "ASING", "ATLET", "BADAI", "BADAK", "BADAN",
+  "BAGUS", "BAHAN", "BAJAJ", "BAKAR", "BAKSO", "BAKUL", "BALAP", "BALIK", "BALOK", "BAMBU", "BANTU", "BARAT",
+  "BARIS", "BASAH", "BATAS", "BATIK", "BATUK", "BAWAH", "BAYAM", "BAYAR", "BEBAS", "BEBEK", "BECAK", "BEKAL",
+  "BEKAS", "BELUM", "BENAR", "BENDA", "BENIH", "BENUA", "BERAS", "BERAT", "BESAR", "BIBIT", "BIDAN", "BIJAK",
+  "BIOLA", "BISIK", "BOCOR", "BODOH", "BOLOS", "BOTOL", "BUANG", "BUAYA", "BUBUR", "BUKIT", "BULAN", "BULAT",
+  "BUNGA", "CABAI", "CAKAP", "CAKAR", "CAMAR", "CAMAT", "CANDA", "CANDI", "CATAT", "CELAH", "CEMAS", "CEPAT",
+  "CERAH", "CERIA", "CETAK", "CICAK", "CINTA", "CUACA", "CUKUP", "DADAR", "DAHAN", "DALAM", "DAMAI", "DANAU",
+  "DAPUR", "DARAH", "DARAT", "DASAR", "DATAR", "DEBAT", "DEKAT", "DEMAM", "DENDA", "DEPAN", "DERAS", "DETIK",
+  "DIDIK", "DONAT", "DOSEN", "DUDUK", "DUNIA", "ELANG", "EMBER", "EMBUN", "EMPAT", "GADIS", "GAGAK", "GAJAH",
+  "GALAK", "GANTI", "GARAM", "GARIS", "GARPU", "GELAP", "GELAS", "GEMAR", "GEMPA", "GEMUK", "GENAP", "GERAK",
+  "GETAR", "GIGIT", "GITAR", "GOSIP", "GOSOK", "GULAI", "GULMA", "GURIH", "HABIS", "HADIR", "HALTE", "HALUS",
+  "HANTU", "HARAP", "HARGA", "HARTA", "HARUM", "HASIL", "HEBAT", "HEMAT", "HEWAN", "HIBUR", "HIDUP", "HIJAU",
+  "HITAM", "HONOR", "HUJAN", "HUKUM", "HURUF", "HUTAN", "IKLAN", "INDAH", "JAHAT", "JAHIT", "JALAN", "JALUR",
+  "JAMBU", "JAMIN", "JAMUR", "JANJI", "JARAK", "JARUM", "JATUH", "JAWAB", "JEMUR", "JENIS", "JERUK", "JINAK",
+  "JUARA", "JUDUL", "JUJUR", "JUMPA", "KABAR", "KABEL", "KABUT", "KACAU", "KADAL", "KAGUM", "KALAH", "KALAU",
+  "KAMAR", "KAMUS", "KANAN", "KAPAK", "KAPAL", "KAPUR", "KARET", "KARTU", "KARYA", "KASAR", "KASIH", "KASUR",
+  "KATAK", "KAWAT", "KEBAL", "KEBUN", "KECAP", "KECIL", "KEJAR", "KELAS", "KELUH", "KEMAH", "KERAK", "KERAS",
+  "KERIS", "KETIK", "KILAT", "KIPAS", "KIRIM", "KOLAM", "KOPER", "KORAN", "KOREK", "KOTAK", "KOTOR", "KUASA",
+  "KUBIS", "KUKUS", "KULIT", "KUMAN", "KUMIS", "KUNCI", "KUPAS", "KURSI", "KURUS", "LABEL", "LAHIR", "LALAT",
+  "LAMPU", "LAPAR", "LAPIS", "LAPOR", "LATAR", "LATIH", "LAYAR", "LEBAH", "LEBAR", "LEHER", "LEMAH", "LEMAK",
+  "LEMON", "LEPAS", "LIBUR", "LICIN", "LIDAH", "LIHAT", "LILIN", "LIPAT", "LOGAM", "LOKET", "LOMBA", "LUKIS",
+  "LULUS", "LUMUT", "LURAH", "LURUS", "LUTUT", "MAHAL", "MAKAN", "MALAM", "MALAS", "MANDI", "MANIS", "MARAH",
+  "MASAK", "MASUK", "MELON", "MENIT", "MERAH", "MESIN", "MIMPI", "MINAT", "MINTA", "MINUM", "MIRIP", "MOBIL",
+  "MODAL", "MOTOR", "MUDAH", "MULAI", "MULUT", "MURAH", "MURID", "MUSIK", "MUSUH", "NAKAL", "NANAS", "NAPAS",
+  "NASIB", "NILAI", "NYALA", "OBENG", "OBRAL", "OMBAK", "ORANG", "PACAR", "PADAM", "PADAT", "PAGAR", "PAHAT",
+  "PAHIT", "PAKAI", "PAKET", "PAKSA", "PALSU", "PANAS", "PANCI", "PANEN", "PAPAN", "PARAH", "PASAR", "PASIR",
+  "PASTI", "PATAH", "PATUH", "PAYAH", "PECAH", "PECEL", "PEDAS", "PELAN", "PELUK", "PENAT", "PENUH", "PENYU",
+  "PERAK", "PERGI", "PERUT", "PESAN", "PESTA", "PETIK", "PETIR", "PIANO", "PIKIR", "PILIH", "PILOT", "PINTU",
+  "PISAU", "POHON", "POKOK", "POLOS", "PUCAT", "PUKUL", "PULAU", "PUPUK", "PUTAR", "PUTIH", "PUTRI", "PUTUS",
+  "RADIO", "RAGAM", "RAJIN", "RAJUT", "RAKET", "RAKIT", "RAKSA", "RAKUS", "RAMAH", "RAMAI", "RAPAT", "RAPOR",
+  "RAPUH", "RAWAT", "REBUS", "REKAM", "RESAH", "RESEP", "RIANG", "RIBUT", "RIMBA", "RINDU", "ROBEK", "ROKET",
+  "RONDA", "RUANG", "RUJAK", "RUMAH", "RUMIT", "RUMUS", "RUSAK", "SABAR", "SABUK", "SABUN", "SAJAK", "SAKIT",
+  "SAKSI", "SAKTI", "SALAH", "SALAK", "SALIN", "SALJU", "SALON", "SARAF", "SAWAH", "SAYAP", "SAYUR", "SEBAB",
+  "SEBAR", "SEDAP", "SEDIH", "SEGAN", "SEGAR", "SEHAT", "SEJUK", "SEKOP", "SELAI", "SELAM", "SEMUT", "SENAM",
+  "SENJA", "SERAI", "SIANG", "SIBUK", "SIFAT", "SIKAT", "SILAT", "SILAU", "SINAR", "SINGA", "SIPUT", "SIRAM",
+  "SIRIH", "SIRUP", "SISIR", "SISWA", "SOBEK", "SOPAN", "SOPIR", "SORAK", "SUARA", "SUBUR", "SUDUT", "SULAM",
+  "SULIT", "SUMUR", "SUNYI", "SURAT", "SURUT", "SURYA", "SUSAH", "SUSUN", "SUTRA", "TAHAN", "TAHUN", "TAJAM",
+  "TAKSI", "TAKUT", "TALAS", "TAMAN", "TANAH", "TANAM", "TANDA", "TANPA", "TANYA", "TARIF", "TARIK", "TARUH",
+  "TATAP", "TAWAR", "TEBAK", "TEBAL", "TEDUH", "TEGAK", "TEGAS", "TEGUH", "TEKAN", "TEKUN", "TELAT", "TELUK",
+  "TELUR", "TEMAN", "TEMPE", "TENDA", "TENUN", "TEPAT", "TEPUK", "TERAS", "TERIK", "TERUS", "TETAP", "TIANG",
+  "TIDUR", "TIKAR", "TIKUS", "TIMBA", "TIMUN", "TIMUR", "TINJU", "TIPIS", "TIRAI", "TITIK", "TOKEK", "TOKOH",
+  "TOLAK", "TOMAT", "TOPAN", "TUBUH", "TUGAS", "TUKAR", "TULIS", "TULUS", "TUMIS", "TUMIT", "TUNAI", "TUNAS",
+  "TUNDA", "TUPAI", "TURUN", "UDANG", "UDARA", "UJIAN", "ULANG", "UMPAN", "UNDUH", "UNTUK", "UPAYA", "USAHA",
+  "USANG", "UTAMA", "UTARA", "WABAH", "WAJAH", "WAJAN", "WAKIL", "WAKTU", "WANGI", "WARGA", "WARNA", "WASIT",
+  "ZEBRA",
+];
+
+/** Function words and other words that make a dull answer. */
+export const NOT_ANSWER = new Set(["KALAU", "UNTUK", "BELUM", "TANPA", "ANTAR", "SEBAB", "TETAP", "TERUS", "CUKUP", "PASTI"]);
+
+export const ANSWERS: readonly string[] = WORDS5.filter((w) => !NOT_ANSWER.has(w));
