@@ -13,13 +13,8 @@ import { useLocalStorage } from "@/lib/useLocalStorage";
 type Phase = "setup" | "reveal" | "play" | "result";
 type Location = (typeof LOCATIONS)[number];
 
-/** Locations shown per round. The full list is long, so each round picks a subset that always includes the real one. */
-const ROUND_SIZE = 30;
-
-function roundPool(loc: Location): Location[] {
-  const others = shuffle(LOCATIONS.filter((l) => l.id !== loc.id)).slice(0, ROUND_SIZE - 1);
-  return [loc, ...others].sort((a, b) => a.name.localeCompare(b.name, "id"));
-}
+/** Every round shows the full location list, sorted by name. */
+const ALL_SORTED: Location[] = [...LOCATIONS].sort((a, b) => a.name.localeCompare(b.name, "id"));
 
 interface Player {
   name: string;
@@ -67,7 +62,7 @@ export default function SiapaMataMataPage() {
     let r = 0;
     const ps = filled.map((name, i) => (spyIdx.has(i) ? { name, spy: true, role: "Mata-mata" } : { name, spy: false, role: roles[r++ % roles.length] }));
     setLocation(loc);
-    setPool(roundPool(loc));
+    setPool(ALL_SORTED);
     setPlayers(ps);
     setRevealIdx(0);
     setShowing(false);
@@ -96,7 +91,7 @@ export default function SiapaMataMataPage() {
   const spies = useMemo(() => players.filter((p) => p.spy).map((p) => p.name), [players]);
   const helpModal = (
     <InfoModal open={help} onClose={closeHelp} title="Cara main Siapa Mata-mata">
-      <Tutorial rounds={Math.min(ROUND_SIZE, LOCATIONS.length)} />
+      <Tutorial rounds={LOCATIONS.length} />
     </InfoModal>
   );
   const mmss = `${Math.floor(timeLeft / 60)}:${String(timeLeft % 60).padStart(2, "0")}`;
@@ -333,7 +328,7 @@ export default function SiapaMataMataPage() {
             )}
 
             <div className="rounded-xl border border-line bg-surface p-4">
-              <p className="mb-2 text-sm text-muted">Daftar lokasi ronde ini ({pool.length} dari {LOCATIONS.length}). Tap untuk mencoret yang menurutmu bukan.</p>
+              <p className="mb-2 text-sm text-muted">Semua lokasi ({pool.length}). Tap untuk mencoret yang menurutmu bukan.</p>
               <div className="flex flex-wrap gap-1.5">
                 {pool.map((l) => {
                   const off = crossed.has(l.id);

@@ -115,7 +115,7 @@ export default function Tutorial({ rounds }: { rounds: number }) {
 
       <H>Daftar lokasi</H>
       <p>
-        Tiap ronde aplikasi menampilkan {rounds} lokasi acak, dan lokasi yang sedang dimainkan pasti ada di daftar itu. Daftar ini kelihatan oleh semua pemain. Tap
+        Tiap ronde aplikasi menampilkan semua {rounds} lokasi, dan lokasi yang sedang dimainkan pasti salah satunya. Daftar ini kelihatan oleh semua pemain. Tap
         nama lokasi untuk mencoret, cuma jadi catatan di layar dan tidak memengaruhi permainan.
       </p>
 
