@@ -62,6 +62,8 @@ import {
   Grid3x3,
   Flag,
   Columns4,
+  CircleDot,
+  Dice5,
   type LucideIcon,
 } from "lucide-react";
 
@@ -789,6 +791,30 @@ export const TOOLS: ToolItem[] = [
       category: "minigame",
       tags: ["game", "fun"],
       players: [1, 2],
+    },
+    {
+      label: "Congklak",
+      desc: "Permainan biji tradisional. Lawan komputer 3 level atau teman di satu HP, dengan animasi taburan biji.",
+      icon: CircleDot,
+      href: "/tools/congklak",
+      group: "games",
+      addedAt: "2026-12-17",
+      status: "ready",
+      category: "minigame",
+      tags: ["game", "fun"],
+      players: [1, 2],
+    },
+    {
+      label: "Ular Tangga",
+      desc: "Papan 100 kotak untuk 1-4 pemain, bisa ditemani komputer. Papan bawaan atau acak, aturan pas di 100 bisa diatur.",
+      icon: Dice5,
+      href: "/tools/ular-tangga",
+      group: "games",
+      addedAt: "2026-12-17",
+      status: "ready",
+      category: "minigame",
+      tags: ["game", "fun"],
+      players: [1, 4],
     },
 ];
 
