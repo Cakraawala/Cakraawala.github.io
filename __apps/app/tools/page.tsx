@@ -1,11 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { ArrowRight, Search, X } from "lucide-react";
-import { GROUPS, READY_TOOLS, isNewTool, type Group, type ToolItem } from "@/data/tools";
+import { GROUPS, NEW_HIGHLIGHT, READY_TOOLS, isNewTool, newToolsByAudience, type Group, type ToolItem } from "@/data/tools";
 
-type Filter = "all" | Group;
+type Filter = "all" | "new" | Group;
 
 function ToolCard({ item, isNew }: { item: ToolItem; isNew: boolean }) {
   const Icon = item.icon;
@@ -40,18 +40,33 @@ export default function ToolsPage() {
   // badges expire on the first deploy after NEW_DAYS
   const now: number | null = Number(process.env.NEXT_PUBLIC_BUILD_TIME) || null;
 
-  const q = search.trim().toLowerCase();
-  const matches = useMemo(
-    () =>
-      READY_TOOLS.filter(
-        (t) =>
-          (filter === "all" || t.group === filter) &&
-          (q === "" || t.label.toLowerCase().includes(q) || t.desc.toLowerCase().includes(q) || t.tags.some((tag) => tag.includes(q)))
-      ),
-    [filter, q]
-  );
+  const tabsRef = useRef<HTMLDivElement>(null);
+  const newTools = useMemo(() => (now === null ? [] : newToolsByAudience(READY_TOOLS, now)), [now]);
 
-  const sections = GROUPS.map((g) => ({ ...g, items: matches.filter((t) => t.group === g.key) })).filter((g) => g.items.length);
+  const q = search.trim().toLowerCase();
+  const matches = useMemo(() => {
+    const pool = filter === "new" ? newTools : READY_TOOLS.filter((t) => filter === "all" || t.group === filter);
+    return pool.filter((t) => q === "" || t.label.toLowerCase().includes(q) || t.desc.toLowerCase().includes(q) || t.tags.some((tag) => tag.includes(q)));
+  }, [filter, q, newTools]);
+
+  const sections =
+    filter === "new"
+      ? matches.length
+        ? [{ key: "new-all", label: "Baru ditambahkan", desc: "Urut dari yang paling umum", items: matches }]
+        : []
+      : GROUPS.map((g) => ({ ...g, items: matches.filter((t) => t.group === g.key) })).filter((g) => g.items.length);
+  const highlight = filter === "all" && !q && newTools.length > 0;
+
+  const tabs = [
+    { key: "all" as const, label: "Semua", count: READY_TOOLS.length },
+    ...(newTools.length ? [{ key: "new" as const, label: "Baru", count: newTools.length }] : []),
+    ...GROUPS.map((g) => ({ key: g.key, label: g.label, count: READY_TOOLS.filter((t) => t.group === g.key).length })),
+  ];
+
+  const showAllNew = () => {
+    setFilter("new");
+    tabsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
   return (
     <main className="min-h-screen">
@@ -78,9 +93,8 @@ export default function ToolsPage() {
           )}
         </div>
 
-        <div className="mt-4 flex flex-wrap gap-2" role="tablist" aria-label="Kategori">
-          {[{ key: "all" as const, label: "Semua" }, ...GROUPS].map((g) => {
-            const count = g.key === "all" ? READY_TOOLS.length : READY_TOOLS.filter((t) => t.group === g.key).length;
+        <div ref={tabsRef} className="mt-4 flex flex-wrap gap-2 scroll-mt-4" role="tablist" aria-label="Kategori">
+          {tabs.map((g) => {
             const active = filter === g.key;
             return (
               <button
@@ -92,7 +106,7 @@ export default function ToolsPage() {
                   active ? "border-ink bg-ink text-bg" : "border-line bg-surface hover:border-ink"
                 }`}
               >
-                {g.label} <span className={active ? "opacity-70" : "text-muted"}>{count}</span>
+                {g.label} <span className={active ? "opacity-70" : "text-muted"}>{g.count}</span>
               </button>
             );
           })}
@@ -115,9 +129,7 @@ export default function ToolsPage() {
           </div>
         ) : (
           [
-            ...(now !== null && filter === "all" && !q && READY_TOOLS.some((t) => isNewTool(t, now))
-              ? [{ key: "new" as const, label: "Baru ditambahkan", desc: "Tool dan game terbaru", items: READY_TOOLS.filter((t) => isNewTool(t, now)).sort((a, b) => b.addedAt!.localeCompare(a.addedAt!)) }]
-              : []),
+            ...(highlight ? [{ key: "new", label: "Baru ditambahkan", desc: "Tool dan game terbaru", items: newTools.slice(0, NEW_HIGHLIGHT) }] : []),
             ...sections,
           ].map((g) => (
             <section key={g.key} aria-labelledby={`g-${g.key}`}>
@@ -132,6 +144,11 @@ export default function ToolsPage() {
                   <ToolCard key={t.href} item={t} isNew={now !== null && isNewTool(t, now)} />
                 ))}
               </div>
+              {g.key === "new" && newTools.length > NEW_HIGHLIGHT && (
+                <button onClick={showAllNew} className="btn-tool mt-3">
+                  Lihat lainnya ({newTools.length - NEW_HIGHLIGHT}) <ArrowRight size={15} />
+                </button>
+              )}
             </section>
           ))
         )}

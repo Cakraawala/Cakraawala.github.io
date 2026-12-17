@@ -78,6 +78,8 @@ export interface ToolItem {
   status: Status;
   category: Category;
   tags: Tag[];
+  /** Who it is for: 1 anyone, 2 a specific group (sellers, writers), 3 technical. Defaults by group. */
+  audience?: 1 | 2 | 3;
 }
 
 export const TOOLS: ToolItem[] = [
@@ -406,6 +408,7 @@ export const TOOLS: ToolItem[] = [
       href: "/tools/kalkulator-jualan",
       group: "finance",
       addedAt: "2026-12-16",
+      audience: 2,
       status: "ready",
       category: "tool",
       tags: ["finance", "math"],
@@ -417,6 +420,7 @@ export const TOOLS: ToolItem[] = [
       href: "/tools/kalkulator-iklan",
       group: "finance",
       addedAt: "2026-12-16",
+      audience: 3,
       status: "ready",
       category: "tool",
       tags: ["finance", "math"],
@@ -450,6 +454,7 @@ export const TOOLS: ToolItem[] = [
       href: "/tools/terbilang",
       group: "finance",
       addedAt: "2026-12-17",
+      audience: 2,
       status: "ready",
       category: "tool",
       tags: ["finance", "text", "generator"],
@@ -472,6 +477,7 @@ export const TOOLS: ToolItem[] = [
       href: "/tools/text-toolkit",
       group: "everyday",
       addedAt: "2026-12-17",
+      audience: 2,
       status: "ready",
       category: "tool",
       tags: ["text", "utility", "formatter"],
@@ -542,6 +548,16 @@ export const NEW_DAYS = 45;
 export const isNewTool = (t: ToolItem, now: number) => !!t.addedAt && now - Date.parse(t.addedAt) < NEW_DAYS * 86_400_000;
 
 export const READY_TOOLS = TOOLS.filter((t) => t.status === "ready");
+
+const GROUP_AUDIENCE: Record<Group, 1 | 2 | 3> = { everyday: 1, games: 1, files: 1, finance: 1, convert: 2, edu: 2, dev: 3 };
+export const audienceOf = (t: ToolItem) => t.audience ?? GROUP_AUDIENCE[t.group];
+
+/** New tools, general-audience first, then newest first. */
+export const newToolsByAudience = (tools: ToolItem[], now: number) =>
+  tools.filter((t) => isNewTool(t, now)).sort((a, b) => audienceOf(a) - audienceOf(b) || b.addedAt!.localeCompare(a.addedAt!));
+
+/** How many new tools the "Baru ditambahkan" highlight shows before "Lihat lainnya". */
+export const NEW_HIGHLIGHT = 3;
 
 /** Per-tool <title>/description, used by app/tools/<slug>/layout.tsx. */
 export function toolMetadata(slug: string) {

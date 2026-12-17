@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
-import { TOOLS, READY_TOOLS } from "@/data/tools";
+import { TOOLS, READY_TOOLS, audienceOf, newToolsByAudience } from "@/data/tools";
 import { groupOf } from "@/lib/undercover";
 import { DATA as WYR } from "@/data/games/would-you-rather";
 import { DATA as QUESTIONS } from "@/data/games/random-question";
@@ -26,6 +26,24 @@ describe("tool registry", () => {
       expect(t.desc).not.toMatch(/[\u{1F300}-\u{1FAFF}☀-➿]/u);
       expect(t.desc).not.toContain("!");
     }
+  });
+});
+
+describe("new tools highlight", () => {
+  const now = Date.parse("2026-12-18");
+  const list = newToolsByAudience(READY_TOOLS, now);
+  it("puts general tools before specific ones, newest first within a level", () => {
+    for (let i = 1; i < list.length; i++) {
+      const a = audienceOf(list[i - 1]);
+      const b = audienceOf(list[i]);
+      expect(a).toBeLessThanOrEqual(b);
+      if (a === b) expect(list[i - 1].addedAt! >= list[i].addedAt!).toBe(true);
+    }
+  });
+  it("developer tools land after everyday ones", () => {
+    const first = list.findIndex((t) => t.group === "dev");
+    expect(list.slice(first).every((t) => audienceOf(t) >= 2)).toBe(true);
+    expect(audienceOf(list[0])).toBe(1);
   });
 });
 
