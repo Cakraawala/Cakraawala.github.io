@@ -65,7 +65,7 @@ export default function ToImages() {
   if (!file) return <FileDrop onFiles={(f) => setFile(f[0])} accept=".pdf,application/pdf" title="Pilih PDF" hint="Setiap halaman jadi satu gambar JPG atau PNG." />;
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_19rem] lg:items-start">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_19rem] lg:items-start">
       <div className="space-y-3">
         <div className="flex items-center justify-between gap-3 text-sm">
           <p className="min-w-0 truncate">

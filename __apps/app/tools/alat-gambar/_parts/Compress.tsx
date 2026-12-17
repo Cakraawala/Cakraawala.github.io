@@ -96,7 +96,7 @@ export default function Compress() {
   const pill = (active: boolean) => `rounded-md border px-3 py-1.5 text-sm ${active ? "border-ink bg-ink text-bg" : "border-line bg-bg hover:border-ink"}`;
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[20rem_minmax(0,1fr)] lg:items-start">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[20rem_minmax(0,1fr)] lg:items-start">
       <div className="space-y-5 rounded-xl border border-line bg-surface p-5">
         <div>
           <p className="mb-2 text-sm font-semibold">Format hasil</p>

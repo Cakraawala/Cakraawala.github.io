@@ -97,7 +97,7 @@ export interface Check {
 export function checkMeta(f: MetaFields, img?: { w: number; h: number } | null): Check[] {
   const out: Check[] = [];
   const t = f.title.trim().length;
-  out.push(t === 0 ? { ok: false, text: "Judul kosong." } : t > 60 ? { ok: false, text: `Judul ${t} karakter. Google biasanya memotong di sekitar 60.` } : { ok: true, text: `Judul ${t} karakter.` });
+  out.push(t === 0 ? { ok: false, text: "Judul kosong." } : t < 10 ? { ok: false, text: `Judul ${t} karakter, terlalu pendek. Tambahkan kata kunci atau nama situs.` } : t > 60 ? { ok: false, text: `Judul ${t} karakter. Google biasanya memotong di sekitar 60.` } : { ok: true, text: `Judul ${t} karakter.` });
   const d = f.description.trim().length;
   out.push(
     d === 0

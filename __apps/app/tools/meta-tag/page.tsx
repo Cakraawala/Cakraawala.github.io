@@ -77,8 +77,8 @@ export default function MetaTagPage() {
 
   return (
     <ToolLayout title="Meta Tag & Open Graph Previewer">
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-start">
-        <div className="space-y-4">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-start">
+        <div className="min-w-0 space-y-4">
           <ToolTabs
             tabs={[
               { key: "isi", label: "Isi manual", icon: PenLine },
@@ -155,7 +155,7 @@ export default function MetaTagPage() {
           </div>
         </div>
 
-        <div className="space-y-6">
+        <div className="min-w-0 space-y-6">
           <p className="text-sm text-muted">Perkiraan tampilan. Tiap aplikasi bisa sedikit berbeda dan menyimpan cache pratinjau lama.</p>
 
           <section className="space-y-2">

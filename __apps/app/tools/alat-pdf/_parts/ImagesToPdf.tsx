@@ -107,7 +107,7 @@ export default function ImagesToPdf() {
   const pill = (active: boolean) => `rounded-md border px-3 py-1.5 text-sm ${active ? "border-ink bg-ink text-bg" : "border-line bg-bg hover:border-ink"}`;
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_19rem] lg:items-start">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_19rem] lg:items-start">
       <div className="space-y-3">
         <FileDrop onFiles={add} accept="image/*" multiple compact={items.length > 0} title="Pilih foto atau scan" hint="KTP, ijazah, tugas, nota. Urutan bisa diatur setelah dipilih." />
         <OrderList

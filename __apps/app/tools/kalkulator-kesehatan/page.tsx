@@ -135,7 +135,7 @@ function KaloriTab({ b, set }: P) {
       <div className="space-y-4">
         {g ? (
           <>
-            <Big label="Kebutuhan kalori harian (TDEE)" value={`${fmt(total)} kkal`} sub={`BMR ${fmt(base)} kkal, energi saat istirahat total`} />
+            <Big label="Kebutuhan kalori harian (TDEE)" value={`${fmt(total)} kkal`} sub={`BMR ${fmt(base)} kkal (energi yang dipakai tubuh saat diam seharian)`} />
             <Rows
               rows={[
                 row("Turun sekitar 0,5 kg per minggu", g.lose05, true),

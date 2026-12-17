@@ -169,7 +169,7 @@ export default function WhatsAppLinkPage() {
           </div>
         </div>
       ) : (
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
           <div className="space-y-4 rounded-xl border border-line bg-surface p-5">
             <div className="grid gap-3 sm:grid-cols-3">
               <label className="sm:col-span-1">

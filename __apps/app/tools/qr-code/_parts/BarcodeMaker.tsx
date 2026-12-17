@@ -43,7 +43,7 @@ export default function BarcodeMaker() {
   };
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-start">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-start">
       <div className="space-y-4 rounded-xl border border-line bg-surface p-5">
         <div className="flex flex-wrap gap-2">
           {FORMATS.map(([k, l]) => (

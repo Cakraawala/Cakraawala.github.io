@@ -66,7 +66,7 @@ export default function Exif() {
 
   const { exif } = cur;
   return (
-    <div className="grid gap-6 lg:grid-cols-[16rem_minmax(0,1fr)] lg:items-start">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[16rem_minmax(0,1fr)] lg:items-start">
       <div className="space-y-3">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={cur.url} alt="" className="w-full rounded-lg border border-line bg-bg object-contain" />

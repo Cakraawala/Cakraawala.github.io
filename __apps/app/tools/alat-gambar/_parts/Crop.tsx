@@ -120,7 +120,7 @@ export default function Crop() {
     );
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-start">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-start">
       <div className="space-y-3">
         <div
           ref={box}

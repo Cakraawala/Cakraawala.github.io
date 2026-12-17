@@ -44,7 +44,8 @@ describe("meta checks", () => {
     expect(c[0].ok).toBe(false);
     expect(c[1].ok).toBe(true);
     expect(c.some((x) => x.text.includes("https://, bukan path"))).toBe(true);
-    const ok = checkMeta({ ...EMPTY_META, title: "Halo", description: "z".repeat(80), image: "https://a.id/i.png", url: "https://a.id" }, { w: 1200, h: 630 });
+    expect(checkMeta({ ...EMPTY_META, title: "Halo" }).some((x) => x.text.includes("terlalu pendek"))).toBe(true);
+    const ok = checkMeta({ ...EMPTY_META, title: "Halo, toko kopi", description: "z".repeat(80), image: "https://a.id/i.png", url: "https://a.id" }, { w: 1200, h: 630 });
     expect(ok.every((x) => x.ok)).toBe(true);
     expect(checkMeta({ ...EMPTY_META, image: "https://a.id/i.png" }, { w: 1000, h: 1000 }).some((x) => x.text.includes("rasio"))).toBe(true);
   });

@@ -112,7 +112,7 @@ export default function QrMaker() {
   const inverted = !darkOnLight(s.fg, s.bg);
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start">
       <div className="space-y-4 rounded-xl border border-line bg-surface p-5">
         <div className="flex flex-wrap gap-2">
           {KINDS.map(([k, l]) => (

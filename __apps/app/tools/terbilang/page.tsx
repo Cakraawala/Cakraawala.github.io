@@ -165,7 +165,7 @@ function KuitansiTab({ s, set }: P) {
   );
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:items-start">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] lg:items-start">
       <Panel>
         <div className="grid gap-3 sm:grid-cols-2">
           {field("Nomor kuitansi", "no", "001/KW/XII/2026", 40)}

@@ -121,7 +121,7 @@ export default function MiniPuzzlePage() {
 
   return (
     <ToolLayout title="Mini Puzzle">
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-start">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-start">
         <div className="space-y-3">
           <div className="flex flex-wrap gap-x-6 gap-y-1 text-sm tabular-nums">
             <span>

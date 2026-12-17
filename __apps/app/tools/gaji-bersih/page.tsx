@@ -18,7 +18,7 @@ export default function GajiBersihPage() {
 
   return (
     <ToolLayout title="Kalkulator Gaji Bersih">
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-start">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-start">
         <div className="space-y-4 rounded-xl border border-line bg-surface p-5">
           <label className="block">
             <span className="mb-1 block text-sm text-muted">Gaji pokok per bulan</span>
