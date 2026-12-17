@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
-import { TOOLS, READY_TOOLS, audienceOf, newToolsByAudience } from "@/data/tools";
+import { TOOLS, READY_TOOLS, audienceOf, newToolsByAudience, playersLabel } from "@/data/tools";
 import { groupOf } from "@/lib/undercover";
 import { DATA as WYR } from "@/data/games/would-you-rather";
 import { DATA as QUESTIONS } from "@/data/games/random-question";
@@ -26,6 +26,24 @@ describe("tool registry", () => {
       expect(t.desc).not.toMatch(/[\u{1F300}-\u{1FAFF}☀-➿]/u);
       expect(t.desc).not.toContain("!");
     }
+  });
+});
+
+describe("player labels", () => {
+  it("every game says how many can play", () => {
+    for (const t of TOOLS.filter((x) => x.group === "games")) {
+      expect(t.players, t.label).toBeDefined();
+      const [a, b] = t.players!;
+      expect(a).toBeGreaterThanOrEqual(1);
+      if (b !== null) expect(b).toBeGreaterThanOrEqual(a);
+    }
+  });
+  it("formats solo, ranges and open-ended counts", () => {
+    const g = (players: [number, number | null]) => playersLabel({ ...TOOLS[0], players });
+    expect(g([1, 1])).toBe("Main sendiri");
+    expect(g([3, 12])).toBe("3-12 pemain");
+    expect(g([2, null])).toBe("2+ pemain");
+    expect(playersLabel(TOOLS.find((t) => t.group === "dev")!)).toBeNull();
   });
 });
 

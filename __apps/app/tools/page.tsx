@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo, useRef, useState } from "react";
 import { ArrowRight, Search, X } from "lucide-react";
+import PlayersBadge from "@/components/PlayersBadge";
 import { GROUPS, NEW_HIGHLIGHT, READY_TOOLS, isNewTool, newToolsByAudience, type Group, type ToolItem } from "@/data/tools";
 
 type Filter = "all" | "new" | Group;
@@ -24,6 +25,7 @@ function ToolCard({ item, isNew }: { item: ToolItem; isNew: boolean }) {
             {isNew && <span className="ml-2 inline-block rounded-full bg-maroon px-2 py-0.5 align-middle text-[11px] font-semibold text-bg">Baru</span>}
           </h3>
           <p className="mt-1 text-sm text-muted leading-snug">{item.desc}</p>
+          <PlayersBadge item={item} className="mt-2" />
         </div>
       </div>
       <span className="mt-auto inline-flex items-center gap-1 self-end text-sm font-medium text-ink group-hover:text-maroon transition-colors">

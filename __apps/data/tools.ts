@@ -87,6 +87,8 @@ export interface ToolItem {
   tags: Tag[];
   /** Who it is for: 1 anyone, 2 a specific group (sellers, writers), 3 technical. Defaults by group. */
   audience?: 1 | 2 | 3;
+  /** Games only: [min, max] players; max null = no upper limit. */
+  players?: [number, number | null];
 }
 
 export const TOOLS: ToolItem[] = [
@@ -120,6 +122,7 @@ export const TOOLS: ToolItem[] = [
       status: "ready",
       category: "minigame",
       tags: ["game", "text"],
+      players: [1, 1],
     },
     {
       label: "Truth or Dare",
@@ -130,6 +133,7 @@ export const TOOLS: ToolItem[] = [
       status: "ready",
       category: "minigame",
       tags: ["game", "fun"],
+      players: [2, null],
     },
     {
       label: "Undercover",
@@ -140,6 +144,7 @@ export const TOOLS: ToolItem[] = [
       status: "ready",
       category: "minigame",
       tags: ["game", "fun"],
+      players: [3, 10],
     },
 
     {
@@ -352,6 +357,7 @@ export const TOOLS: ToolItem[] = [
       status: "ready",
       category: "minigame",
       tags: ["game", "fun"],
+      players: [3, 12],
     },
     {
       label: "CSV Analyzer",
@@ -514,6 +520,7 @@ export const TOOLS: ToolItem[] = [
       status: "ready",
       category: "minigame",
       tags: ["game"],
+      players: [1, 1],
     },
     {
       label: "Mini Puzzle",
@@ -525,6 +532,7 @@ export const TOOLS: ToolItem[] = [
       status: "ready",
       category: "minigame",
       tags: ["game"],
+      players: [1, 1],
     },
     {
       label: "Would You Rather",
@@ -536,6 +544,7 @@ export const TOOLS: ToolItem[] = [
       status: "ready",
       category: "minigame",
       tags: ["game", "fun"],
+      players: [2, null],
     },
     {
       label: "Random Question",
@@ -547,6 +556,7 @@ export const TOOLS: ToolItem[] = [
       status: "ready",
       category: "minigame",
       tags: ["game", "fun"],
+      players: [2, null],
     },
     {
       label: "Aku Belum Pernah",
@@ -558,6 +568,7 @@ export const TOOLS: ToolItem[] = [
       status: "ready",
       category: "minigame",
       tags: ["game", "fun"],
+      players: [3, null],
     },
     {
       label: "Siapa Paling",
@@ -569,6 +580,7 @@ export const TOOLS: ToolItem[] = [
       status: "ready",
       category: "minigame",
       tags: ["game", "fun", "team"],
+      players: [3, 12],
     },
     {
       label: "Bom Waktu",
@@ -580,6 +592,7 @@ export const TOOLS: ToolItem[] = [
       status: "ready",
       category: "minigame",
       tags: ["game", "fun"],
+      players: [3, null],
     },
     {
       label: "Hitung Cepat",
@@ -591,6 +604,7 @@ export const TOOLS: ToolItem[] = [
       status: "ready",
       category: "minigame",
       tags: ["game", "math"],
+      players: [1, 1],
     },
     {
       label: "Tebak Provinsi",
@@ -602,6 +616,7 @@ export const TOOLS: ToolItem[] = [
       status: "ready",
       category: "minigame",
       tags: ["game"],
+      players: [1, 1],
     },
     {
       label: "Susun Kata",
@@ -613,6 +628,7 @@ export const TOOLS: ToolItem[] = [
       status: "ready",
       category: "minigame",
       tags: ["game", "text"],
+      players: [1, 1],
     },
     {
       label: "Ikuti Pola",
@@ -624,8 +640,17 @@ export const TOOLS: ToolItem[] = [
       status: "ready",
       category: "minigame",
       tags: ["game"],
+      players: [1, 1],
     },
 ];
+
+/** "Main sendiri", "3-12 pemain" or "2+ pemain". */
+export const playersLabel = (t: ToolItem) => {
+  if (!t.players) return null;
+  const [a, b] = t.players;
+  if (a === 1 && b === 1) return "Main sendiri";
+  return b === null ? `${a}+ pemain` : `${a}-${b} pemain`;
+};
 
 /** How long a tool counts as new. */
 export const NEW_DAYS = 45;

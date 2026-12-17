@@ -3,6 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { TOOLS } from "@/data/tools";
 import { ArrowLeft, ShieldCheck } from "lucide-react";
+import PlayersBadge from "@/components/PlayersBadge";
 
 interface ToolLayoutProps {
   /** Tool name, e.g. "Calculator" */
@@ -40,9 +41,12 @@ export default function ToolLayout({ title: titleProp, description: descProp, ca
         </nav>
         <h1 className="text-3xl md:text-4xl font-bold tracking-tight">{title}</h1>
         {description && <p className="mt-2 max-w-2xl text-muted">{description}</p>}
-        <p className="mt-3 inline-flex items-center gap-1.5 text-xs text-term">
-          <ShieldCheck size={14} /> Gratis, tanpa login, diproses di browser kamu.
-        </p>
+        <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
+          {entry && <PlayersBadge item={entry} />}
+          <p className="inline-flex items-center gap-1.5 text-xs text-term">
+            <ShieldCheck size={14} /> Gratis, tanpa login, diproses di browser kamu.
+          </p>
+        </div>
       </header>
 
       {/* Tool body on a plain (grid-free) background so the controls read clearly.
