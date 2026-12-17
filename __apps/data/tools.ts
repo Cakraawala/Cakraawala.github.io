@@ -67,6 +67,7 @@ import {
   Ban,
   Smartphone,
   Moon,
+  Music,
   type LucideIcon,
 } from "lucide-react";
 
@@ -81,7 +82,7 @@ export type Group = "everyday" | "files" | "finance" | "convert" | "dev" | "game
 /** Display order + labels of the hub sections. */
 export const GROUPS: { key: Group; label: string; desc: string }[] = [
   { key: "everyday", label: "Sehari-hari", desc: "Hitung, acak, cek koneksi" },
-  { key: "files", label: "Gambar & dokumen", desc: "Kompres, potong, gabung. File tidak diunggah" },
+  { key: "files", label: "Gambar, dokumen & audio", desc: "Kompres, potong, gabung, ubah ke MP3. File tidak diunggah" },
   { key: "finance", label: "Keuangan", desc: "Cicilan, gaji, THR, tabungan, jualan, dan patungan" },
   { key: "games", label: "Game", desc: "Main bareng teman atau sendiri" },
   { key: "edu", label: "Edukasi anti-judi", desc: "Bongkar cara kerja judi online" },
@@ -854,6 +855,17 @@ export const TOOLS: ToolItem[] = [
       category: "minigame",
       tags: ["game", "fun", "team"],
       players: [6, 15],
+    },
+    {
+      label: "Video ke MP3",
+      desc: "Ambil audio dari video MP4, MOV, atau WebM jadi MP3. Diproses di browser, file tidak diunggah.",
+      icon: Music,
+      href: "/tools/video-ke-mp3",
+      group: "files",
+      addedAt: "2026-12-18",
+      status: "ready",
+      category: "tool",
+      tags: ["converter", "utility"],
     },
 ];
 
