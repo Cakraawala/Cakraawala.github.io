@@ -5,6 +5,7 @@ import { Play, RotateCcw, Trophy, Volume2, VolumeX } from "lucide-react";
 import ToolLayout from "@/components/ToolLayout";
 import ShareResultButton from "@/components/ShareResultButton";
 import { pill } from "@/components/CalcParts";
+import { PlayersField, usePlayers } from "@/components/Party";
 import { useLocalStorage } from "@/lib/useLocalStorage";
 import { extendPattern, flashMs } from "@/lib/minigames";
 import { beep, buzz, unlockAudio } from "@/lib/sound";
@@ -31,6 +32,13 @@ export default function IkutiPolaPage() {
   const [phase, setPhase] = useState<Phase>("idle");
   const [newBest, setNewBest] = useState(false);
   const run = useRef(0);
+  // mode gantian: pemain bergiliran mengulang pola yang sama, salah = gugur
+  const [multi, setMulti] = useLocalStorage("ip-multi", false);
+  const { text: ptext, setText: setPtext, players } = usePlayers(8);
+  const [alive, setAlive] = useState<string[]>([]);
+  const [turn, setTurn] = useState(0);
+  const [out, setOut] = useState<{ name: string; len: number }[]>([]);
+  const current = alive[turn % Math.max(1, alive.length)];
 
   // rounds fully repeated so far
   const score = Math.max(0, seq.length - 1);
@@ -69,6 +77,11 @@ export default function IkutiPolaPage() {
     unlockAudio();
     const s = extendPattern([], pads);
     setSeq(s);
+    if (multi) {
+      setAlive(players);
+      setTurn(0);
+      setOut([]);
+    }
     setNewBest(false);
     void play(s);
   };
@@ -82,6 +95,21 @@ export default function IkutiPolaPage() {
         setTimeout(() => setLit(null), 300);
         if (sound) beep(110, 500, "sawtooth", 0.15);
         buzz(250);
+        if (multi) {
+          const left = alive.filter((p) => p !== current);
+          setOut((o) => [...o, { name: current, len: seq.length - 1 }]);
+          setAlive(left);
+          if (left.length > 1) {
+            const nt = turn % left.length;
+            setTurn(nt);
+            setStep(0);
+            setPhase("show");
+            setTimeout(() => void play(seq), 900);
+            return;
+          }
+          setPhase("over");
+          return;
+        }
         setPhase("over");
         const got = seq.length - 1;
         if (got > bestHere) {
@@ -94,11 +122,12 @@ export default function IkutiPolaPage() {
       if (step + 1 === seq.length) {
         const s = extendPattern(seq, pads);
         setSeq(s);
+        if (multi) setTurn((t) => (t + 1) % alive.length);
         setPhase("show");
         setTimeout(() => void play(s), 400);
       } else setStep(step + 1);
     },
-    [phase, seq, step, sound, flash, play, pads, best, bestHere, setBest]
+    [phase, seq, step, sound, flash, play, pads, best, bestHere, setBest, multi, alive, current, turn]
   );
 
   // keys 1-4 or 1-6
@@ -130,6 +159,39 @@ export default function IkutiPolaPage() {
           </span>
         </div>
 
+        {phase === "idle" && (
+          <div className="space-y-3 rounded-xl border border-line bg-surface p-4">
+            <div className="flex gap-2">
+              <button onClick={() => setMulti(false)} className={pill(!multi)}>
+                Sendiri
+              </button>
+              <button onClick={() => setMulti(true)} className={pill(multi)}>
+                Gantian 2-8 orang
+              </button>
+            </div>
+            {multi && <PlayersField text={ptext} setText={setPtext} count={players.length} min={2} max={8} />}
+            {multi && <p className="text-xs text-muted">Pola yang sama makin panjang. Tiap orang bergiliran mengulang seluruh pola. Salah sekali, gugur. Yang terakhir bertahan menang.</p>}
+          </div>
+        )}
+        {multi && current && (phase === "show" || phase === "input") && (
+          <p className="text-center text-lg">
+            Giliran <b>{current}</b>
+            <span className="text-sm text-muted"> · {alive.length} orang tersisa</span>
+          </p>
+        )}
+        {multi && phase === "over" && alive.length === 1 && (
+          <div className="rounded-xl border-2 border-term bg-surface p-4 text-center">
+            <p className="text-2xl font-semibold">{alive[0]} menang</p>
+            <ul className="mt-2 text-sm text-muted">
+              {[...out].reverse().map((o) => (
+                <li key={o.name}>
+                  {o.name} gugur di pola {o.len + 1} langkah
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
         <p className="text-center text-sm font-medium" aria-live="polite">
           {phase === "idle" && "Lihat warna yang menyala, lalu tekan dengan urutan yang sama."}
           {phase === "show" && "Perhatikan..."}
@@ -160,10 +222,10 @@ export default function IkutiPolaPage() {
               </p>
             )}
             <div className="flex flex-wrap justify-center gap-2">
-              <button onClick={start} className="btn-tool-solid px-6 py-3">
+              <button onClick={start} disabled={multi && players.length < 2} className="btn-tool-solid px-6 py-3">
                 {phase === "over" ? <RotateCcw size={16} /> : <Play size={16} />} {phase === "over" ? "Main lagi" : "Mulai"}
               </button>
-              {phase === "over" && score > 0 && (
+              {phase === "over" && score > 0 && !multi && (
                 <ShareResultButton
                   label="Bagikan"
                   filename="ikuti-pola"

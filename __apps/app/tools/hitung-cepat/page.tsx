@@ -1,11 +1,12 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Play, RotateCcw, SkipForward, Trophy, Zap } from "lucide-react";
+import { Play, RotateCcw, SkipForward, Swords, Trophy, Zap } from "lucide-react";
 import ToolLayout from "@/components/ToolLayout";
 import ShareResultButton from "@/components/ShareResultButton";
 import { useLocalStorage } from "@/lib/useLocalStorage";
 import { mathPoints, mathProblem, type MathLevel, type MathProblem } from "@/lib/minigames";
+import Duel from "./_parts/Duel";
 
 const DURATION = 60;
 const LEVELS: [MathLevel, string][] = [
@@ -25,6 +26,7 @@ export default function HitungCepatPage() {
   const [stats, setStats] = useState({ score: 0, right: 0, wrong: 0, streak: 0, top: 0 });
   const [flash, setFlash] = useState<"ok" | "no" | null>(null);
   const [newBest, setNewBest] = useState(false);
+  const [duel, setDuel] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const endAt = useRef(0);
 
@@ -103,6 +105,10 @@ export default function HitungCepatPage() {
             <button onClick={start} className="btn-tool-solid w-full py-3.5">
               <Play size={16} /> Mulai 60 detik
             </button>
+            <button onClick={() => setDuel(true)} className="btn-tool w-full">
+              <Swords size={15} /> Adu berdua di satu HP
+            </button>
+            <p className="text-xs text-muted">Mode adu: HP di tengah, soal sama muncul di dua sisi dengan pilihan jawaban. Yang duluan benar dapat poin, salah -1. Duluan 10 poin menang.</p>
           </div>
         )}
 
@@ -195,6 +201,7 @@ export default function HitungCepatPage() {
           </div>
         )}
       </div>
+      {duel && <Duel level={level} onExit={() => setDuel(false)} />}
     </ToolLayout>
   );
 }
