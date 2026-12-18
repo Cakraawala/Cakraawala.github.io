@@ -86,6 +86,8 @@ import {
   Columns2,
   Disc,
   Dices,
+  SmilePlus,
+  Workflow,
   type LucideIcon,
 } from "lucide-react";
 
@@ -1132,6 +1134,29 @@ export const TOOLS: ToolItem[] = [
       category: "minigame",
       tags: ["game", "fun"],
       players: [2, 6],
+    },
+    {
+      label: "Tebak Emoji",
+      desc: "Deretan emoji jadi soal: tebak judul film, peribahasa, makanan, tempat, atau profesi. Rebutan jawab, ada petunjuk huruf awal.",
+      icon: SmilePlus,
+      href: "/tools/tebak-emoji",
+      group: "games",
+      addedAt: "2026-12-18",
+      status: "ready",
+      category: "minigame",
+      tags: ["game", "fun"],
+      players: [2, 15],
+    },
+    {
+      label: "Editor Diagram",
+      desc: "Tulis kode Mermaid, lihat hasilnya langsung: flowchart, ERD, sequence, gantt, mind map. Unduh SVG atau PNG, bagikan lewat link.",
+      icon: Workflow,
+      href: "/tools/editor-diagram",
+      group: "dev",
+      addedAt: "2026-12-18",
+      status: "ready",
+      category: "tool",
+      tags: ["generator", "utility"],
     },
 ];
 

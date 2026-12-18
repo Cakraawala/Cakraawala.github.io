@@ -97,3 +97,10 @@ export function placeBlind(slots: readonly (string | null)[], slot: number, item
   out[slot] = item;
   return out;
 }
+
+/** Petunjuk Tebak Emoji: jumlah kata dan huruf pertama tiap kata, alternatif "(atau ...)" diabaikan. */
+export function answerHint(answer: string): string {
+  const main = answer.split(" (")[0].trim();
+  const words = main.split(/\s+/).filter(Boolean);
+  return `${words.length} kata: ${words.map((w) => w[0].toUpperCase() + "_".repeat(Math.max(0, w.replace(/[^\p{L}\p{N}]/gu, "").length - 1))).join(" ")}`;
+}

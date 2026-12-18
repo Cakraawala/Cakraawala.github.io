@@ -15,6 +15,7 @@
     "jsbarcode": "^3.12.3",
     "jsqr": "^1.4.0",
     "lucide-react": "^0.474.0",
+    "mermaid": "12.4.1",
     "next": "^15.5.29",
     "pdf-lib": "^1.17.1",
     "pdfjs-dist": "^6.5.438",
