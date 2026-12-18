@@ -85,6 +85,7 @@ import {
   Grid2x2,
   Columns2,
   Disc,
+  Dices,
   type LucideIcon,
 } from "lucide-react";
 
@@ -863,7 +864,7 @@ export const TOOLS: ToolItem[] = [
     },
     {
       label: "Manusia Serigala",
-      desc: "HP jadi moderator: bagi peran, pandu malam dan siang, umumkan korban. Untuk 6-15 orang.",
+      desc: "HP jadi moderator: bagi peran, pandu malam dan siang, umumkan korban. Ada peran Penyihir dan Pangeran. Untuk 6-15 orang.",
       icon: Moon,
       href: "/tools/manusia-serigala",
       group: "games",
@@ -1119,6 +1120,18 @@ export const TOOLS: ToolItem[] = [
       category: "minigame",
       tags: ["game", "fun"],
       players: [2, 2],
+    },
+    {
+      label: "Dadu Bohong",
+      desc: "Tawar-menawar jumlah dadu di meja sambil menggertak. Oper HP untuk lihat dadu sendiri, tekan Bohong kalau tidak percaya.",
+      icon: Dices,
+      href: "/tools/dadu-bohong",
+      group: "games",
+      addedAt: "2026-12-18",
+      status: "ready",
+      category: "minigame",
+      tags: ["game", "fun"],
+      players: [2, 6],
     },
 ];
 

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Eye, EyeOff, Moon, Play, Plus, RotateCcw, Sun, Trophy, Volume2, VolumeX, X } from "lucide-react";
 import ToolLayout from "@/components/ToolLayout";
 import { useLocalStorage } from "@/lib/useLocalStorage";
-import { MAX_PLAYERS, MIN_PLAYERS, ROLE_INFO, assignRoles, countsOk, hasLiving, kill, nightVictim, suggestedCounts, winner, type Player, type Role, type RoleCounts, type Winner } from "@/lib/serigala";
+import { MAX_PLAYERS, MIN_PLAYERS, OPTIONAL_ROLES, ROLE_INFO, assignRoles, countsOk, hasLiving, kill, nightDeaths, nightVictim, suggestedCounts, winner, type Player, type Role, type RoleCounts, type Winner } from "@/lib/serigala";
 import { beep, unlockAudio } from "@/lib/sound";
 
 interface Settings {
@@ -19,17 +19,19 @@ const DEFAULT_NAMES = ["Pemain 1", "Pemain 2", "Pemain 3", "Pemain 4", "Pemain 5
 const DEFAULTS: Settings = { names: DEFAULT_NAMES, counts: suggestedCounts(6), talkMinutes: 3, revealRole: true, voice: true };
 
 type Phase = "setup" | "bagi" | "malam" | "pagi" | "siang" | "vote" | "tembak" | "usir" | "selesai";
-type NightRole = "serigala" | "peramal" | "pelindung";
-const NIGHT_ORDER: NightRole[] = ["serigala", "peramal", "pelindung"];
+type NightRole = "serigala" | "peramal" | "pelindung" | "penyihir";
+const NIGHT_ORDER: NightRole[] = ["serigala", "peramal", "pelindung", "penyihir"];
 const WAKE: Record<NightRole, string> = {
   serigala: "Serigala, buka mata. Sepakati satu korban, lalu pilih di layar.",
   peramal: "Peramal, buka mata. Pilih satu orang untuk diterawang.",
   pelindung: "Pelindung, buka mata. Pilih satu orang untuk dilindungi.",
+  penyihir: "Penyihir, buka mata. Pakai ramuanmu atau lewati.",
 };
 const SLEEP: Record<NightRole, string> = {
   serigala: "Serigala, tutup mata.",
   peramal: "Peramal, tutup mata.",
   pelindung: "Pelindung, tutup mata.",
+  penyihir: "Penyihir, tutup mata.",
 };
 
 function say(text: string, on: boolean) {
@@ -66,6 +68,13 @@ export default function ManusiaSerigalaPage() {
   const playersRef = useRef<Player[]>([]);
   const targetRef = useRef<number | null>(null);
   const protectRef = useRef<number | null>(null);
+  // penyihir: ramuan sekali pakai per permainan, pilihan malam ini lewat ref (dibaca saat fajar)
+  const [potions, setPotions] = useState({ heal: true, poison: true });
+  const [witchSave, setWitchSave] = useState(false);
+  const [witchPoison, setWitchPoison] = useState<number | null>(null);
+  const saveRef = useRef(false);
+  const poisonRef = useRef<number | null>(null);
+  const [princeShown, setPrinceShown] = useState(false);
   const setPs = (ps: Player[]) => {
     playersRef.current = ps;
     setPlayers(ps);
@@ -79,7 +88,7 @@ export default function ManusiaSerigalaPage() {
     setProtect(i);
   };
 
-  const steps = NIGHT_ORDER.filter((r) => (r === "serigala" ? true : cfg.counts[r]));
+  const steps = NIGHT_ORDER.filter((r) => (r === "serigala" ? true : !!cfg.counts[r]));
   const step = steps[stepIdx];
   const alive = players.map((p, i) => ({ ...p, i })).filter((p) => p.alive);
 
@@ -110,6 +119,8 @@ export default function ManusiaSerigalaPage() {
     setPeek(null);
     setDay(1);
     setLastProtect(null);
+    setPotions({ heal: true, poison: true });
+    setPrinceShown(false);
     setWon(null);
     setPhase("bagi");
   };
@@ -121,6 +132,10 @@ export default function ManusiaSerigalaPage() {
     targetRef.current = null;
     protectRef.current = null;
     setSeerPick(null);
+    setWitchSave(false);
+    setWitchPoison(null);
+    saveRef.current = false;
+    poisonRef.current = null;
     setPhase("malam");
     say("Malam tiba. Semua tutup mata.", cfg.voice);
     setSub("tutup");
@@ -156,14 +171,14 @@ export default function ManusiaSerigalaPage() {
     const pr = protectRef.current;
     setLastProtect(pr);
     const ps = playersRef.current;
-    const victim = nightVictim(targetRef.current, pr);
-    setPs(victim !== null ? kill(ps, victim) : ps);
-    const lines =
-      victim !== null
-        ? [`Semalam ${ps[victim].name} dimangsa serigala.`, ...(cfg.revealRole ? [`${ps[victim].name} adalah ${ROLE_INFO[ps[victim].role].label}.`] : [])]
-        : ["Semalam tidak ada yang mati."];
+    const deaths = nightDeaths(targetRef.current, pr, saveRef.current, poisonRef.current);
+    if (saveRef.current || poisonRef.current !== null) setPotions((p) => ({ heal: p.heal && !saveRef.current, poison: p.poison && poisonRef.current === null }));
+    setPs(deaths.reduce((acc, i) => kill(acc, i), ps));
+    const lines = deaths.length
+      ? deaths.flatMap((v) => [`Semalam ${ps[v].name} mati.`, ...(cfg.revealRole ? [`${ps[v].name} adalah ${ROLE_INFO[ps[v].role].label}.`] : [])])
+      : ["Semalam tidak ada yang mati."];
     setNews(lines);
-    setPendingHunter(victim !== null && ps[victim].role === "pemburu");
+    setPendingHunter(deaths.some((v) => ps[v].role === "pemburu"));
     say(`Pagi tiba, semua buka mata. ${lines.join(" ")}`, cfg.voice);
     setPhase("pagi");
   };
@@ -190,6 +205,14 @@ export default function ManusiaSerigalaPage() {
     if (i === null) {
       setNews(["Tidak ada yang diusir hari ini."]);
       say("Tidak ada yang diusir hari ini.", cfg.voice);
+      setPhase("usir");
+      return;
+    }
+    if (players[i].role === "pangeran" && !princeShown) {
+      setPrinceShown(true);
+      const line = `${players[i].name} ternyata Pangeran, jadi batal diusir.`;
+      setNews([line]);
+      say(line, cfg.voice);
       setPhase("usir");
       return;
     }
@@ -252,7 +275,7 @@ export default function ManusiaSerigalaPage() {
     const n = cfg.names.length;
     const ok = countsOk(n, cfg.counts);
     const setNames = (names: string[]) => setCfg({ ...cfg, names, counts: suggestedCounts(names.length) });
-    const toggle = (r: "peramal" | "pelindung" | "pemburu") => setCfg({ ...cfg, counts: { ...cfg.counts, [r]: !cfg.counts[r] } });
+    const toggle = (r: (typeof OPTIONAL_ROLES)[number]) => setCfg({ ...cfg, counts: { ...cfg.counts, [r]: !cfg.counts[r] } });
     return (
       <ToolLayout title="Manusia Serigala">
         <div className="mx-auto grid max-w-4xl grid-cols-1 gap-6 lg:grid-cols-2">
@@ -298,9 +321,13 @@ export default function ManusiaSerigalaPage() {
                   </button>
                 </span>
               </div>
-              {(["peramal", "pelindung", "pemburu"] as const).map((r) => (
-                <label key={r} className="flex items-center gap-2">
-                  <input type="checkbox" checked={cfg.counts[r]} onChange={() => toggle(r)} /> {ROLE_INFO[r].label}
+              {OPTIONAL_ROLES.map((r) => (
+                <label key={r} className="flex items-start gap-2">
+                  <input type="checkbox" className="mt-1" checked={!!cfg.counts[r]} onChange={() => toggle(r)} />
+                  <span>
+                    {ROLE_INFO[r].label}
+                    {(r === "penyihir" || r === "pangeran") && <span className="block text-xs text-muted">{ROLE_INFO[r].desc}</span>}
+                  </span>
                 </label>
               ))}
               <p className="text-xs text-muted">Sisanya jadi Warga. Saran: 1 serigala tiap 4 pemain.</p>
@@ -328,7 +355,7 @@ export default function ManusiaSerigalaPage() {
           </div>
           <div className="rounded-xl border border-line bg-surface p-5 text-sm text-muted lg:col-span-2">
             <p className="mb-1 font-medium text-ink">Alur permainan</p>
-            HP ini jadi moderator. Pertama, tiap pemain bergiliran melihat perannya sendiri. Malam hari semua tutup mata; layar (dan narator) memanggil Serigala, Peramal, lalu Pelindung satu per satu
+            HP ini jadi moderator. Pertama, tiap pemain bergiliran melihat perannya sendiri. Malam hari semua tutup mata; layar (dan narator) memanggil Serigala, Peramal, Pelindung, lalu Penyihir (kalau dipakai) satu per satu
             untuk memilih di HP yang ditaruh di tengah. Pagi hari diumumkan siapa yang mati, lalu semua berdiskusi dan voting siapa yang diusir. Warga menang kalau semua serigala terusir, serigala
             menang kalau jumlahnya sama dengan sisa warga.
           </div>
@@ -444,6 +471,48 @@ export default function ManusiaSerigalaPage() {
                   </button>
                 </>
               )
+            ) : r === "penyihir" ? (
+              (() => {
+                const v = nightVictim(target, protect);
+                return (
+                  <div className="space-y-4">
+                    <p className="text-center">{v !== null ? <>Malam ini <b className="text-red-500">{players[v].name}</b> diserang serigala.</> : "Malam ini tidak ada yang terluka."}</p>
+                    {potions.heal && v !== null && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          saveRef.current = !witchSave;
+                          setWitchSave(!witchSave);
+                        }}
+                        className={`w-full rounded-lg border-2 py-3 font-semibold ${witchSave ? "border-neutral-100 bg-neutral-100 text-neutral-950" : "border-neutral-100/40"}`}
+                      >
+                        {witchSave ? "Diselamatkan" : "Pakai ramuan penyelamat"}
+                      </button>
+                    )}
+                    {potions.poison ? (
+                      <>
+                        <p className="text-center text-sm opacity-70">Racun (opsional): pilih satu orang, ketuk lagi untuk batal.</p>
+                        <PickList
+                          dark
+                          items={alive.filter((p) => p.role !== "penyihir")}
+                          selected={witchPoison}
+                          onPick={(i) => {
+                            const nv = witchPoison === i ? null : i;
+                            poisonRef.current = nv;
+                            setWitchPoison(nv);
+                          }}
+                        />
+                      </>
+                    ) : (
+                      <p className="text-center text-sm opacity-70">Racun sudah dipakai.</p>
+                    )}
+                    {!potions.heal && <p className="text-center text-sm opacity-70">Ramuan penyelamat sudah dipakai.</p>}
+                    <button type="button" onClick={() => sleepStep(stepIdx)} className="w-full rounded-lg bg-neutral-100 py-3.5 font-semibold text-neutral-950">
+                      Selesai
+                    </button>
+                  </div>
+                );
+              })()
             ) : (
               <>
                 <PickList dark items={alive.filter((p) => p.i !== lastProtect)} selected={protect} onPick={pickProtect} />
