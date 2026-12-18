@@ -1,8 +1,9 @@
 "use client";
 import { useEffect, useState, useRef } from "react";
-import { Plus, X, Shuffle, Users, RefreshCw, Disc3, Hash, Coins, Dices } from "lucide-react";
+import { Plus, X, Shuffle, Users, RefreshCw, Disc3, Hash, Coins, Dices, Scale } from "lucide-react";
 import ToolTabs from "@/components/ToolTabs";
 import { Coin, Dice, Numbers, Wheel } from "./_parts/Extras";
+import { SkillTeams } from "./_parts/SkillTeams";
 import ToolLayout from "@/components/ToolLayout";
 import CopyButton from "@/components/CopyButton";
 import { useLocalStorage } from "@/lib/useLocalStorage";
@@ -404,6 +405,7 @@ function NamesPicker() {
 
 const TABS = [
   { key: "nama", label: "Nama & tim", icon: Users },
+  { key: "skill", label: "Tim per kemampuan", icon: Scale },
   { key: "roda", label: "Roda putar", icon: Disc3 },
   { key: "angka", label: "Angka", icon: Hash },
   { key: "koin", label: "Koin", icon: Coins },
@@ -426,6 +428,7 @@ export default function RandomPickerPage() {
       <div className="space-y-6">
         <ToolTabs tabs={[...TABS]} value={tab} onChange={pick} label="Pilih cara acak" />
         {tab === "nama" && <NamesPicker />}
+        {tab === "skill" && <SkillTeams />}
         {tab === "roda" && <Wheel />}
         {tab === "angka" && <Numbers />}
         {tab === "koin" && <Coin />}
